@@ -91,6 +91,7 @@ h1 span{display:block;padding-left:.55em}
 #close{margin-left:auto;align-self:flex-start;--p:#7a4a2a;font-size:21px;padding:11px 16px;white-space:nowrap}
 .shelf{display:flex;flex-wrap:wrap;row-gap:4px;align-items:baseline;gap:12px;margin:14px 2px 2px;font:27px/1 var(--brush);text-shadow:0 2px 0 #0006}
 .shelf span{font:18px/1 var(--hand);color:#d5e6dc}
+html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;padding-top:16px}
 .tag{position:relative;isolation:isolate;display:grid;grid-template-columns:66px minmax(0,1fr);gap:2px 10px;align-content:start;text-align:left;color:var(--ink);padding:18px 14px 12px 12px;transition:transform .15s;min-height:148px;width:100%}
 .tag:nth-child(1){transform:rotate(-1.3deg)}.tag:nth-child(2){transform:rotate(.7deg)}.tag:nth-child(3){transform:rotate(-.5deg)}
@@ -106,7 +107,8 @@ h1 span{display:block;padding-left:.55em}
 .gone .price{visibility:hidden}.stamp{position:absolute;right:12px;bottom:13px;font:23px/1 var(--brush);color:var(--red);border:3px solid var(--red);border-radius:6px 9px 5px 8px;padding:5px 9px;transform:rotate(-9deg);opacity:.85}
 #swap{--p:#7a4a2a;font-size:21px;margin-top:22px}#swap:disabled{opacity:.55;cursor:default}
 .bump{animation:bump .3s}@keyframes bump{40%{transform:rotate(3deg) scale(1.07)}}
-@media (max-width:820px){.tags{grid-template-columns:minmax(0,1fr);gap:18px}.tag{min-height:118px}#who svg{width:92px;height:80px}#keeper{flex-wrap:wrap;gap:10px 14px}#line{flex:1;font-size:18px;min-width:0;padding:10px 14px}#close{order:-1;width:auto;margin-left:auto;margin-right:0;flex:none}#keeper::before{content:"";flex:1 0 40%}}
+@media (max-width:940px){html.dock4 .tags{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.tags,html.dock4 .tags{grid-template-columns:minmax(0,1fr);gap:18px}.tag{min-height:118px}#who svg{width:92px;height:80px}#keeper{flex-wrap:wrap;gap:10px 14px}#line{flex:1;font-size:18px;min-width:0;padding:10px 14px}#close{order:-1;width:auto;margin-left:auto;margin-right:0;flex:none}#keeper::before{content:"";flex:1 0 40%}}
 
 #who svg{display:block}#shop.dock{--wood:#8a5630;--wood2:#5b361c}#shop.dock #stall::before{border-color:#4a2b16}
 .count{font:21px/1 var(--brush);color:#54402c;margin-top:4px}.full .price{visibility:hidden}
@@ -143,8 +145,8 @@ h1 span{display:block;padding-left:.55em}
 .land #shop{padding:3px calc(var(--r) + 2px) 5px calc(var(--l) + 2px)}.land #stall{padding:0 14px 9px;max-width:none}.land #stall::before{inset:12px 3px 0;border-width:5px}.land #awning{height:27px;width:calc(100% + 28px);margin:0 -14px}
 .land #keeper{flex-wrap:nowrap;gap:13px;margin:0}.land #keeper::before{display:none}.land #who svg{width:60px;height:49px}.land #line{font-size:17px;padding:6px 13px 7px;flex:0 1 auto}.land #close{order:0;font-size:18px;padding:9px 14px 10px;margin-top:3px}
 .land .shelf{font-size:21px;margin:3px 2px 0;align-items:center;flex-wrap:nowrap;white-space:nowrap;gap:10px}.land .shelf span{font-size:15px}
-.land .tags{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 11px;padding-top:9px}.land.dock4 .tags{grid-template-columns:repeat(4,minmax(0,1fr))}
-.land .tag{grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:12px 9px 7px 8px;min-height:86px;gap:1px 8px}.land.dock4 .tag{min-height:100px}.land .tag::after{top:-9px;height:17px}
+.land .tags{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 11px;padding-top:9px}html.land.dock4 .tags{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 9px;padding-top:8px}html.land.dock4 #stall{max-width:none}
+.land .tag{grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:12px 9px 7px 8px;min-height:86px;gap:1px 8px}.land.dock4 .tag{min-height:88px;padding:11px 7px 6px 7px;grid-template-columns:38px minmax(0,1fr);gap:0 6px}.land.dock4 .tag .pic{width:38px;height:45px}.land.dock4 .tag b{font-size:17.5px}.land.dock4 .tag i{font-size:13.5px;line-height:1.05}.land.dock4 .price{font-size:18px}.land .tag::after{top:-9px;height:17px}
 .land .tag .pic{width:42px;height:50px;grid-row:1/3;align-self:start}.land .tag b{font-size:19px}.land .tag i{font-size:14.5px;line-height:1.08}.land .tally{height:15px;margin:0;align-self:center;grid-row:3;grid-column:1/3;justify-self:start}
 .land .price{grid-column:2;grid-row:3;font-size:20px;margin:0;gap:4px}.land .price svg{width:18px;height:18px}.land .count{grid-row:3;grid-column:1/3;justify-self:start;padding-left:4px;font:16px/1.2 var(--hand);margin:0;align-self:end}.land .stamp{font-size:16px;right:7px;bottom:7px;padding:3px 6px;border-width:2px}
 .land #swap{margin:0 0 0 auto;font-size:16px;padding:7px 12px 8px}
@@ -184,7 +186,7 @@ h1 span{display:block;padding-left:.55em}
 #open.call{animation:call .5s 3}@keyframes call{25%{transform:rotate(-7deg) scale(1.09)}75%{transform:rotate(6deg) scale(1.09)}}
 .land #hail{left:calc(var(--pl) + 9px);bottom:auto;top:84px;font-size:16px;max-width:142px;gap:5px;padding:4px 10px 5px 4px;border-width:2.5px}.land #hail svg{width:32px;height:27px}
 
-#ver{position:absolute;right:calc(var(--r) + 4px);bottom:calc(var(--b) + 2px);z-index:1;padding:9px 6px;font-size:18px;color:#cfe0dc;text-decoration:underline wavy #f1e6c988 1px;text-underline-offset:5px;text-shadow:0 1px 3px #000}
+#ver{position:absolute;right:calc(var(--r) + 4px);bottom:calc(var(--b) + 2px);padding:9px 6px;font-size:18px;color:#cfe0dc;text-decoration:underline wavy #f1e6c988 1px;text-underline-offset:5px;text-shadow:0 1px 3px #000}
 #ver.fresh{padding:10px 18px;color:var(--ink);background:var(--gold);font:23px/1 var(--brush);text-decoration:none;text-shadow:none;border:3px solid #2a1f17;border-radius:18px 22px 16px 24px;animation:call .5s 3}
 #ver i{font-style:normal;color:var(--ink);background:var(--gold);border-radius:9px 11px 8px 12px;padding:1px 8px 2px;margin-left:7px;text-shadow:none;display:inline-block}
 #big{font-size:23px;--p:#7a4a2a}
@@ -294,11 +296,11 @@ function cannonArt(c,lv,turn,kick){
  c.restore();
 }
 const UPS={
+ power:{name:'Bigger barrel',costs:[150,350,800,1700,3500],info:(l,n)=>n?`Hits for ${1+n*.5} instead of ${1+l*.5}. In ${SKINS[n].name.toLowerCase()}.`:`Hits for ${1+l*.5}. Can't get bigger.`},
  sharp:{name:'Sharp shells',costs:[150,300,600,1200,2400],info:(l,n)=>`${8+(n||l)*6} in 100 shots hit three times as hard.`},
  rapid:{name:'Greased trigger',costs:[150,350,700,1400,2600],info:(l,n)=>n?`${(1/cooldown(n)).toFixed(1)} shots a second, up from ${(1/cooldown(l)).toFixed(1)}.`:`${(1/cooldown(l)).toFixed(1)} shots a second. Smoking.`},
  lucky:{name:'Lucky charm',costs:[200,400,800,1600,3200],info:(l,n)=>n?`Everything you catch pays ${n*10}% extra.`:`Everything pays ${l*10}% extra.`}};
-// the dock shop sells with savings: the cannon is yours for good, items go in the bag until used
-const CANNON={name:'Bigger barrel',costs:[1500,4000,9000,18000,35000],info:(l,n)=>n?`Hits for ${1+n*.5} instead of ${1+l*.5}. In ${SKINS[n].name.toLowerCase()}.`:`Hits for ${1+l*.5}. Can't get bigger.`};
+// the dock shop sells with savings: items go in the bag until used
 const GOODS={
  shield:{name:'Soap bubble',cost:600,max:3,info:'A shield. Takes one hit for you.'},
  ice:{name:'Block of ice',cost:500,max:3,info:'Everything out there slows down for 8 seconds.'},
@@ -309,17 +311,20 @@ const GOODS={
 const bag={shield:0,ice:0,bomb:0,patch:0,flask:0,duck:0};let bank=0;
 const up={power:0,sharp:0,rapid:0,lucky:0};
 const cooldown=l=>.18*Math.pow(.935,l);
-try{const d=JSON.parse(localStorage.getItem('dk')||'null');if(d){coins=d.coins;best=d.best;kills=d.kills;round=d.round||1;for(const k in up)up[k]=Math.min((UPS[k]||CANNON).costs.length,(d.up&&d.up[k])|0);coins+=[0,1500,5500][(d.up&&d.up.barrel)|0]||0}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem('dk')||'null');if(d){coins=d.coins;best=d.best;kills=d.kills;round=d.round||1;for(const k in up)up[k]=Math.min(UPS[k].costs.length,(d.up&&d.up[k])|0);coins+=[0,1500,5500][(d.up&&d.up.barrel)|0]||0}}catch(e){}
 try{extra=Math.min(2,JSON.parse(localStorage.getItem('dk')).extra|0)}catch(e){}
 // pearls buy these once the gold upgrades run dry; they start dropping when both extra bullets are owned
 const PEARL_PRICE=5000,PUPS={
- heart:{name:'Spare heart',costs:[1,2,3],info:(l,n)=>n?`Carry ${3+n} hearts, not ${3+l}.`:`${3+l} hearts. That's plenty.`},
+ heart:{name:'Spare heart',costs:[1,2],info:(l,n)=>n?`Carry ${3+n} hearts, not ${3+l}.`:`${3+l} hearts. That's plenty.`},
+ fins:{name:'Fish fins',costs:[1,2,3],info:(l,n)=>`Your cannon rolls ${(n||l)*12}% faster.`},
  breath:{name:'Dried chili',costs:[1,1,2,2,3],info:(l,n)=>n?`Dragon Breath burns ${n*30}% hotter.`:`Dragon Breath burns ${l*30}% hotter.`},
  magnet:{name:'Old magnet',costs:[1,2],info:(l,n)=>n?(n>1?'Drops rush over to you.':'Drops drift your way.'):'Drops rush over to you.'}};
-const pup={heart:0,breath:0,magnet:0},maxHp=()=>3+pup.heart;
+const pup={heart:0,fins:0,breath:0,magnet:0},maxHp=()=>3+pup.heart;
 try{const d=JSON.parse(localStorage.getItem('dk')||'null');if(d){pearls=Math.max(0,d.pearls|0);bank=Math.max(0,d.bank|0);for(const k in bag)bag[k]=Math.max(0,Math.min(GOODS[k].max,(d.bag&&d.bag[k])|0));sound=d.sound!==false;music=d.music!==false;for(const k in pup)pup[k]=Math.max(0,Math.min(PUPS[k].costs.length,(d.pup&&d.pup[k])|0))}}catch(e){}
 // the dive in progress, so reloading the page is never a way out of a fight
 function runState(){const b=foes.find(f=>isBoss(f)&&!f.dead);return{on:started,life,bossT,energy,shield,gx,boss:b?{k:b.k,hp:b.hp,rage:!!b.rage,life:b.life,x:b.x/W,y:b.by/H,dir:b.dir}:null,drops:drops.map(d=>({kind:d.kind,x:d.x/W}))}}
+let paidBack=0;
+try{const d=JSON.parse(localStorage.getItem('dk')||'null');if(d&&!d.mig){for(let i=0;i<up.power;i++)paidBack+=[1500,4000,9000,18000,35000][i];bank+=paidBack;up.power=0;if(d.pup&&d.pup.heart>2)pearls+=3}}catch(e){}
 function resumeRun(){let q;try{q=JSON.parse(localStorage.getItem('dk')||'null').run}catch(e){}if(!q||!q.on)return;
  const n=(v,a,b,d)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):d;started=true;life=Math.round(n(q.life,1,maxHp(),maxHp()));bossT=n(q.bossT,0,25,20);energy=n(q.energy,0,100,0);shield=!!q.shield;gx=n(q.gx,.05,.95,.5);
  for(const d of Array.isArray(q.drops)?q.drops.slice(0,3):[])drops.push({kind:d.kind==='pearl'?'pearl':'bullet',x:n(d.x,.1,.9,.5)*W,y:H*.4});
@@ -337,7 +342,7 @@ function hail(){
  const p=$('hail').firstElementChild;if(!p.childNodes.length)p.innerHTML=CRABPIC.replace(/^<svg[^>]*>|<\/svg>$/g,'');
  $('hail').hidden=false;$('open').classList.remove('call');void $('open').offsetWidth;$('open').classList.add('call');sfx('item');clearTimeout(hailT);hailT=setTimeout(()=>{$('hail').hidden=true},4200);hailNext=performance.now()+7000}
 
-const save=()=>{dirty=false;try{localStorage.setItem('dk',JSON.stringify({coins,best,kills,up,round,extra,pearls,pup,bank,bag,sound,music,run:runState()}))}catch(e){}};
+const save=()=>{dirty=false;try{localStorage.setItem('dk',JSON.stringify({coins,best,kills,up,round,extra,mig:2,pearls,pup,bank,bag,sound,music,run:runState()}))}catch(e){}};
 setInterval(()=>{if(dirty)save();if(typeof playing==='function'&&playing())hail()},1000);addEventListener('pagehide',save);
 function hud(){best=Math.max(best,coins);$('coins').textContent=coins.toLocaleString();$('round').textContent='Round '+round;hail();dirty=true}
 // drawing quality on touch screens: drops a step whenever the phone can't keep up
@@ -522,7 +527,7 @@ function hurt_(why){
  hurtT=.4;shake=.6;sfx('hurt');if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say(why,2);
  if(life<=0){const kept=Math.max(0,coins-500);bank+=kept;$('lost').textContent='You got as far as round '+round+'. '+(kept?kept.toLocaleString()+' golds washed up at the dock. ':'Nothing washed up at the dock this time. ')+'The crab took his upgrades back.';restart();$('shop').hidden=true;$('over').hidden=false}
 }
-// a new dive: everything bought at the crab's stall is gone. The cannon, savings and bag belong to the dock and stay
+// a new dive: everything bought at the crab's stall is gone. Savings and the bag belong to the dock and stay
 function restart(){
  told.clear();
  letGo.forEach(f=>f());
@@ -536,12 +541,12 @@ function restart(){
 $('again').onclick=()=>{goFull();$('over').hidden=true;started=true};
 function lobby(){if(typeof VERSION_READY!=='undefined')bigShown();root.classList.remove('dive');size();letGo.forEach(f=>f());$('lobby').hidden=false;$('over').hidden=true;$('shop').hidden=true;holding=false;for(const k in move)move[k]=false;
  const fresh=!started&&round===1&&coins<=500,b=n=>'<b>'+n.toLocaleString()+'</b>',gun_=SKINS[up.power].name.toLowerCase(),n=Object.values(bag).reduce((a,c)=>a+c,0);
- $('dnew').hidden=!(bank>=CANNON.costs[up.power]||Object.keys(GOODS).some(k=>bag[k]<GOODS[k].max&&bank>=GOODS[k].cost));
+ $('dnew').hidden=!(Object.keys(GOODS).some(k=>bag[k]<GOODS[k].max&&bank>=GOODS[k].cost));
  $('sbank').innerHTML=bank.toLocaleString()+COIN;$('spurse').innerHTML=coins.toLocaleString()+COIN;
- $('log').innerHTML=(fresh?`A ${gun_} cannon, three hearts and ${b(500)} golds to start with. Something large is asleep down there.`:`You left off in round ${b(round)} with ${b(coins)} golds.`)
+ $('log').innerHTML=(paidBack?`Barrels moved to the crab's stall, so the dock paid you back ${b(paidBack)} golds. `:'')+(fresh?`A ${gun_} cannon, three hearts and ${b(500)} golds to start with. Something large is asleep down there.`:`You left off in round ${b(round)} with ${b(coins)} golds.`)
   +`${n?` ${b(n)} thing${n>1?'s':''} in your bag.`:''}${best>500?` Best haul: ${b(best)}.`:''}`;
  $('play').textContent=fresh?'Dive in':'Keep going'}
-$('play').onclick=e=>{e.currentTarget.blur();goFull();$('lobby').hidden=true;started=true;root.classList.add('dive');size()};
+$('play').onclick=e=>{e.currentTarget.blur();goFull();$('lobby').hidden=true;started=true;paidBack=0;root.classList.add('dive');size()};
 $('home').onclick=lobby;$('quit').onclick=lobby;
 $('lshop').onclick=()=>toggle(true);
 const burst=(x,y,n,rgb,v=260)=>{for(let i=0;i<(lite?n/2:n)&&fx.length<(lite?110:320);i++){const a=rnd(0,6.28),q=rnd(.3,1)*v;fx.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,life:rnd(.15,.4),spark:rgb})}};
@@ -606,7 +611,8 @@ function useItem(k){if(!playing()||!bag[k])return;const o=gun();
  else{shake=1;sfx('boom');balls=[];fx.push({x:W/2,y:H*.45,wave:.8,life:.8,col:'#ffcf4a'},{x:W/2,y:H*.45,life:.35,boom:Math.min(W,H)*.5});for(const f of [...foes])if(!f.dead)damage(f,isBoss(f)?40:9999)}
  say({shield:'Bubble up.',ice:'Brrr.',bomb:'Boom.',patch:'Good as new.',flask:'The gourd is full.'}[k],1.5)}
 // ---- version, what's new, full screen ----
-const VERSION="1.4",NEWS=[
+const VERSION="1.5",NEWS=[
+ ['1.5','25 Dec',['Barrels are sold by the crab now, for the golds of the dive. Old ones were refunded to your dock savings.','Five hearts at most.','New for pearls: Fish fins. Your cannon rolls faster.','The magnet pulls smoothly.']],
  ['1.4','24 Dec',['Greased trigger calmed down: 7.8 shots a second at most, and it costs more.','Phones get a Full screen button right on the dock.','This list. New versions tell you when they arrive.']],
  ['1.3','24 Dec',['The crab shouts when you can afford something.','Bosses flinch, and you can see how hard you hit them.','Phones: about half the bullets.']],
  ['1.2','24 Dec',['Closing the page no longer heals you. Nice try.','Thumb sticks can\'t get stuck, and double taps don\'t zoom.']],
@@ -653,7 +659,7 @@ function step(dt){
  if(!boss){bossT-=dt;if(bossT<=0){for(const f of foes)fx.push({x:f.x,y:f.y,life:.3,ring:36});foes=[];balls=[];spawn(boss_(round));spawnT=5;intro=2.4;shake=.8;say('The '+NAME[boss_(round)]+' woke up.',3);sfx('roar')}}
  hurtT-=dt;shake=Math.max(0,shake-dt*1.6);intro-=dt;safeT-=dt;
  const dir=((move.right||move.d)?1:0)-((move.left||move.a)?1:0),edge=Math.min(.42,34/W);
- gx=Math.max(edge,Math.min(1-edge,gx+Math.max(-1,Math.min(1,dir+joyX*1.15))*(coarse?340*S/1.3:340)*dt/W));
+ gx=Math.max(edge,Math.min(1-edge,gx+Math.max(-1,Math.min(1,dir+joyX*1.15))*(1+pup.fins*.12)*(coarse?340*S/1.3:340)*dt/W));
  for(const f of foes){if(!isBoss(f)||f.x<0||f.x>W)continue;f.atk=(f.atk??1.5)-edt;
   if(f.atk<=0){const [wait,v,fan]=ATK[f.k];f.atk=wait*EASY.wait*(f.rage?.68:1);f.n=(f.n|0)+1;
    if(f.k==='kraken'&&f.n%2===0){slam(f);if(f.n%4===0)for(let i=0;i<5;i++)ink.push({x:W*rnd(.15,.85),y:H*rnd(.2,.6),r:rnd(60,110)*S,life:3.2,max:3.2})}
@@ -680,11 +686,15 @@ function step(dt){
   if(f.dir<0?f.x<-m:f.x>W+m){f.dead=true;if(isBoss(f)){bossT=25;zones=[];hurt('The '+NAME[f.k]+' escaped and took a heart.')}}
  }
  for(const b of balls){if(b.dead)continue;b.x+=b.vx*edt;b.y+=b.vy*edt;const o=gun();if(Math.hypot(b.x-o.x,b.y-o.y)<(b.k==='mob'?24:30)*S*EASY.body){b.dead=true;hurt('Ouch.')}else if(b.y>H+20||b.x<-20||b.x>W+20)b.dead=true}
- const pull=d=>{if(pup.magnet){const o=gun(),v=pup.magnet*110*dt;d.x+=Math.max(-v,Math.min(v,o.x-d.x))}},caught=d=>{const o=gun();return d.y>o.y-30*S&&Math.abs(d.x-o.x)<40*S};
- for(const d of drops){pull(d);d.y=Math.min(gun().y,d.y+150*dt);if(caught(d)){d.got=true;
+ // a damped spring: starts gently, glides in, never overshoots or shakes
+ const pull=(d,fall)=>{const o=gun(),m=pup.magnet;d.vx=d.vx||0;d.vy=d.vy??fall;
+  if(m){const k=m>1?3.4:2.1,dx=o.x-d.x,near=Math.max(0,1-Math.abs(dx)/(260*S));d.vx+=(k*k*dx-2*k*d.vx)*dt;d.vx=Math.max(-900,Math.min(900,d.vx));d.vy+=(fall*(1+near*m*.6)-d.vy)*Math.min(1,dt*4)}
+  d.x=Math.max(20,Math.min(W-20,d.x+d.vx*dt));d.y=Math.min(o.y,d.y+d.vy*dt)};
+ const caught=d=>{const o=gun();return d.y>o.y-30*S&&Math.abs(d.x-o.x)<(40+pup.magnet*10)*S};
+ for(const d of drops){pull(d,150);if(caught(d)){d.got=true;
   if(d.kind==='pearl'){pearls++;say('A pearl. The crab will want that.',2.5)}else{extra=Math.min(MAXX,extra+1);say(extra>1?'Triple shot.':'Double shot.',2.5)}sfx('win');hud()}}
  drops=drops.filter(d=>!d.got);
- for(const d of items){pull(d);d.y=Math.min(gun().y,d.y+125*dt);d.life-=dt;if(caught(d)){d.life=0;take(d.k)}}
+ for(const d of items){pull(d,125);d.life-=dt;if(caught(d)){d.life=0;take(d.k)}}
  items=items.filter(d=>d.life>0);
  for(const s of shots){
   s.x+=s.vx*dt;s.y+=s.vy*dt;
@@ -1089,7 +1099,7 @@ function draw(){
  for(const b of bolts){let {x,y}=b.a;const n=7;glow(b.b.x,b.b.y,34,'150,220,255',.9);for(const [c,w] of [['#7ac8ff',5],['#fff',2]])path(c,w,()=>{g.moveTo(b.a.x,b.a.y);for(let i=1;i<=n;i++)g.lineTo(b.a.x+(b.b.x-b.a.x)*i/n+(i<n?rnd(-13,13):0),b.a.y+(b.b.y-b.a.y)*i/n+(i<n?rnd(-13,13):0))})}
  for(const s of shots){glow(s.x,s.y,18,s.seen?'255,90,60':'255,200,60',.8);path(s.seen?'#ff8a6a':'#ffe58a',land?7:4,()=>{g.moveTo(s.x-s.vx*.035,s.y-s.vy*.035);g.lineTo(s.x,s.y)});circ(s.x,s.y,land?7:4,'#fff')}
  for(const d of drops){const y=0;g.save();g.translate(d.x,d.y+Math.sin(t*5)*4);if(land)g.scale(1.7,1.7);glow(0,y,40,'255,220,90',.9);g.textAlign='center';g.textBaseline='middle';if(d.kind==='pearl'){glow(0,y,46,'140,230,255',.9);circ(0,y,16,'#9fd8ee');circ(-1,y-2,13,'#e8fbff');circ(-5,y-7,4,'#fff')}else{circ(0,y,17,'#ffcf4a');circ(0,y,13,'#8d231c');g.fillStyle='#fff';g.font='18px '+BRUSH;g.fillText('+1',0,y)}g.font='14px '+BRUSH;g.fillStyle='#ffe58a';g.fillText('catch!',0,y-27);g.restore()}
- for(const d of items){if(d.life<2.5&&Math.sin(t*20)<0)continue;const y=d.y-8+Math.sin(t*4+d.x)*4;glow(d.x,y,38,ITEMS[d.k].rgb,.8);icon(d.k,d.x,y,land?27:16)}
+ for(const d of items){if(d.life<2.5&&Math.sin(t*20)<0)continue;d.bob=d.bob??Math.random()*6;const y=d.y-8+Math.sin(t*4+d.bob)*4;glow(d.x,y,38,ITEMS[d.k].rgb,.8);icon(d.k,d.x,y,land?27:16)}
  const o=gun(),a=Math.atan2(aim.y,aim.x);
  for(const z of zones){if(z.warn>0){const k=1-z.warn/EASY.warn;g.fillStyle=`rgba(255,60,50,${.12+.16*Math.abs(Math.sin(t*12))})`;g.fillRect(z.x-z.w,0,z.w*2,H);g.fillStyle='rgba(255,90,60,.4)';g.fillRect(z.x-z.w*k,0,z.w*2*k,H);path('#ff8a6a',2,()=>{g.moveTo(z.x-z.w,0);g.lineTo(z.x-z.w,H);g.moveTo(z.x+z.w,0);g.lineTo(z.x+z.w,H)})}
   else{const k=Math.min(1,(.42-z.life)*12)*Math.min(1,z.life*7),y=H*k;glow(z.x,y,z.w*3,'190,255,60',.7);path(PEN,z.w*1.9+8,()=>{g.moveTo(z.x,-40);g.lineTo(z.x,y-z.w)});path('#8f5bd6',z.w*1.9,()=>{g.moveTo(z.x,-40);g.lineTo(z.x,y-z.w)});for(let i=0;i<y-z.w;i+=30*S){circ(z.x+z.w*.45,i,8*S,'#ffc6dc')}}}
@@ -1139,6 +1149,7 @@ function draw(){
 }
 const INK='stroke="#2a1f17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
 const PIC={
+ fins:`<g ${INK}><path d="M22 9C34 8 43 15 44 26L60 58C62 66 55 71 48 66L41 61 35 68C31 72 25 70 24 65L21 58 14 60C8 61 6 55 8 50L15 26C15 16 16 10 22 9Z" fill="#3fa886"/><path d="M28 32 32 58M35 30 47 56M22 32 17 50" fill="none"/><path d="M17 23C24 19 34 19 43 24" fill="none" stroke="#f6bd3d" stroke-width="6"/></g>`,
  sharp:`<g ${INK}><path d="M22 66 21 34C21 22 27 11 34 5 41 11 47 22 47 34L46 66Z" fill="#f6bd3d"/><path d="M22 50H46L46 66H22Z" fill="#c8402c"/><path d="M27 30C27 23 30 18 33 15" fill="none" stroke="#fff3c0" stroke-width="4"/><path d="M8 20 15 24M6 36H14M60 20 53 24M62 36H54" fill="none"/></g>`,
  shield:`<g ${INK}><path d="M33 9C50 8 60 21 60 38 60 55 49 66 33 66 17 66 6 55 6 38 6 21 16 10 33 9Z" fill="#a9e6e0cc"/><path d="M15 36C15 27 20 20 27 18" fill="none" stroke="#fff" stroke-width="6"/><path d="M47 52 50 47" fill="none" stroke="#fff" stroke-width="5"/><path d="M55 6A5 5 0 1 0 55.1 6M61 70A3 3 0 1 0 61.1 70" fill="#a9e6e0"/></g>`,
  ice:`<g ${INK}><path d="M7 27 34 14 60 25 58 54 33 68 9 56Z" fill="#a8dcf0"/><path d="M7 27 33 39 60 25 34 14Z" fill="#e4f7ff"/><path d="M33 39V68" fill="none"/><path d="M15 38 22 50M43 47 51 39" fill="none" stroke="#fff" stroke-width="4"/></g>`,
@@ -1160,7 +1171,7 @@ const CRAB={hello:["Back already? Mind the wet paint.","Everything here fell off
  sold:["Pleasure. Try not to die with it.","Good pick. My cousin swore by it.","Sold! Don't point it at me.","That'll sting somebody."],
  swap:["One pearl. Don't ask where I got it."],full:["You've cleaned me out of those."]};
 const CRABPIC=`<svg viewBox="0 0 136 112" aria-hidden="true"><g stroke="#2a1f17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 84 14 97M36 91 23 107M103 83 122 95M99 91 112 107" fill="none" stroke-width="6"/><path d="M33 72C20 70 12 60 15 49 5 44 3 30 11 21 15 25 17 29 18 34 21 27 27 23 33 24 36 36 30 47 23 50 23 57 29 62 37 63Z" fill="#e2603a"/><path d="M102 70C114 69 121 60 119 50 129 46 133 33 126 23 121 26 119 30 118 35 114 28 108 25 102 27 100 38 105 48 112 51 112 57 107 61 99 62Z" fill="#e2603a"/><path d="M27 74C27 56 46 48 68 48 91 48 108 57 108 74 108 91 91 100 67 100 44 100 27 91 27 74Z" fill="#ec6d42"/><path d="M53 52 51 37M83 52 86 38" stroke-width="5"/><circle cx="51" cy="37" r="10" fill="#fff8e4"/><circle cx="86" cy="38" r="10" fill="#fff8e4"/><path d="M27 30C44 20 59 7 70 4 80 9 93 21 111 30 88 36 50 37 27 30Z" fill="#dcb565"/><path d="M44 24Q69 30 95 24" fill="none" stroke="#c8402c" stroke-width="5"/><path d="M66 75C58 69 47 72 43 82 52 84 61 83 67 77 74 83 83 84 92 81 88 71 76 69 68 75Z" fill="#f8efd6"/><path d="M59 87Q68 92 77 87" fill="none"/></g><circle cx="54" cy="40" r="4" fill="#2a1f17"/><circle cx="88" cy="41" r="4" fill="#2a1f17"/><path d="M37 66q3-3 6-2M93 64q4 0 6 3" stroke="#a83a1e" stroke-width="3" fill="none"/></svg>`,GULLPIC=`<svg viewBox="0 0 136 112" aria-hidden="true"><g ${INK}><path d="M55 95 53 109 44 109M80 95 82 109 91 109" fill="none" stroke="#e8902a" stroke-width="6"/><path d="M28 98C20 74 32 56 45 48 40 26 52 13 70 13 89 13 98 27 93 46 110 58 116 78 108 98 82 103 52 103 28 98Z" fill="#fbf6e6"/><path d="M29 97C18 82 22 64 36 56 46 68 47 86 40 99Z" fill="#a9b7bd"/><path d="M107 97C117 83 114 65 101 56 92 68 90 86 96 99Z" fill="#a9b7bd"/><path d="M80 34C96 32 110 37 119 46 108 50 94 51 80 47Z" fill="#f6a92e"/><path d="M82 41 113 45" fill="none"/><path d="M47 19C47 8 58 2 71 3 84 4 92 9 91 19 77 14 61 14 47 19Z" fill="#2f5f8c"/><path d="M44 21C58 14 80 14 96 21L95 26C79 20 60 20 45 26Z" fill="#f1e6c9"/><path d="M52 60C62 67 79 67 89 60L88 68C80 73 62 73 53 68Z" fill="#c8402c"/><path d="M66 71 60 86 72 82 78 87 76 71Z" fill="#c8402c"/></g><circle cx="74" cy="33" r="4.500" fill="#2a1f17"/><circle cx="56" cy="34" r="4.500" fill="#2a1f17"/><path d="M50 27 60 29M70 28 80 26" stroke="#2a1f17" stroke-width="3.500" stroke-linecap="round"/></svg>`;
-const GULL={hello:["Golds that wash up, I count. Then I sell you things.","Morning. Or evening. I'm a gull.","Take a duck. Trust me on the duck.","The barrel's yours for good. No wet hands on it."],
+const GULL={hello:["Golds that wash up, I count. Then I sell you things.","Morning. Or evening. I'm a gull.","Take a duck. Trust me on the duck.","Bubbles, bombs, ducks. The barrels went to the crab."],
  poor:["That jar's looking thin.","I'd give it to you, but I won't."],sold:["In the bag it goes.","Don't open it before you're wet.","Wise. Very wise."],full:["Your bag can't take another one."],swap:[""]};
 let dock=false;const says=k=>pick((dock?GULL:CRAB)[k]);
 function awning(c){let a='';const n=14,w=980/n;for(let i=0;i<n;i++){const x=i*w,d=52+(i*37%9);a+=`<path d="M${x} 0H${x+w+.5}V${d-12}Q${x+w*.8} ${d+9} ${x+w*.45} ${d+3}T${x} ${d-12}Z" fill="${i%2?'#f1e6c9':c}"/><path d="M${x} 0V${d-12}" stroke="#0003" stroke-width="3"/>`}$('awning').innerHTML=a+'<path d="M0 5H980" stroke="#5a2c14" stroke-width="12"/>'}
@@ -1170,23 +1181,24 @@ function shop(){
   return `<button class="tag ${gone?'gone':poor?'poor':''}" data-buy="${kind}" data-k="${k}" ${gone?'disabled':''}>${k==='power'?'<canvas class="pic" id="pv" width="132" height="156"></canvas>':picOf(k)}<b>${u.name}</b><i>${u.info(l,gone?0:l+1)}</i>${tally(l,m)}<span class="price"><kbd>${key}</kbd>${gone?'':c.toLocaleString()}${sign}</span>${gone?'<span class="stamp">sold out</span>':''}</button>`};
  const shelf=(a,b,c,x='')=>`<div class="shelf">${a} <span>${b}</span>${x}</div><div class="tags">${c}</div>`;
  $('shop').classList.toggle('dock',dock);$('who').innerHTML=dock?GULLPIC:CRABPIC;$('closet').textContent=dock?'Close shop':'Back to sea';awning(dock?'#2f5f8c':'#c8402c');$('line').textContent=crabSays;
- document.documentElement.classList.toggle('dock4',dock);const swapBtn=`<button class="plank" id="swap" data-buy="swap" ${coins<PEARL_PRICE?'disabled':''}>Swap ${PEARL_PRICE.toLocaleString()} golds for a pearl<kbd style="margin-left:10px;text-shadow:none">7</kbd></button>`;
+ document.documentElement.classList.toggle('dock4',!dock);const swapBtn=`<button class="plank" id="swap" data-buy="swap" ${coins<PEARL_PRICE?'disabled':''}>Swap ${PEARL_PRICE.toLocaleString()} golds for a pearl<kbd style="margin-left:10px;text-shadow:none">9</kbd></button>`;
  if(dock){
   $('shelves').innerHTML=shelf('Washed up at the dock',bank.toLocaleString()+(land?' golds to spend. What you hold when a dive ends lands here.':' golds to spend. Whatever you hold when a dive ends lands here, minus your first 500.'),
-   upTag('power','power',CANNON,up.power,bank,COIN)+Object.entries(GOODS).map(([k,u])=>{key++;const full=bag[k]>=u.max,poor=!full&&bank<u.cost;return `<button class="tag ${full?'full':poor?'poor':''}" data-buy="bag" data-k="${k}">${picOf(k)}<b>${u.name}</b><i>${u.info}</i><span class="count">${land?bag[k]+' of '+u.max:bag[k]?bag[k]+' of '+u.max+' in your bag':'carry up to '+u.max}</span><span class="price"><kbd>${key}</kbd>${u.cost.toLocaleString()}${COIN}</span>${full?'<span class="stamp">bag full</span>':''}</button>`}).join(''));
-  const p=$('pv').getContext('2d');p.setTransform(1.5,0,0,1.5,0,0);p.translate(44,70);cannonArt(p,Math.min(SKINS.length-1,up.power+1),.18,0);
- }else $('shelves').innerHTML=shelf('Paid in golds','you have '+coins.toLocaleString()+'. These last until the sea wins.',Object.entries(UPS).map(([k,u])=>upTag('up',k,u,up[k],coins,COIN)).join(''))
+   Object.entries(GOODS).map(([k,u])=>{key++;const full=bag[k]>=u.max,poor=!full&&bank<u.cost;return `<button class="tag ${full?'full':poor?'poor':''}" data-buy="bag" data-k="${k}">${picOf(k)}<b>${u.name}</b><i>${u.info}</i><span class="count">${land?bag[k]+' of '+u.max:bag[k]?bag[k]+' of '+u.max+' in your bag':'carry up to '+u.max}</span><span class="price"><kbd>${key}</kbd>${u.cost.toLocaleString()}${COIN}</span>${full?'<span class="stamp">bag full</span>':''}</button>`}).join(''));
+ }else{
+  $('shelves').innerHTML=shelf('Paid in golds','you have '+coins.toLocaleString()+'. These last until the sea wins.',Object.entries(UPS).map(([k,u])=>upTag('up',k,u,up[k],coins,COIN)).join(''))
   +shelf('Paid in pearls',pearls?'you have '+pearls:land?'none yet':'you have none yet. Bosses drop them after your triple shot.',Object.entries(PUPS).map(([k,u])=>upTag('pup',k,u,pup[k],pearls,PEARL)).join(''),land?swapBtn:'')
   +(land?'':swapBtn);
+  const p=$('pv').getContext('2d');p.setTransform(1.5,0,0,1.5,0,0);p.translate(44,70);cannonArt(p,Math.min(SKINS.length-1,up.power+1),.18,0)}
 }
 // the crab sells during a dive, the gull sells at the dock
 function toggle(open){if(open&&!$('over').hidden)return;$('hail').hidden=true;$('shop').hidden=!open;holding=false;for(const k in move)move[k]=false;if(open){dock=!$('lobby').hidden;crabSays=says('hello');shop();$('shop').scrollTop=0}else if(!$('lobby').hidden)lobby()}
 onTap($('open'),()=>{$('open').blur();toggle(true)});onTap($('hail'),()=>{$('hail').hidden=true;toggle(true)});$('close').onclick=()=>toggle(false);
 function buy(kind,k){
- const [cost,have]=kind==='up'?[UPS[k].costs[up[k]],coins]:kind==='pup'?[PUPS[k].costs[pup[k]],pearls]:kind==='power'?[CANNON.costs[up.power],bank]:kind==='bag'?[bag[k]<GOODS[k].max?GOODS[k].cost:undefined,bank]:[PEARL_PRICE,coins];
+ const [cost,have]=kind==='up'?[UPS[k].costs[up[k]],coins]:kind==='pup'?[PUPS[k].costs[pup[k]],pearls]:kind==='bag'?[bag[k]<GOODS[k].max?GOODS[k].cost:undefined,bank]:[PEARL_PRICE,coins];
  if(cost===undefined||have<cost){crabSays=says(cost===undefined?'full':'poor');$('line').textContent=crabSays;sfx('clink');return}
  if(kind==='up'){coins-=cost;up[k]++}else if(kind==='pup'){pearls-=cost;pup[k]++;if(k==='heart')life=Math.min(maxHp(),life+1)}
- else if(kind==='power'){bank-=cost;up.power++}else if(kind==='bag'){bank-=cost;bag[k]++}else{coins-=cost;pearls++}
+ else if(kind==='bag'){bank-=cost;bag[k]++}else{coins-=cost;pearls++}
  crabSays=says(kind==='swap'?'swap':'sold');sfx('buy');hud();save();shop();const b=document.querySelector(`[data-buy=${kind}]${k?`[data-k=${k}]`:''}`);if(b)b.classList.add('bump')}
 $('shelves').onclick=e=>{const b=e.target.closest('[data-buy]');if(b&&!b.disabled)buy(b.dataset.buy,b.dataset.k)};
 onTap($('bag'),e=>{const b=e.target.closest('button');if(b){b.blur();useItem(b.dataset.k)}});
