@@ -297,8 +297,14 @@ const PEARL_PRICE=5000,PUPS={
  magnet:{name:'Old magnet',costs:[1,2],info:(l,n)=>n?(n>1?'Drops rush over to you.':'Drops drift your way.'):'Drops rush over to you.'}};
 const pup={heart:0,breath:0,magnet:0},maxHp=()=>3+pup.heart;
 try{const d=JSON.parse(localStorage.getItem('dk')||'null');if(d){pearls=Math.max(0,d.pearls|0);bank=Math.max(0,d.bank|0);for(const k in bag)bag[k]=Math.max(0,Math.min(GOODS[k].max,(d.bag&&d.bag[k])|0));sound=d.sound!==false;music=d.music!==false;for(const k in pup)pup[k]=Math.max(0,Math.min(PUPS[k].costs.length,(d.pup&&d.pup[k])|0))}}catch(e){}
-let dirty=false;
-const save=()=>{dirty=false;try{localStorage.setItem('dk',JSON.stringify({coins,best,kills,up,round,extra,pearls,pup,bank,bag,sound,music}))}catch(e){}};
+// the dive in progress, so reloading the page is never a way out of a fight
+function runState(){const b=foes.find(f=>isBoss(f)&&!f.dead);return{on:started,life,bossT,energy,shield,gx,boss:b?{k:b.k,hp:b.hp,rage:!!b.rage,life:b.life,x:b.x/W,y:b.by/H,dir:b.dir}:null,drops:drops.map(d=>({kind:d.kind,x:d.x/W}))}}
+function resumeRun(){let q;try{q=JSON.parse(localStorage.getItem('dk')||'null').run}catch(e){}if(!q||!q.on)return;
+ const n=(v,a,b,d)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):d;started=true;life=Math.round(n(q.life,1,maxHp(),maxHp()));bossT=n(q.bossT,0,25,20);energy=n(q.energy,0,100,0);shield=!!q.shield;gx=n(q.gx,.05,.95,.5);
+ for(const d of Array.isArray(q.drops)?q.drops.slice(0,3):[])drops.push({kind:d.kind==='pearl'?'pearl':'bullet',x:n(d.x,.1,.9,.5)*W,y:H*.4});
+ const b=q.boss;if(b&&b.k===boss_(round)){foes=[];spawn(b.k);const f=foes[0];f.hp=n(b.hp,1,f.max,f.max);f.rage=!!b.rage;f.life=n(b.life,0,999,0);f.dir=b.dir<0?-1:1;f.x=n(b.x,.05,.95,.5)*W;f.by=f.y=n(b.y,.2,.65,.4)*H;spawnT=2}}
+let started=false,dirty=false;
+const save=()=>{dirty=false;try{localStorage.setItem('dk',JSON.stringify({coins,best,kills,up,round,extra,pearls,pup,bank,bag,sound,music,run:runState()}))}catch(e){}};
 setInterval(()=>{if(dirty)save()},1000);addEventListener('pagehide',save);
 function hud(){best=Math.max(best,coins);$('coins').textContent=coins.toLocaleString();$('round').textContent='Round '+round;$('afford').hidden=!Object.keys(UPS).some(k=>coins>=UPS[k].costs[up[k]])&&!Object.keys(PUPS).some(k=>pearls>=PUPS[k].costs[pup[k]]);dirty=true}
 // drawing quality on touch screens: drops a step whenever the phone can't keep up
@@ -454,7 +460,8 @@ $('snd').onclick=()=>{sound=!sound;pressed();dirty=true;audio();sfx('ready')};
 $('mus').onclick=()=>{music=!music;pressed();dirty=true;audio();if(ac)musG.gain.setTargetAtTime(music?.55:0,ac.currentTime,.05)};
 const playing=()=>!ask&&$('shop').hidden&&$('over').hidden&&$('lobby').hidden;
 
-function hurt(why){
+function hurt(why){const was=life+'/'+shield+'/'+bag.duck;hurt_(why);if(was!==life+'/'+shield+'/'+bag.duck)save()}
+function hurt_(why){
  if(!$('over').hidden||safeT>0)return;
  if(shield&&!why.includes('escaped')){shield=false;safeT=1.2;shake=.3;sfx('clink');sfx('zap');const o=gun();fx.push({x:o.x,y:o.y,wave:.5,life:.5,col:'#8fffd8',small:true});say('The shield took it.',1.6);return}
  safeT=1.6;combo=0;
@@ -479,7 +486,6 @@ function lobby(){root.classList.remove('dive');size();letGo.forEach(f=>f());$('l
  $('log').innerHTML=(fresh?`A ${gun_} cannon, three hearts and ${b(500)} golds to start with. Something large is asleep down there.`:`You left off in round ${b(round)} with ${b(coins)} golds.`)
   +`${n?` ${b(n)} thing${n>1?'s':''} in your bag.`:''}${best>500?` Best haul: ${b(best)}.`:''}`;
  $('play').textContent=fresh?'Dive in':'Keep going'}
-let started=false;
 $('play').onclick=e=>{e.currentTarget.blur();goFull();$('lobby').hidden=true;started=true;root.classList.add('dive');size()};
 $('home').onclick=lobby;$('quit').onclick=lobby;
 $('lshop').onclick=()=>toggle(true);
@@ -1108,8 +1114,8 @@ let shownE=-1;
 function ultBar(){pockets();const e=Math.floor(energy);if(e===shownE)return;shownE=e;$('fire').setAttribute('transform','translate(0 '+(86-e*.84)+')');$('ult').classList.toggle('ready',e>=100);$('ultt').textContent=e>=100?(coarse?'tap me!':'breathe!'):e<1?'empty':e+'%'}
 let last=performance.now();
 function loop(now){if(coarse&&now-last<10)return requestAnimationFrame(loop); // no need for 120 frames a second
- const dt=Math.min(.05,(now-last)/1000);if(playing())pace(now-last);last=now;if(W&&H){if(playing()){slow-=dt;step(slow>0?dt*.25:dt)}else if(!calm)t+=dt*.5;draw();ultBar()}requestAnimationFrame(loop)}
-hud();lobby();requestAnimationFrame(loop);
+ const dt=Math.min(.05,(now-last)/1000);if(playing()){dirty=true;pace(now-last)}last=now;if(W&&H){if(playing()){slow-=dt;step(slow>0?dt*.25:dt)}else if(!calm)t+=dt*.5;draw();ultBar()}requestAnimationFrame(loop)}
+resumeRun();hud();lobby();requestAnimationFrame(loop);
 </script>
 
 </body></html>
