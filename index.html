@@ -205,7 +205,10 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
 #ranks{background:var(--gold);transform:rotate(1deg)}#ranks i{font-style:normal;color:#fff;background:var(--red);border-radius:9px;padding:0 7px;margin-left:7px}
 #acct small{font:15px/1 var(--hand);color:#7a6547;margin-left:9px}
 .land #corner{bottom:calc(var(--b) + 40px);gap:9px}.land #acct,.land #ranks{font-size:18px;padding:6px 14px 7px;max-width:210px}.land #acct small{font-size:13px;margin-left:6px}
-#acc{z-index:7}#acc .acts{gap:12px 16px}#acc .plank{font-size:24px}#acc .plank:disabled{opacity:.55}
+#acc{z-index:7}.page .x{position:absolute;right:6px;top:6px;z-index:2;width:52px;height:52px;display:grid;place-items:center}.page .x:hover{transform:rotate(8deg) scale(1.12)}.land .page .x{right:2px;top:2px;width:48px;height:48px}
+#note .page{padding-top:32px}#nb{max-height:56vh;overflow-y:auto;scrollbar-width:thin}#nb h3 small{font-size:19px;color:#5c4a30}
+:is(#note,#acc) h2{margin-right:44px}
+#acc .acts{gap:12px 16px}#acc .plank{font-size:24px}#acc .plank:disabled{opacity:.55}
 #acc input{display:block;width:100%;box-sizing:border-box;margin:8px 0 4px;padding:8px 14px 9px;font:27px/1.2 var(--hand);color:var(--ink);background:#fff8;border:0;border-bottom:3px solid #2a1f17;border-radius:8px 10px 0 0;user-select:text;-webkit-user-select:text}
 #acc .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}#acc .two div{border:2.5px dashed #7a6547;border-radius:12px 9px 13px 8px;padding:8px 12px 10px}#acc .two h3{margin:0 0 3px}
 #ab{max-height:56vh;overflow-y:auto;scrollbar-width:thin}
@@ -228,8 +231,8 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
   <ul id="how"><li class="keys">Hold the mouse to shoot. <kbd>A</kbd> <kbd>D</kbd> to dodge.</li><li class="keys"><kbd>E</kbd> opens the crab's stall. <kbd>Q</kbd> breathes fire once the gourd is full. <kbd>1</kbd> to <kbd>5</kbd> use what's in your bag.</li><li class="touch">Left thumb moves. Right thumb aims and shoots. Tap the gourd when it's full.</li><li>The crab's upgrades last one dive. What you buy at the dock is yours to keep.</li></ul>
  </div></div>
  <div id="over" hidden><div class="page"><h2 id="sw">The sea won.</h2><p id="lost"></p><div class="acts"><button class="plank" id="again">Go again</button><button class="scrap" id="quit">back to the dock</button></div></div></div>
- <div id="acc" hidden><div class="page"><h2 id="ah"></h2><div id="ab"></div><div class="acts" id="aa"></div></div></div>
- <div id="note" hidden><div class="page"><h2 id="nh"></h2><div id="nb"></div><div class="acts"><button class="plank" id="nclose">Got it</button></div></div></div>
+ <div id="acc" hidden><div class="page"><button class="x" id="ax" aria-label="Close"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#c8402c" stroke-width="5" stroke-linecap="round"><path d="M4 5C10 10 16 16 22 22M21 4C16 10 10 15 5 22"/></svg></button><h2 id="ah"></h2><div id="ab"></div><div class="acts" id="aa"></div></div></div>
+ <div id="note" hidden><div class="page"><button class="x" id="nx" aria-label="Close"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#c8402c" stroke-width="5" stroke-linecap="round"><path d="M4 5C10 10 16 16 22 22M21 4C16 10 10 15 5 22"/></svg></button><h2 id="nh"></h2><div id="nb"></div><div class="acts"><button class="plank" id="nclose">Got it</button></div></div></div>
  <div id="hud">
   <div id="purse"><div><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2C27 1 33 9 32 18 31 28 24 33 15 32 6 31 1 24 2 15 3 7 9 2 17 2Z" fill="#f6bd3d" stroke="#5a2c0c" stroke-width="2.5"/><path d="M12 12 22 11.5 22.5 22 12.5 22.5Z" fill="#5a2c0c"/><path d="M7 15C8 10 11 7 15 6" fill="none" stroke="#fff3c0" stroke-width="2.5" stroke-linecap="round"/></svg><span id="coins">500</span></div><div id="hearts"></div></div>
   <div id="topr"><nav><button class="scrap" id="snd">sound</button><button class="scrap" id="mus">music</button><button class="scrap" id="full">full</button><button class="scrap" id="home">leave</button></nav><div id="round">Round 1</div><div id="shells"></div></div>
@@ -634,20 +637,21 @@ function useItem(k){if(!playing()||!bag[k])return;const o=gun();
  else{shake=1;sfx('boom');balls=[];fx.push({x:W/2,y:H*.45,wave:.8,life:.8,col:'#ffcf4a'},{x:W/2,y:H*.45,life:.35,boom:Math.min(W,H)*.5});for(const f of [...foes])if(!f.dead)damage(f,isBoss(f)?40:9999)}
  say({shield:'Bubble up.',ice:'Brrr.',bomb:'Boom.',patch:'Good as new.',flask:'The gourd is full.'}[k],1.5)}
 // ---- version, what's new, full screen ----
-const VERSION="1.7",NEWS=[
- ['1.7','25 Dec',['A leaderboard: the round you reached, then how long you lasted. Guests aren\'t on it.','Friends. Swap codes and see who dives deeper.','Every dive has a clock now.']],
- ['1.6','25 Dec',['Sign in with Google and pick a name. One save for your phone and your computer.','No account needed. Without one the game stays as it was.']],
- ['1.5','25 Dec',['Barrels are sold by the crab now, for the golds of the dive. Old ones were refunded to your dock savings.','Five hearts at most.','New for pearls: Fish fins. Your cannon rolls faster.','The magnet pulls smoothly.']],
- ['1.4','24 Dec',['Greased trigger calmed down: 7.8 shots a second at most, and it costs more.','Phones get a Full screen button right on the dock.','This list. New versions tell you when they arrive.']],
- ['1.3','24 Dec',['The crab shouts when you can afford something.','Bosses flinch, and you can see how hard you hit them.','Phones: about half the bullets.']],
- ['1.2','24 Dec',['Closing the page no longer heals you. Nice try.','Thumb sticks can\'t get stuck, and double taps don\'t zoom.']],
- ['1.1','24 Dec',['Phones play sideways, on the same sea as computers.']],
- ['1.0','24 Dec',['The dock opens. Five bosses, two shops, one cannon with feelings.']]];
+const VERSION="1.8",NEWS=[
+ ['1.8','25 December 2026',['Signing in on phones: the Google window opens on the first tap, and the button comes back if the window gets lost.','A cross to close every page, and real dates in this list.']],
+ ['1.7','25 December 2026',['A leaderboard: the round you reached, then how long you lasted. Guests aren\'t on it.','Friends. Swap codes and see who dives deeper.','Every dive has a clock now.']],
+ ['1.6','25 December 2026',['Sign in with Google and pick a name. One save for your phone and your computer.','No account needed. Without one the game stays as it was.']],
+ ['1.5','25 December 2026',['Barrels are sold by the crab now, for the golds of the dive. Old ones were refunded to your dock savings.','Five hearts at most.','New for pearls: Fish fins. Your cannon rolls faster.','The magnet pulls smoothly.']],
+ ['1.4','24 December 2026',['Greased trigger calmed down: 7.8 shots a second at most, and it costs more.','Phones get a Full screen button right on the dock.','This list. New versions tell you when they arrive.']],
+ ['1.3','24 December 2026',['The crab shouts when you can afford something.','Bosses flinch, and you can see how hard you hit them.','Phones: about half the bullets.']],
+ ['1.2','24 December 2026',['Closing the page no longer heals you. Nice try.','Thumb sticks can\'t get stuck, and double taps don\'t zoom.']],
+ ['1.1','24 December 2026',['Phones play sideways, on the same sea as computers.']],
+ ['1.0','24 December 2026',['The dock opens. Five bosses, two shops, one cannon with feelings.']]];
 function note(title,html){$('nh').textContent=title;$('nb').innerHTML=html;$('nb').scrollTop=0;$('note').hidden=false}
-$('nclose').onclick=()=>{$('note').hidden=true};
+$('nclose').onclick=$('nx').onclick=()=>{$('note').hidden=true};$('note').onclick=e=>{if(e.target===$('note'))$('note').hidden=true};
 let seen='';try{seen=localStorage.getItem('dk-seen')||''}catch(e){}
 let newer='';
-function verTag(){const v=$('ver');v.classList.toggle('fresh',!!newer);v.innerHTML=newer?`Version ${newer} is out! Tap to get it`:`v${VERSION} · what's new${seen!==VERSION?'<i>new</i>':''}`}
+function verTag(){const v=$('ver');v.classList.toggle('fresh',!!newer);v.innerHTML=newer?`Version ${newer} is out! Tap to get it`:`v${VERSION} · ${NEWS[0][1].replace(/ 20\d\d/,'').replace('December','Dec')} · what's new${seen!==VERSION?'<i>new</i>':''}`}
 $('ver').onclick=()=>{if(newer){save();location.replace(location.pathname+'?v='+encodeURIComponent(newer));return}
  seen=VERSION;try{localStorage.setItem('dk-seen',VERSION)}catch(e){}verTag();note("What's new",NEWS.map(([v,d,l])=>`<h3>v${v}<small>${d}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''))};
 verTag();
@@ -680,10 +684,11 @@ function touched(now){seq++;if(now)soon=true;if(acc&&!acc.pend){acc.pend=true;ke
 function acctTag(){const a=$('acct');a.hidden=$('ranks').hidden=!ownSite;$('ranks').textContent='Leaderboard';if(knocks){const k=document.createElement('i');k.textContent=knocks;$('ranks').append(k)}a.textContent=acc?acc.name:'Sign in';const m=document.createElement('small');m.textContent=!acc?'keep your save':clash?'two saves!':cloudBad?'not saved online':'';if(m.textContent)a.append(m)}
 function sheet(title,html,acts){$('ah').textContent=title;$('ab').innerHTML=html;$('aa').innerHTML='';for(const [t,f,small] of acts){const b=document.createElement('button');b.className=small?'scrap':'plank';b.textContent=t;b.onclick=f;$('aa').append(b)}$('acc').hidden=false;return $('aa').firstElementChild}
 function shut(){$('acc').hidden=true}
-function loadFb(){return fbWait=fbWait||Promise.all(['app','auth','firestore-lite'].map(n=>import(SDK+n+'.js'))).then(([a,u,f])=>{const app=a.initializeApp(FB);return fb={...u,...f,auth:u.getAuth(app),db:f.getFirestore(app)}}).catch(e=>{fbWait=null;throw e})}
+$('ax').onclick=()=>{gate?guest():shut()};
+function loadFb(){return fbWait=fbWait||Promise.all(['app','auth','firestore-lite'].map(n=>import(SDK+n+'.js'))).then(([a,u,f])=>{const app=a.initializeApp(FB);const auth=u.getAuth(app);return Promise.race([auth.authStateReady(),new Promise(q=>setTimeout(q,9000))]).then(()=>fb={...u,...f,auth,db:f.getFirestore(app)})}).catch(e=>{fbWait=null;throw e})}
 const mine=()=>fb.doc(fb.db,'players',user.uid);
 async function pull(){const d=await fb.getDoc(mine());return d.exists()?d.data():null}
-const whatWent=e=>{const c=String(e&&e.code||'');return /popup-closed|cancelled-popup|user-cancelled/.test(c)?'You closed the Google window. Try again whenever you like.':/popup-blocked/.test(c)?'The browser blocked the Google window. Allow pop-ups for this page, then try again.':/unauthorized-domain|operation-not-allowed|configuration-not-found|permission-denied|not-found|failed-precondition/.test(c)?`This part isn't switched on yet. (${tame(c)})`:/disallowed|not-supported|web-storage/.test(c)?'This browser can\'t do it. Open the page in Safari or Chrome.':'No luck reaching the cloud. Check the internet and try again.'};
+const whatWent=e=>{const c=String(e&&e.code||'');return /popup-closed|cancelled-popup|user-cancelled/.test(c)?'You closed the Google window. Try again whenever you like.':/popup-blocked/.test(c)?'The browser blocked the Google window. Tap the button once more. If it happens again, allow pop-ups for this page in the browser\'s settings.':/unauthorized-domain|operation-not-allowed|configuration-not-found|permission-denied|not-found|failed-precondition/.test(c)?`This part isn't switched on yet. (${tame(c)})`:/disallowed|not-supported|web-storage/.test(c)?'This browser can\'t do it. Open the page in Safari or Chrome, not from an app or the home screen.'+(c?` (${tame(c)})`:''):'No luck reaching the cloud. Check the internet and try again.'+(c?` (${tame(c)})`:'')};
 // one write. Every save carries the next number, so two devices can never quietly overwrite each other
 async function send(){
  if(!acc||!user||user.uid!==acc.uid||clash||sending||frozen)return false;sending=true;lastSend=performance.now();soon=false;const at=seq,rev=acc.rev+1;
@@ -728,9 +733,12 @@ async function signedIn(){ // right after the Google window
  if(c){if(others||freshHere())return adopt(c);clash=c;return twoSaves()}
  if(others){frozen=true;acc={uid:user.uid,name:'Diver '+(100+Math.random()*900|0),rev:0,pend:true,due:true};keepAcc();try{localStorage.removeItem('dk')}catch(e){}return location.reload()}
  acc={uid:user.uid,name:'Diver '+(100+Math.random()*900|0),rev:0,pend:true,due:true};keepAcc();shut();askName(true)}
-async function google(btn){gate=false;btn.disabled=true;btn.textContent='Waiting for Google';
- try{const p=new fb.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});user=(await fb.signInWithPopup(fb.auth,p)).user;btn.textContent='Looking for your save';await signedIn()}
- catch(e){if(!acc||acc.uid!==(user&&user.uid)){try{await fb.signOut(fb.auth)}catch(_){}user=null}signSheet(whatWent(e))}}
+let tryNo=0;
+async function google(btn){const my=++tryNo,was=gate;btn.disabled=true;btn.textContent='Waiting for Google';
+ // some phones never report back when the window is lost: the button returns so nobody is stuck
+ setTimeout(()=>{if(my===tryNo&&!user&&btn.isConnected){btn.disabled=false;btn.textContent='Try again'}},7000);
+ try{const p=new fb.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});const got=await fb.signInWithPopup(fb.auth,p);if(my!==tryNo)return;user=got.user;gate=false;btn.textContent='Looking for your save';await signedIn()}
+ catch(e){if(my!==tryNo)return;gate=was;if(!acc||acc.uid!==(user&&user.uid)){try{await fb.signOut(fb.auth)}catch(_){}user=null}signSheet(whatWent(e))}}
 const inApp=/\bLine\//i.test(navigator.userAgent)?'LINE':/FBAN|FBAV|FB_IAB/.test(navigator.userAgent)?'Facebook':/Instagram/.test(navigator.userAgent)?'Instagram':/MicroMessenger/.test(navigator.userAgent)?'WeChat':'';
 const guest=()=>{gate=false;try{localStorage.setItem('dk-guest','1')}catch(e){}shut()};
 function signSheet(err){const no=gate?['play as guest',guest,1]:['close',shut,1],title=gate?"Who's diving?":'Sign in';
