@@ -213,6 +213,7 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
 #acc input{display:block;width:100%;box-sizing:border-box;margin:8px 0 4px;padding:8px 14px 9px;font:27px/1.2 var(--hand);color:var(--ink);background:#fff8;border:0;border-bottom:3px solid #2a1f17;border-radius:8px 10px 0 0;user-select:text;-webkit-user-select:text}
 #acc .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}#acc .two div{border:2.5px dashed #7a6547;border-radius:12px 9px 13px 8px;padding:8px 12px 10px}#acc .two h3{margin:0 0 3px}
 #ab{max-height:56vh;overflow-y:auto;scrollbar-width:thin}
+#duo{--p:#7a3f8c}.land #duo{font-size:23px}.land #lobby>div{max-width:650px}.land #lobby .acts{gap:14px}
 #ping{position:absolute;left:50%;top:calc(var(--t) + 6px);translate:-50% 0;z-index:8;pointer-events:none;max-width:min(560px,80%);padding:9px 20px 11px;font:23px/1.1 var(--brush);color:var(--ink);background:#8fd6b8;border:3px solid #2a1f17;border-radius:18px 22px 16px 24px;box-shadow:0 5px 0 #0006;text-align:center;animation:hail .35s cubic-bezier(.3,1.7,.5,1)}.land #ping{font-size:18px;padding:6px 14px 8px}
 #pad{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}#pad button{height:44px;font:24px/1 var(--brush);color:var(--paper);background:var(--wood);border-radius:7px 9px 6px 8px;box-shadow:0 3px 0 #0005}#pad button:active{transform:translateY(2px);box-shadow:none}#pad .del{background:var(--red)}
 #slots{display:flex;gap:8px;margin:0 0 10px}#slots b{width:38px;height:40px;display:grid;place-items:center;font:30px/1 var(--brush);color:var(--red);border-bottom:3px solid #2a1f17}
@@ -221,7 +222,7 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
 #acc .bad{color:var(--red)}
 #round small{font:.72em/1 var(--hand);opacity:.85;margin-left:9px;font-variant-numeric:tabular-nums}
 #acc table{width:100%;border-collapse:collapse;font-size:21px}#acc td{padding:4px 6px;border-bottom:1.5px dashed #7a654766}#acc td:first-child{width:2.2em;color:#7a6547}#acc td:nth-child(n+3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#acc tr.me td{background:#f6bd3d77}#acc th{font:16px/1 var(--hand);color:#7a6547;text-align:right;padding:0 6px 3px}#acc th:nth-child(2){text-align:left}
-#acc td button{font:18px/1 var(--hand);color:var(--red);text-decoration:underline;padding:5px 6px}
+#acc td button{font:18px/1 var(--hand);color:var(--red);text-decoration:underline;padding:5px 6px}#acc td button[data-pal=play]{font:21px/1 var(--brush);color:var(--paper);background:#7a3f8c;text-decoration:none;border-radius:8px 10px 7px 9px;padding:6px 14px 8px;margin-right:6px}
 #acc .code{font:38px/1 var(--brush);letter-spacing:.09em;color:var(--red);user-select:all;-webkit-user-select:all}
 .land #acc table{font-size:18px}.land #acc td{padding:2px 6px}.land #acc .code{font-size:30px}
 </style></head><body>
@@ -233,7 +234,7 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
   <div id="sign" role="status"><p><span>Dock savings</span><b id="sbank"></b></p><p><span>In your purse</span><b id="spurse"></b></p></div>
   <h1>Gold <span>Abyss</span></h1>
   <p id="log"></p>
-  <div class="acts"><button class="plank" id="play">Dive in</button><button class="plank" id="lshop">Dock shop<kbd style="margin-left:10px;text-shadow:none">E</kbd><span class="new" id="dnew" hidden>!</span></button><button class="plank" id="big" hidden>Full screen</button></div>
+  <div class="acts"><button class="plank" id="play">Dive in</button><button class="plank" id="lshop">Dock shop<kbd style="margin-left:10px;text-shadow:none">E</kbd><span class="new" id="dnew" hidden>!</span></button><button class="plank" id="duo" hidden>Duo</button><button class="plank" id="big" hidden>Full screen</button></div>
   <ul id="how"><li class="keys">Hold the mouse to shoot. <kbd>A</kbd> <kbd>D</kbd> to dodge.</li><li class="keys"><kbd>E</kbd> opens the crab's stall. <kbd>Q</kbd> breathes fire once the gourd is full. <kbd>1</kbd> to <kbd>5</kbd> use what's in your bag.</li><li class="touch">Left thumb moves. Right thumb aims and shoots. Tap the gourd when it's full.</li><li>The crab's upgrades last one dive. What you buy at the dock is yours to keep.</li></ul>
  </div></div>
  <div id="over" hidden><div class="page"><h2 id="sw">The sea won.</h2><p id="lost"></p><div class="acts"><button class="plank" id="again">Go again</button><button class="scrap" id="quit">back to the dock</button></div></div></div>
@@ -370,7 +371,7 @@ function hail(){
  const can=[...Object.keys(UPS).filter(k=>coins>=UPS[k].costs[up[k]]).map(k=>[UPS[k],k+up[k]]),...Object.keys(PUPS).filter(k=>pearls>=PUPS[k].costs[pup[k]]).map(k=>[PUPS[k],k+pup[k]])];
  $('afford').hidden=!can.length;$('afford').textContent=can.length;
  for(const id of told)if(!can.some(c=>c[1]===id))told.delete(id);
- if(typeof playing==='undefined'||!playing()||performance.now()<hailNext)return;
+ if(typeof playing==='undefined'||!playing()||down||!$('shop').hidden||performance.now()<hailNext)return;
  const fresh=can.filter(c=>!told.has(c[1]));if(!fresh.length)return;fresh.forEach(c=>told.add(c[1]));
  $('hail').lastElementChild.textContent=can.length>1?(land?`${can.length} upgrades ready!`:`You can afford ${can.length} upgrades!`):(land?`${fresh[0][0].name} ready!`:`${fresh[0][0].name}! You can afford it.`);
  const p=$('hail').firstElementChild;if(!p.childNodes.length)p.innerHTML=CRABPIC.replace(/^<svg[^>]*>|<\/svg>$/g,'');
@@ -379,9 +380,10 @@ function hail(){
 var lived=0; // seconds under water in this dive; -1 for a dive that began before anyone kept time
 try{const d=JSON.parse(localStorage.getItem('dk')||'null');if(d)lived=Number.isFinite(d.time)?Math.max(-1,Math.min(1.9e6,d.time)):(d.run&&d.run.on)||d.round>1?-1:0}catch(e){}
 const clock=n=>{n=Math.max(0,Math.floor(n));const h=n/3600|0,m=(n/60|0)%60,q=String(n%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+q:m+':'+q};
+var duo=null,follow=false,mirrored=false,down=false; // follow: this device mirrors the friend's sea
 var frozen=false; // true while another save is being put in place, so this one can't overwrite it
 const snap=()=>JSON.stringify({coins,best,kills,up,round,extra,mig:2,pearls,pup,bank,bag,sound,music,time:Math.round(lived*10)/10,run:runState()});
-const save=()=>{if(frozen)return;dirty=false;try{localStorage.setItem('dk',snap())}catch(e){}};
+const save=()=>{if(frozen||duo)return;dirty=false;try{localStorage.setItem('dk',snap())}catch(e){}};
 setInterval(()=>{if(dirty)save();if(typeof playing==='function'&&playing())hail()},1000);addEventListener('pagehide',save);
 function hud(){best=Math.max(best,coins);$('coins').textContent=coins.toLocaleString();shownT='';hail();dirty=true}
 // drawing quality on touch screens: drops a step whenever the phone can't keep up
@@ -391,7 +393,7 @@ function pace(ms){if(!coarse||settled||ms>250)return;slowSum+=ms;if(++slowN<45)r
  if(before&&avg>before*.93){settled=true;sharp=Math.min(1.75,sharp+.35);return size()}
  before=0;if(avg<21)return;if(!lite)lite=true;else if(sharp>1){before=avg;sharp=Math.max(1,sharp-.35);size()}}
 const maps={}; // painted backgrounds, only ever kept for the current canvas size
-function size(){const r={width:cv.clientWidth,height:cv.clientHeight},d=Math.min(devicePixelRatio||1,sharp),oh=H,ow=W;view=low?seaScale:land&&r.height?r.height/860:1;r.width/=view;r.height/=view;if(!r.width||!r.height||(r.width===W&&r.height===H&&cv.width===Math.round(W*d*view)))return;W=r.width;H=r.height;cv.width=Math.round(W*d*view);cv.height=Math.round(H*d*view);g.setTransform(d*view,0,0,d*view,0,0);S=land?1.3:Math.max(.6,Math.min(1.3,Math.min(W,H)/520));
+function size(){if(duo)return duoSize();const r={width:cv.clientWidth,height:cv.clientHeight},d=Math.min(devicePixelRatio||1,sharp),oh=H,ow=W;view=low?seaScale:land&&r.height?r.height/860:1;r.width/=view;r.height/=view;if(!r.width||!r.height||(r.width===W&&r.height===H&&cv.width===Math.round(W*d*view)))return;W=r.width;H=r.height;cv.width=Math.round(W*d*view);cv.height=Math.round(H*d*view);g.setTransform(d*view,0,0,d*view,0,0);S=land?1.3:Math.max(.6,Math.min(1.3,Math.min(W,H)/520));
  for(const k in maps)delete maps[k];if(oh)for(const f of foes){f.by*=H/oh;f.y*=H/oh;if(land){f.x*=W/ow;f.trail=[]}}}
 
 const TYPES={
@@ -416,11 +418,12 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const BOSSES=['dragon','phoenix','qilin','tortoise','kraken'],boss_=n=>BOSSES[(n-1)%BOSSES.length],NAME={dragon:'Dragon',phoenix:'Phoenix',qilin:'Deer',tortoise:'Tortoise',kraken:'Kraken'},isBoss=f=>BOSSES.includes(f.k);
 const HPX={dragon:1,phoenix:1.4,qilin:1.8,tortoise:1.7,kraken:2.1},VALX={dragon:1,phoenix:1.8,qilin:2.5,tortoise:2.8,kraken:3.2};
 // health grows a little faster than linear, so a maxed cannon still meets resistance
+const bossHere=()=>Math.round(bossHp(round)*(duo?1.7:1)); // two cannons, a tougher boss
 const bossHp=n=>Math.round((60+55*(n-1))*HPX[boss_(n)]*Math.pow(1.04,n-1)),bossVal=n=>Math.round((200+120*(n-1))*VALX[boss_(n)]*Math.pow(1.05,n-1));
 // attack: seconds between volleys, speed, fan angles
 const ATK={dragon:[2.4,175,[-.24,0,.24]],phoenix:[2.8,165,[-.52,-.26,0,.26,.52]],qilin:[2,215,[-.24,0,.24]],tortoise:[3,150,[-.75,-.5,-.25,0,.25,.5,.75]],kraken:[2.3,185,[-.3,0,.3]]};
 // thumbs dodge worse than keys: on touch screens volleys are thinner, slower and further apart
-const EASY=coarse?{fan:{dragon:2,phoenix:3,qilin:2,tortoise:4,kraken:2},wait:1.5,speed:.78,mobWait:1.8,mobSpeed:.75,body:.8,warn:1.45}:{fan:null,wait:1,speed:1,mobWait:1,mobSpeed:1,body:1,warn:1.1};
+const EASIER={fan:{dragon:2,phoenix:3,qilin:2,tortoise:4,kraken:2},wait:1.5,speed:.78,mobWait:1.8,mobSpeed:.75,body:.8,warn:1.45},HARDER={fan:null,wait:1,speed:1,mobWait:1,mobSpeed:1,body:1,warn:1.1};let EASY=coarse?EASIER:HARDER;
 // keep the volley's width but drop shots: 2 of 3 at random, otherwise evenly spread
 const thin=(k,fan)=>{if(!EASY.fan)return fan;const n=EASY.fan[k];if(n===2){const c=[...fan];c.splice(Math.random()*c.length|0,1);return c}return Array.from({length:n},(_,i)=>fan[0]+(fan[fan.length-1]-fan[0])*i/(n-1))};
 const shelled=f=>f.k==='tortoise'&&f.life%7>4.6;
@@ -433,11 +436,12 @@ const LOOK={dragon:{rgb:'255,110,30',flame:'#ff6a1f',core:'#ffb52e',tint:'#1a000
 const ITEMS={freeze:{rgb:'120,210,255',col:'#2f86c8',name:'Freeze'},double:{rgb:'255,210,80',col:'#b8741a',name:'Double golds'},pierce:{rgb:'255,120,90',col:'#b5302a',name:'Piercing shots'},shield:{rgb:'120,255,210',col:'#148a6c',name:'Shield'},heart:{rgb:'255,110,130',col:'#a81c3c',name:'Heart'}},BUFFS={freeze:5,double:10,pierce:8};
 // ordinary animals toughen up every round; bosses have their own numbers above
 const MOB={hp:n=>1.6*(1+.18*(n-1)),speed:n=>Math.min(1.6,1.2+.02*(n-1)),shot:n=>Math.min(230,175+5*(n-1)),wait:n=>Math.max(.7,1.25-.05*(n-1))};
+let ids=0; // every animal and enemy shot has a number, so two devices can talk about the same one
 function spawn(k){
  if(!k){let n=Math.random()*WSUM;for(k in TYPES){n-=TYPES[k].w;if(n<0)break}}
  const T=TYPES[k],dir=Math.random()<.5?1:-1,y=k==='kraken'?H*.4:k==='tortoise'?H*.46:NAME[k]?rnd(low?.4:.3,.6)*H:rnd(.16,.65)*H; // bosses stay clear of their health bar
 
- foes.push({k,T,dir,x:dir>0?-T.r*3*S:W+T.r*3*S,y,by:y,hp:NAME[k]?bossHp(round):Math.round(T.hp*MOB.hp(round)),max:NAME[k]?bossHp(round):Math.round(T.hp*MOB.hp(round)),ph:rnd(0,6),flash:0,life:0,trail:[]});
+ foes.push({id:++ids,k,T,dir,x:dir>0?-T.r*3*S:W+T.r*3*S,y,by:y,hp:NAME[k]?bossHere():Math.round(T.hp*MOB.hp(round)),max:NAME[k]?bossHere():Math.round(T.hp*MOB.hp(round)),ph:rnd(0,6),flash:0,life:0,trail:[]});
 }
 new ResizeObserver(size).observe(cv);size();
 for(let i=0;i<6;i++){spawn();foes[i].x=rnd(.1,.9)*W}
@@ -540,12 +544,12 @@ addEventListener('keydown',e=>{const k=KEYS[e.code];if(k){e.preventDefault();mov
 addEventListener('keyup',e=>{const k=KEYS[e.code];if(k)move[k]=false});
 addEventListener('blur',()=>{for(const k in move)move[k]=false;holding=false});
 function fire(){
- if(cool>0)return;
+ if(cool>0||down||duo&&!$('shop').hidden)return;
  cool=cooldown(up.rapid);const o=gun();
  const base=Math.atan2(aim.y,aim.x);
  for(let i=0;i<=extra;i++){const a=base+(i-extra/2)*.12,x=Math.cos(a),y=Math.sin(a);
   shots.push({x:o.x+x*40*S,y:o.y+y*40*S,vx:x*620,vy:y*620,dmg:1+up.power*.5,seen:buff.pierce>0?new Set():null})}
- sfx('shot');
+ sfx('shot');if(duo)duo.fired.push([+base.toFixed(3),+gx.toFixed(4),extra,buff.pierce>0?1:0]);
 }
 cv.addEventListener('pointerdown',e=>{holding=true;cv.setPointerCapture(e.pointerId);point(e);fire()});
 cv.addEventListener('pointermove',e=>{if(holding||e.pointerType==='mouse')point(e)});
@@ -555,15 +559,16 @@ addEventListener('keyup',e=>{if(e.code==='Space')holding=false;});
 const pressed=()=>{for(const [id,on] of [['snd',sound],['mus',music]]){$(id).setAttribute('aria-pressed',on);$(id).classList.toggle('off',!on)}};pressed();
 $('snd').onclick=()=>{sound=!sound;pressed();dirty=true;audio();sfx('ready')};
 $('mus').onclick=()=>{music=!music;pressed();dirty=true;audio();if(ac)musG.gain.setTargetAtTime(music?.55:0,ac.currentTime,.05)};
-var playing=()=>!ask&&$('shop').hidden&&$('over').hidden&&$('lobby').hidden;
+var playing=()=>!ask&&(duo?!duo.hold:$('shop').hidden)&&$('over').hidden&&$('lobby').hidden;
 
 function hurt(why){const was=life+'/'+shield+'/'+bag.duck;hurt_(why);if(was!==life+'/'+shield+'/'+bag.duck)save()}
 function hurt_(why){
- if(!$('over').hidden||safeT>0)return;
+ if(!$('over').hidden||safeT>0||down)return;
  if(shield&&!why.includes('escaped')){shield=false;safeT=1.2;shake=.3;sfx('clink');sfx('zap');const o=gun();fx.push({x:o.x,y:o.y,wave:.5,life:.5,col:'#8fffd8',small:true});say('The shield took it.',1.6);return}
  safeT=1.6;combo=0;
- life--;if(life<=0&&bag.duck){bag.duck--;life=1;safeT=3;balls=[];zones=[];hurtT=.4;shake=.6;sfx('item');sfx('hurt');say('The duck took it for you.',2.6);dirty=true;return}
+ life--;if(life<=0&&bag.duck){bag.duck--;life=1;safeT=3;balls=[];zones=[];tell({k:'clr'});hurtT=.4;shake=.6;sfx('item');sfx('hurt');say('The duck took it for you.',2.6);dirty=true;return}
  hurtT=.4;shake=.6;sfx('hurt');if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}say(why,2);
+ if(life<=0&&duo)return goDown();
  if(life<=0){const kept=Math.max(0,coins-500);bank+=kept;$('lost').textContent=(lived<0?'You got as far as round '+round+'. ':'You lasted '+clock(lived)+' and got as far as round '+round+'. ')+(kept?kept.toLocaleString()+' golds washed up at the dock. ':'Nothing washed up at the dock this time. ')+'The crab took his upgrades back.'+(acc||!ownSite?'':' Guests aren\'t on the leaderboard.');record();$('sw').textContent=acc?`The sea won, ${acc.name}.`:'The sea won.';restart();$('shop').hidden=true;$('over').hidden=false}
 }
 // a new dive: everything bought at the crab's stall is gone. Savings and the bag belong to the dock and stay
@@ -577,7 +582,7 @@ function restart(){
  for(let i=0;i<6;i++){spawn();foes[i].x=rnd(.1,.9)*W}
  hud();save();touched(true);
 }
-$('again').onclick=()=>{goFull();$('over').hidden=true;started=true};
+$('again').onclick=()=>{goFull();if(duo)return duoAgain();$('over').hidden=true;started=true};
 function lobby(){if(typeof VERSION_READY!=='undefined'){soon=true;if(started)record()}if(typeof VERSION_READY!=='undefined')bigShown();root.classList.remove('dive');size();letGo.forEach(f=>f());$('lobby').hidden=false;$('over').hidden=true;$('shop').hidden=true;holding=false;for(const k in move)move[k]=false;
  const fresh=!started&&round===1&&coins<=500,b=n=>'<b>'+n.toLocaleString()+'</b>',gun_=SKINS[up.power].name.toLowerCase(),n=Object.values(bag).reduce((a,c)=>a+c,0);
  $('dnew').hidden=!(Object.keys(GOODS).some(k=>bag[k]<GOODS[k].max&&bank>=GOODS[k].cost));
@@ -586,7 +591,7 @@ function lobby(){if(typeof VERSION_READY!=='undefined'){soon=true;if(started)rec
   +`${n?` ${b(n)} thing${n>1?'s':''} in your bag.`:''}${best>500?` Best haul: ${b(best)}.`:''}`;
  $('play').textContent=fresh?'Dive in':'Keep going'}
 $('play').onclick=e=>{e.currentTarget.blur();goFull();$('lobby').hidden=true;started=true;paidBack=0;root.classList.add('dive');size()};
-$('home').onclick=lobby;$('quit').onclick=lobby;
+const goDock=()=>{if(duo)duoLeave();else lobby()};$('home').onclick=goDock;$('quit').onclick=goDock;
 $('lshop').onclick=()=>toggle(true);
 const burst=(x,y,n,rgb,v=260)=>{for(let i=0;i<(lite?n/2:n)&&fx.length<(lite?110:320);i++){const a=rnd(0,6.28),q=rnd(.3,1)*v;fx.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,life:rnd(.15,.4),spark:rgb})}};
 function hit(f,s){
@@ -598,10 +603,10 @@ function hit(f,s){
  charge(.3/(1+extra));damage(f,d);
 }
 function charge(n){if(breath>0)return;const was=energy;energy=Math.min(100,energy+n);if(was<100&&energy>=100){sfx('ready');say('The gourd is full.',2)}}
-function damage(f,d){
- if(f.dead)return;
- if(shelled(f))d*=.15;
- f.hp-=d;
+function damage(f,d,sent){
+ if(f.dead||mirrored)return;
+ if(!sent&&shelled(f))d*=.15;
+ f.hp-=d;if(follow){duo.hits[f.id]=(duo.hits[f.id]||0)+d;f.hp=Math.max(.01,f.hp)} // the other device decides when it is over
  // small animals flash on every hit; a boss under steady fire only winces now and then
  if(isBoss(f)){f.jolt=1;f.sum=(f.sum||0)+d;if(!(f.rest>0)){f.wince=.3;f.rest=3}}else{f.flash=.06;f.pop=1}
  if(f.hp<=0)return kill(f);
@@ -611,6 +616,7 @@ function blast(x,y,rad,d){sfx('boom');shake=Math.max(shake,.45);fx.push({x,y,lif
  for(const o of [...foes])if(!o.dead&&Math.hypot(o.x-x,o.y-y)<rad+o.T.r*S*.5)damage(o,d);
  balls=balls.filter(b=>Math.hypot(b.x-x,b.y-y)>rad)}
 function kill(f){
+ if(duo&&!follow)tell({k:'kill',i:f.id,f:f.k,x:Math.round(f.x),y:Math.round(f.y),r:round});
  const boss=isBoss(f);f.dead=true;combo++;comboT=2.5;charge(boss?12:1);
  const win=Math.round((boss?bossVal(round):f.T.val)*(1+up.lucky*.1)*comboX()*(buff.double>0?2:1));coins+=win;
  fx.push({x:f.x,y:f.y,life:1.2,text:'+'+win.toLocaleString()});burst(f.x,f.y,boss?60:8,boss?LOOK[f.k].rgb:'255,220,140',boss?620:300);
@@ -618,7 +624,7 @@ function kill(f){
  if(boss){
   drops.push({kind:extra+drops.filter(d=>d.kind==='bullet').length<MAXX?'bullet':'pearl',x:Math.max(95,Math.min(W-95,f.x)),y:Math.max(40,f.y)});
   shake=1.2;slow=calm?0:.55;intro=0;for(let i=0;i<3;i++)fx.push({x:f.x,y:f.y,wave:.7+i*.3,life:.7+i*.3,col:i%2?'#fff':'#ffcf4a'});
-  kills++;round++;touched(true);bossT=20;life=maxHp();balls=[];zones=[];ink=[];say('Got the '+NAME[f.k]+'. On to round '+round+'.',3.5);sfx('boom');sfx('win');
+  kills++;round++;touched(true);bossT=20;life=maxHp();if(down){down=false;safeT=2.5}balls=[];zones=[];ink=[];say('Got the '+NAME[f.k]+'. On to round '+round+'.',3.5);sfx('boom');sfx('win');
  }else{
   sfx('kill',combo-1);
   if(f.k==='bomb')blast(f.x,f.y,135*S,12+up.power*5);
@@ -630,7 +636,7 @@ function kill(f){
 }
 const comboX=()=>1+Math.min(20,Math.max(0,combo-1))*.05;
 function take(k){sfx('item');const o=gun();fx.push({x:o.x,y:o.y,wave:.5,life:.5,col:`rgb(${ITEMS[k].rgb})`,small:true});
- if(k==='shield')shield=true;else if(k==='heart')life=Math.min(maxHp(),life+1);else buff[k]=BUFFS[k];say(ITEMS[k].name+(BUFFS[k]?', '+BUFFS[k]+' seconds':''),1.8)}
+ if(k==='shield')shield=true;else if(k==='heart')life=Math.min(maxHp(),life+1);else{buff[k]=BUFFS[k];if(k==='freeze')tell({k:'fz',n:BUFFS[k]})}say(ITEMS[k].name+(BUFFS[k]?', '+BUFFS[k]+' seconds':''),1.8)}
 // bag items, used with 1-5 or a tap
 const BAGKEYS=['shield','ice','bomb','patch','flask'];
 // full screen on phones, where the browser allows it. It needs a finished tap, so these stay ordinary clicks
@@ -642,15 +648,16 @@ const fullNow=()=>{bigShown();$('full').textContent=isFull()?'exit full':'full';
 let noFull=false;addEventListener('click',e=>{if(land&&!noFull&&!isFull()&&!(e.target.closest&&e.target.closest('#full,#spin,#big,#ver,#corner,#acc')))goFull()},true);
 $('full').onclick=()=>{noFull=!!isFull();if(isFull())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else goFull()};
 $('spin').onclick=()=>{wantSpin=true;try{localStorage.setItem('dk-spin','1')}catch(e){}posture();size();goFull()};
-function useItem(k){if(!playing()||!bag[k])return;const o=gun();
+function useItem(k){if(!playing()||!bag[k]||down)return;const o=gun();
  const no=k==='shield'&&shield?"You're already in a bubble.":k==='patch'&&life>=maxHp()?"You're not hurt.":k==='flask'&&(energy>=100||breath>0)?'The gourd is full already.':'';
  if(no){sfx('clink');return say(no,1.4)}
- bag[k]--;dirty=true;sfx('item');
- if(k==='shield')shield=true;else if(k==='ice')buff.freeze=8;else if(k==='patch')life++;else if(k==='flask'){energy=100;sfx('ready')}
- else{shake=1;sfx('boom');balls=[];fx.push({x:W/2,y:H*.45,wave:.8,life:.8,col:'#ffcf4a'},{x:W/2,y:H*.45,life:.35,boom:Math.min(W,H)*.5});for(const f of [...foes])if(!f.dead)damage(f,isBoss(f)?40:9999)}
+ bag[k]--;dirty=true;sfx('item');if(duo)bankIt();
+ if(k==='shield')shield=true;else if(k==='ice'){buff.freeze=8;tell({k:'fz',n:8})}else if(k==='patch')life++;else if(k==='flask'){energy=100;sfx('ready')}
+ else{shake=1;sfx('boom');balls=[];tell({k:'clr'});fx.push({x:W/2,y:H*.45,wave:.8,life:.8,col:'#ffcf4a'},{x:W/2,y:H*.45,life:.35,boom:Math.min(W,H)*.5});for(const f of [...foes])if(!f.dead)damage(f,isBoss(f)?40:9999)}
  say({shield:'Bubble up.',ice:'Brrr.',bomb:'Boom.',patch:'Good as new.',flask:'The gourd is full.'}[k],1.5)}
 // ---- version, what's new, full screen ----
-const VERSION="1.9",NEWS=[
+const VERSION="2.0",NEWS=[
+ ['2.0','26 December 2026',['Duo! Dive with a friend, each on your own device. Press Duo at the dock, then Play next to their name.','Two cannons, one sea, tougher bosses. Whoever goes down gets back up when the other one beats the boss.','Duos have their own leaderboard. Your own dive waits for you meanwhile.']],
  ['1.9','25 December 2026',['Friends have their own button at the dock.','Friend requests ring right away: accept, or no thanks.','Phones: a pad for typing codes, and the picture fits itself again after turning the phone.']],
  ['1.8','25 December 2026',['Signing in on phones: the Google window opens on the first tap, and the button comes back if the window gets lost.','A cross to close every page, and real dates in this list.']],
  ['1.7','25 December 2026',['A leaderboard: the round you reached, then how long you lasted. Guests aren\'t on it.','Friends. Swap codes and see who dives deeper.','Every dive has a clock now.']],
@@ -690,12 +697,12 @@ function clean(n){let o='';for(const c of String(n||'').replace(/[\p{C}<>&"'`]/g
 // a dive as the leaderboard counts it: the round first, then how long it lasted
 function top_(q){const n=v=>Math.max(0,Math.floor(+v)||0);return q?{round:Math.min(999,n(q.round)),time:Math.min(2e6,n(q.time))}:{round:0,time:0}}
 const pts=q=>q.round*1e7+q.time;
-function record(){if(!acc||lived<0)return;const q=top_({round,time:lived});if(q.time<(q.round-1)*15||pts(q)<=pts(acc.top||top_()))return;acc.top=q;acc.due=true;keepAcc();toBoard()}
+function record(){if(!acc||duo||lived<0)return;const q=top_({round,time:lived});if(q.time<(q.round-1)*15||pts(q)<=pts(acc.top||top_()))return;acc.top=q;acc.due=true;keepAcc();toBoard()}
 function tame(n){return String(n).replace(/[<>&"'`]/g,'')}
 const keepAcc=()=>{try{acc?localStorage.setItem('dk-acc',JSON.stringify(acc)):localStorage.removeItem('dk-acc')}catch(e){}acctTag()};
 // something changed that the cloud doesn't have yet
-function touched(now){seq++;if(now)soon=true;if(acc&&!acc.pend){acc.pend=true;keepAcc()}}
-function acctTag(){const a=$('acct');a.hidden=$('ranks').hidden=$('pals').hidden=!ownSite;$('ranks').textContent='Leaderboard';$('pals').textContent='Friends';if(knocks){const k=document.createElement('i');k.textContent=knocks;$('pals').append(k)}a.textContent=acc?acc.name:'Sign in';const m=document.createElement('small');m.textContent=!acc?'keep your save':clash?'two saves!':cloudBad?'not saved online':'';if(!acc)m.className='hint';if(m.textContent)a.append(m)}
+function touched(now){if(duo)return;seq++;if(now)soon=true;if(acc&&!acc.pend){acc.pend=true;keepAcc()}}
+function acctTag(){const a=$('acct');a.hidden=$('ranks').hidden=$('pals').hidden=$('duo').hidden=!ownSite;$('ranks').textContent='Leaderboard';$('pals').textContent='Friends';if(knocks){const k=document.createElement('i');k.textContent=knocks;$('pals').append(k)}a.textContent=acc?acc.name:'Sign in';const m=document.createElement('small');m.textContent=!acc?'keep your save':clash?'two saves!':cloudBad?'not saved online':'';if(!acc)m.className='hint';if(m.textContent)a.append(m)}
 let leaf='';
 function sheet(title,html,acts){leaf='';$('ah').textContent=title;$('ab').innerHTML=html;$('aa').innerHTML='';for(const [t,f,small] of acts){const b=document.createElement('button');b.className=small?'scrap':'plank';b.textContent=t;b.onclick=f;$('aa').append(b)}$('acc').hidden=false;return $('aa').firstElementChild}
 function shut(){$('acc').hidden=true;leaf=''}
@@ -706,7 +713,7 @@ async function pull(){const d=await fb.getDoc(mine());return d.exists()?d.data()
 const whatWent=e=>{const c=String(e&&e.code||'');return /popup-closed|cancelled-popup|user-cancelled/.test(c)?'You closed the Google window. Try again whenever you like.':/popup-blocked/.test(c)?'The browser blocked the Google window. Tap the button once more. If it happens again, allow pop-ups for this page in the browser\'s settings.':/unauthorized-domain|operation-not-allowed|configuration-not-found|permission-denied|not-found|failed-precondition/.test(c)?`This part isn't switched on yet. (${tame(c)})`:/disallowed|not-supported|web-storage/.test(c)?'This browser can\'t do it. Open the page in Safari or Chrome, not from an app or the home screen.'+(c?` (${tame(c)})`:''):'No luck reaching the cloud. Check the internet and try again.'+(c?` (${tame(c)})`:'')};
 // one write. Every save carries the next number, so two devices can never quietly overwrite each other
 async function send(){
- if(!acc||!user||user.uid!==acc.uid||clash||sending||frozen)return false;sending=true;lastSend=performance.now();soon=false;const at=seq,rev=acc.rev+1;
+ if(!acc||!user||user.uid!==acc.uid||clash||sending||frozen||duo)return false;sending=true;lastSend=performance.now();soon=false;const at=seq,rev=acc.rev+1;
  try{
   try{await fb.setDoc(mine(),{name:acc.name,save:snap(),rev,dev,at:fb.serverTimestamp()})}
   catch(e){if(!/permission-denied/.test(e.code))throw e;
@@ -730,7 +737,7 @@ function twoSaves(){const c=clash;if(!c)return;let d={};try{d=JSON.parse(c.save)
   ['Keep this device',async()=>{const was=acc;acc={uid:user.uid,name:clean(c.name)||(was&&was.name)||'Diver',rev:c.rev|0,pend:true,due:true};clash=null;keepAcc();shut();lobby();await send()}],
   ['later',shut,1]])}
 // compares this device with the account: takes the newer save, or asks when both moved on
-async function check(){if(!acc||!user||user.uid!==acc.uid||sending||frozen||clash)return;const clean_=!acc.pend,from=performance.now(),rev=acc.rev;
+async function check(){if(duo||!acc||!user||user.uid!==acc.uid||sending||frozen||clash)return;const clean_=!acc.pend,from=performance.now(),rev=acc.rev;
  try{const c=await pull();cloudBad=false;if(!acc||acc.rev!==rev||sending)return;
   if(c&&c.rev>acc.rev){if(c.dev===dev&&c.rev===acc.rev+1){acc.rev=c.rev;keepAcc()}else if(clean_&&performance.now()-from<6000)return adopt(c);else{clash=c;if(!$('lobby').hidden)twoSaves()}}
   else if(!c){acc.rev=0;acc.pend=true;keepAcc();soon=true}
@@ -784,20 +791,23 @@ async function toBoard(){if(!acc||!acc.due||!user||user.uid!==acc.uid||boarding|
   if(acc){acc.due=pts(top_(acc.top))!==pts(q)||acc.name!==name;keepAcc()}}
  catch(e){}finally{boarding=false}}
 setInterval(()=>{if(acc&&acc.due&&!document.hidden)toBoard()},20000);
-const rowOf=(q,i,me,act='')=>`<tr${me?' class="me"':''}><td>${i}</td><td>${clean(q.name)||'Diver'}</td><td>${q.round||'-'}</td><td>${q.round?clock(q.time):'-'}</td>${act}</tr>`,tableOf=(rows,x='')=>`<table><tr><th></th><th>name</th><th>round</th><th>time</th>${x}</tr>${rows}</table>`;
+const rowOf=(q,i,me,act='')=>`<tr${me?' class="me"':''}><td>${i}</td><td>${q.two||clean(q.name)||'Diver'}</td><td>${q.round||'-'}</td><td>${q.round?clock(q.time):'-'}</td>${act}</tr>`,tableOf=(rows,x='')=>`<table><tr><th></th><th>name</th><th>round</th><th>time</th>${x}</tr>${rows}</table>`;
 let top25=null,topAt=-1e9,page=0;
-async function ranks(friends){const my=++page,tabs=()=>[friends?['Everyone',()=>ranks(false)]:['Friends only',()=>{if(acc)ranks(true);else signSheet()}],['close',shut,1]];
+async function ranks(mode){const my=++page,friends=mode==='pals',two=mode==='duo',go=(t,m)=>mode===m?[]:[[t,()=>{if(m==='pals'&&!acc)signSheet();else ranks(m)}]];mode=mode||'all';
  const put=h=>{if(my===page&&!$('acc').hidden)$('ab').innerHTML=h};
- sheet(friends?'You and your friends':'Leaderboard','<p>Counting...</p>',tabs());
+ sheet(friends?'You and your friends':two?'Best duos':'Leaderboard','<p>Counting...</p>',[...go('Everyone','all'),...go('Duo','duo'),...go('Friends','pals'),['close',shut,1]]);
  try{await loadFb();if(friends&&!user)throw{code:''};await toBoard();let h='';
   if(friends){const l=(await myPals()).filter(f=>f.ok),q=await Promise.all([user.uid,...l.map(f=>f.id)].map(faceOf));q.sort((a,b)=>pts(b)-pts(a));h=tableOf(q.map((x,i)=>rowOf(x,i+1,x.id===user.uid)).join(''))+(l.length?'':'<p>No friends yet. Add one from the dock and beat them.</p>')}
+  else if(two){const l=(await fb.getDocs(fb.query(fb.collection(fb.db,'duo'),fb.where('score','>',0),fb.orderBy('score','desc'),fb.limit(25)))).docs.map(d=>d.data());
+   h=l.length?tableOf(l.map((x,i)=>rowOf({two:(x.names||[]).map(n=>clean(n)||'Diver').join(' + '),...top_(x)},i+1,acc&&(x.who||[]).includes(acc.uid))).join('')):'<p>No duo has been down there yet. Be the first two.</p>'}
   else{if(!top25||performance.now()-topAt>30000){top25=(await fb.getDocs(fb.query(fb.collection(fb.db,'board'),fb.where('score','>',0),fb.orderBy('score','desc'),fb.limit(25)))).docs.map(d=>({id:d.id,...d.data()}));topAt=performance.now()}
    const id=acc&&acc.uid;h=top25.length?tableOf(top25.map((x,i)=>rowOf({name:x.name,...top_(x)},i+1,x.id===id)).join('')):'<p>Nobody yet. The first place is free.</p>';
    if(!acc)h='<p>You\'re a guest. Sign in to get your name on it.</p>'+h;
-   else if(!top25.some(x=>x.id===id)){const t=top_(acc.top);if(t.round){const n=await fb.getCount(fb.query(fb.collection(fb.db,'board'),fb.where('score','>',pts(t))));h+=`<p>You: number <b>${n.data().count+1}</b>, round ${t.round}, ${clock(t.time)}.</p>`}else h+='<p>Finish a dive to get on it. Dives from before this version don\'t count.</p>'}}
+   else if(!top25.some(x=>x.id===id)){const t=top_(acc.top);if(t.round){const n=await fb.getCount(fb.query(fb.collection(fb.db,'board'),fb.where('score','>',pts(t))));h+=`<p>You: number <b>${n.data().count+1}</b>, round ${t.round}, ${clock(t.time)}.</p>`}else h+='<p>Finish a dive to get on it.</p>'}}
   put(h)}catch(e){put(`<p class="bad">${whatWent(e)}</p>`)}}
+$('duo').onclick=e=>{e.currentTarget.blur();if(acc)pals('Press Play next to a friend. They need the game open.');else signSheet()};
 $('pals').onclick=e=>{e.currentTarget.blur();if(acc)pals();else signSheet()};
-$('ranks').onclick=e=>{e.currentTarget.blur();ranks(false)};
+$('ranks').onclick=e=>{e.currentTarget.blur();ranks('all')};
 // ---- friends: found by a code, never by email ----
 const pairId=o=>[user.uid,o].sort().join('_');
 async function faceOf(id){const d=await fb.getDoc(boardDoc(id));return d.exists()?{id,name:d.data().name,...top_(d.data())}:{id,name:'Diver',...top_()}}
@@ -811,10 +821,11 @@ let palMsg='',palMsgT=0;
 async function pals(msg,quiet){const my=++page;if(msg){palMsg=msg;palMsgT=performance.now()}else if(quiet&&performance.now()-palMsgT<8000)msg=palMsg;if(!quiet)sheet('Friends','<p>One moment...</p>',[['Add by code',addPal],['close',shut,1]]);leaf='pals';
  try{await loadFb();if(!user)throw{code:''};const [code,l]=await Promise.all([myCode(),myPals()]),q=await Promise.all(l.map(async f=>({...f,...await faceOf(f.id)})));if(my!==page||$('acc').hidden)return;
   const btn=(t,a,f)=>`<button data-pal="${a}" data-id="${f.doc}">${t}</button>`;
-  $('ab').innerHTML=(msg?`<p class="bad">${msg}</p>`:'')+`<p>Your code: <span class="code">${tame(code)}</span><button class="copy" data-copy="${tame(code)}">copy</button></p><p>Give it to a friend, or type theirs in.</p>`+(q.length?'<table>'+q.sort((a,b)=>(a.ok-b.ok)||pts(b)-pts(a)).map(f=>`<tr><td></td><td>${clean(f.name)||'Diver'}</td><td>${f.ok?(f.round?'round '+f.round:'new'):f.mine?'asked':'wants to be friends'}</td><td>${f.ok?btn('remove','no',f):f.mine?btn('take back','no',f):btn('accept','yes',f)+btn('no','no',f)}</td></tr>`).join('')+'</table>':'')}
+  $('ab').innerHTML=(msg?`<p class="bad">${msg}</p>`:'')+`<p>Your code: <span class="code">${tame(code)}</span><button class="copy" data-copy="${tame(code)}">copy</button></p><p>Give it to a friend, or type theirs in.</p>`+(q.length?'<table>'+q.sort((a,b)=>(a.ok-b.ok)||pts(b)-pts(a)).map(f=>`<tr><td></td><td>${clean(f.name)||'Diver'}</td><td>${f.ok?(f.round?'round '+f.round:'new'):f.mine?'asked':'wants to be friends'}</td><td>${f.ok?btn('Play','play',f)+btn('remove','no',f):f.mine?btn('take back','no',f):btn('accept','yes',f)+btn('no','no',f)}</td></tr>`).join('')+'</table>':'')}
  catch(e){if(my===page)$('ab').innerHTML=`<p class="bad">${whatWent(e)}</p>`}}
 $('ab').addEventListener('click',async e=>{const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);cp.textContent='copied'}catch(x){cp.textContent='hold the code to copy'}return}
  const b=e.target.closest('[data-pal]');if(!b||b.disabled)return;
+ if(b.dataset.pal==='play'){goFull();const p=(live||[]).find(q=>q.doc===b.dataset.id);if(p)callPal({...p,name:b.closest('tr').children[1].textContent});return}
  if(b.textContent==='remove'){b.textContent='sure?';return}
  b.disabled=true;try{const d=fb.doc(fb.db,'friends',b.dataset.id);if(b.dataset.pal==='yes')await fb.updateDoc(d,{ok:true});else await fb.deleteDoc(d);pals()}catch(x){pals(whatWent(x))}});
 function addPal(){const go=async v=>{const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c)return pals();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(c))return pals('A code is six letters and numbers.');
@@ -833,20 +844,148 @@ let live=null,watching=false,unwatch=null,pingT=0;const waiting=[],heard=new Set
 function ping(t){const p=$('ping');p.textContent=t;p.hidden=true;void p.offsetWidth;p.hidden=false;sfx('ready');clearTimeout(pingT);pingT=setTimeout(()=>{p.hidden=true},4500)}
 async function watchPals(){if(watching||!user||!acc||user.uid!==acc.uid||frozen||leaving)return;watching=true;
  try{const f=await import(SDK+'firestore.js'),id=user.uid;if(!user||user.uid!==id)return watching=false;
-  unwatch=f.onSnapshot(f.query(f.collection(f.getFirestore(fb.app),'friends'),f.where('who','array-contains',id)),s=>{if(!user)return;const was=live;live=s.docs.map(palOf);knocks=live.filter(p=>!p.ok&&!p.mine).length;acctTag();
+  fl=f;fdb=f.getFirestore(fb.app);
+  const un2=f.onSnapshot(f.query(f.collection(fdb,'rooms'),f.where('to','==',id)),invited,()=>{});
+  const un1=f.onSnapshot(f.query(f.collection(fdb,'friends'),f.where('who','array-contains',id)),s=>{if(!user)return;const was=live;live=s.docs.map(palOf);knocks=live.filter(p=>!p.ok&&!p.mine).length;acctTag();
    for(const p of live){if(!p.ok&&!p.mine&&!heard.has(p.doc)){heard.add(p.doc);faceOf(p.id).then(q=>{const n=clean(q.name)||'A diver';waiting.push({...p,...q,name:n});if($('lobby').hidden)ping(n+' wants to be friends. Answer at the dock.')}).catch(()=>heard.delete(p.doc))}
     if(was&&p.ok&&p.mine&&was.some(o=>o.doc===p.doc&&!o.ok))faceOf(p.id).then(q=>ping((clean(q.name)||'A diver')+' said yes. You\'re friends now!')).catch(()=>{})}
    for(const h of [...heard])if(!live.some(p=>p.doc===h))heard.delete(h); // taken back or answered: a new request may ring again
-   if(leaf==='pals'&&!$('acc').hidden)pals('',true)},()=>{live=null;unwatch=null;setTimeout(()=>{watching=false},60000)})}
+   if(leaf==='pals'&&!$('acc').hidden)pals('',true)},()=>{live=null;un2();unwatch=null;setTimeout(()=>{watching=false},60000)});unwatch=()=>{un1();un2()}}
  catch(e){setTimeout(()=>{watching=false},60000)}}
 // shows the next request once the player is at the dock with nothing else open
 function knock(){if(!waiting.length||gate||clash||!user||$('lobby').hidden||!$('acc').hidden||!$('note').hidden||!$('shop').hidden)return;
  const p=waiting.shift(),now=live&&live.find(q=>q.doc===p.doc);if(!now||now.ok)return;
  const say_=yes=>async e=>{const b=e.currentTarget;b.disabled=true;try{const d=fb.doc(fb.db,'friends',p.doc);if(yes){await fb.updateDoc(d,{ok:true});shut();ping('You and '+p.name+' are friends now!')}else{await fb.deleteDoc(d);shut()}}catch(x){sheet('Hm',`<p>${whatWent(x)}</p>`,[['OK',shut]])}};
  sheet('Friend request',`<p><b>${p.name}</b> wants to be friends.</p><p>${p.round?`Best dive: round ${p.round}, ${clock(p.time)}.`:'No dives on the leaderboard yet.'}</p>`,[['Accept',say_(true)],['no thanks',say_(false),1],['later',shut,1]]);sfx('item')}
-setInterval(()=>{watchPals();knock()},800);
+// ================= duo: two devices, one sea =================
+// One device (the host) runs the animals, the bosses and their shots. The other one mirrors them.
+// Each player's own cannon, hearts, golds and upgrades live on their own device, so aiming and dodging never wait for the network.
+var fl=null,fdb=null;let call=null,invite=null;const DW=1290,DH=860,KINDS=Object.keys(TYPES);
+const nm=(v,a,b,d=0)=>Number.isFinite(+v)?Math.max(a,Math.min(b,+v)):d;
+const tell=m=>{if(duo&&!duo.over&&duo.r.readyState==='open'){m.u=duo.run;try{duo.r.send(JSON.stringify(m))}catch(e){}}};
+const mateGun=()=>({x:duo.mate.sx*W,y:H-24*S});
+// whom an enemy aims at: either cannon that is still standing
+function prey(){if(!duo)return gun();const m=!duo.mate.down&&!duo.mate.shop,me=!down&&$('shop').hidden;return m&&(!me||Math.random()<.5)?mateGun():gun()}
+// both see the same 1290 x 860 sea, fitted into whatever room the screen has
+function duoSize(){const q=cv.style;q.width=q.height=q.left=q.top=q.right=q.bottom='';const cw=cv.clientWidth,ch=cv.clientHeight,l=cv.offsetLeft,tp=cv.offsetTop;if(!cw||!ch)return;
+ const k=Math.min(cw/DW,ch/DH),d=Math.min(devicePixelRatio||1,sharp);q.right=q.bottom='auto';q.width=DW*k+'px';q.height=DH*k+'px';q.left=l+(cw-DW*k)/2+'px';q.top=tp+(ch-DH*k)/2+'px';
+ const w=Math.round(DW*k*d),h=Math.round(DH*k*d);if(W===DW&&H===DH&&cv.width===w&&view===k)return;view=k;W=DW;H=DH;S=1.3;cv.width=w;cv.height=h;g.setTransform(d*k,0,0,d*k,0,0);for(const m in maps)delete maps[m]}
+// ---- calling a friend: the invitation goes through the database, the game itself goes straight from device to device ----
+const newPc=()=>new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]});
+const gathered=pc=>new Promise(q=>{if(pc.iceGatheringState==='complete')return q();pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete')q()});setTimeout(q,2500)});
+const roomDoc=id=>fb.doc(fb.db,'rooms',id);
+function hangUp(gone){const c=call;call=null;if(!c)return;if(c.un)c.un();clearTimeout(c.timer);if(!c.live)try{c.pc.close()}catch(e){}if(!gone)fb.deleteDoc(roomDoc(c.doc)).catch(()=>{})}
+const noLuck=(n,why)=>{sheet('No dive today',`<p>${why}</p>`,[['OK',shut]])};
+const cantReach=n=>`The two devices can't find each other. It works best when you and <b>${n}</b> are on the same Wi-Fi. Some mobile networks block it.`;
+async function callPal(p){
+ const n=clean(p.name)||'Diver';if(call||duo)return;if(!window.RTCPeerConnection||!fl)return noLuck(n,'This browser isn\'t ready for it yet. Wait a moment, or open the page in Safari or Chrome.');
+ if(invite&&invite.doc===p.doc)return answer(invite); // they were already calling
+ const c=call={doc:p.doc,name:n,pc:newPc()};sheet('Duo',`<p>Calling <b>${n}</b>...</p><p>They need the game open, at the dock.</p>`,[['Cancel',()=>{hangUp();shut()},1]]);leaf='call';
+ const over=why=>{if(call!==c)return;hangUp();noLuck(n,why)};
+ try{const r_=c.pc.createDataChannel('r'),f_=c.pc.createDataChannel('f',{ordered:false,maxRetransmits:0});wire(c,r_,f_,'host');
+  await c.pc.setLocalDescription(await c.pc.createOffer());await gathered(c.pc);if(call!==c)return;
+  await fb.setDoc(roomDoc(p.doc),{host:user.uid,to:p.id,offer:c.pc.localDescription.sdp,answer:'',ver:VERSION,at:fb.serverTimestamp()});if(call!==c)return fb.deleteDoc(roomDoc(p.doc)).catch(()=>{});
+  c.timer=setTimeout(()=>over(`<b>${n}</b> didn't answer. Tell them to open the game first.`),90000);
+  let was=false;c.un=fl.onSnapshot(fl.doc(fdb,'rooms',p.doc),async d=>{if(call!==c||c.set)return;
+   if(!d.exists()){if(was){hangUp(true);noLuck(n,`<b>${n}</b> can't right now.`)}return}
+   const x=d.data();was=true;
+   if(x.host!==user.uid){hangUp(true);return answer({doc:p.doc,id:p.id,name:n,...x})} // both called at once: the later call wins
+   if(x.answer){c.set=true;clearTimeout(c.timer);c.timer=setTimeout(()=>over(cantReach(n)),20000);try{await c.pc.setRemoteDescription({type:'answer',sdp:x.answer})}catch(e){over(cantReach(n))}}},()=>over('The call got cut off.'))}
+ catch(e){over(whatWent(e))}}
+function invited(q){const now=Date.now();let found=null;
+ for(const d of q.docs){const x=d.data(),at=x.at&&x.at.toMillis?x.at.toMillis():now;if(!x.answer&&x.offer&&now-at<120000)found={doc:d.id,id:x.host,offer:x.offer,ver:x.ver,at}}
+ if(!found){if(invite&&leaf==='invite')shut();invite=null;return}
+ if(invite&&invite.doc===found.doc&&invite.at===found.at)return;
+ faceOf(found.id).then(p=>{found.name=clean(p.name)||'Diver';invite=found;if($('lobby').hidden)ping(found.name+' wants to dive with you. Answer at the dock.')}).catch(()=>{})}
+function showInvite(){const v=invite;if(!v||v.shown||duo||call||gate||clash||!user||$('lobby').hidden||!$('note').hidden||!$('shop').hidden||(!$('acc').hidden&&leaf!=='pals'))return false;v.shown=true;
+ if(Date.now()-v.at>120000){invite=null;return false}
+ sheet('Duo',`<p><b>${v.name}</b> wants to dive with you.</p><p>Your own dive waits here until you're back.</p>`,[['Dive in',()=>{goFull();answer(v)}],['not now',()=>{invite=null;shut();fb.deleteDoc(roomDoc(v.doc)).catch(()=>{})},1]]);leaf='invite';sfx('ready');return true}
+async function answer(v){invite=null;const n=v.name;if(!window.RTCPeerConnection)return noLuck(n,'This browser can\'t do it. Open the page in Safari or Chrome.');
+ if(v.ver!==VERSION)return sheet('Almost',`<p>You and <b>${n}</b> have different versions of the game. Both reload the page, then try again.</p>`,[['Reload',()=>{save();location.replace(location.pathname+'?v='+Date.now())}],['close',shut,1]]);
+ const c=call={doc:v.doc,name:n,pc:newPc()};sheet('Duo',`<p>Finding <b>${n}</b>...</p>`,[['Cancel',()=>{hangUp();shut()},1]]);leaf='call';
+ const over=()=>{if(call!==c)return;hangUp();noLuck(n,cantReach(n))};c.timer=setTimeout(over,25000);
+ try{let r_,f_;c.pc.ondatachannel=e=>{if(e.channel.label==='r')r_=e.channel;else f_=e.channel;if(r_&&f_)wire(c,r_,f_,'guest')};
+  await c.pc.setRemoteDescription({type:'offer',sdp:v.offer});await c.pc.setLocalDescription(await c.pc.createAnswer());await gathered(c.pc);if(call!==c)return;
+  await fb.updateDoc(roomDoc(v.doc),{answer:c.pc.localDescription.sdp})}catch(e){over()}}
+function wire(c,r_,f_,role){let hi=false;const hello=()=>{if(!hi&&r_.readyState==='open'&&f_.readyState==='open'){hi=true;r_.send(JSON.stringify({k:'hi',n:acc?acc.name:'Diver',c:coarse}))}};
+ r_.onopen=f_.onopen=hello;r_.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.k==='hi'){if(call===c&&!duo){hello();begin(c,r_,f_,role,m)}}else if(duo&&duo.r===r_)heardR(m)};
+ f_.onmessage=e=>{if(!duo||duo.f!==f_)return;try{heardF(JSON.parse(e.data))}catch(x){}};
+ const lost=()=>{if(duo&&duo.r===r_)partLost()};r_.onclose=lost;c.pc.onconnectionstatechange=()=>{if(/failed|closed/.test(c.pc.connectionState))lost()};hello()}
+function begin(c,r_,f_,role,m){c.live=true;const doc=c.doc;hangUp(role==='guest');shut();if(!$('shop').hidden)$('shop').hidden=true;save();
+ duo={role,pc:c.pc,r:r_,f:f_,doc,keep:snap(),name:clean(m.n)||c.name,run:0,n:0,got:0,over:false,want:false,mateWant:false,hold:false,heard:performance.now(),hits:{},fired:[],ghosts:[],mate:null};
+ follow=role==='guest';EASY=coarse||m.c?EASIER:HARDER;invite=null;
+ duo.timer=setInterval(duoTick,50);paidBack=0;startRun()}
+function startRun(){duo.run++;duo.over=duo.want=duo.mateWant=duo.hold=false;duo.got=0;duo.hits={};duo.fired=[];duo.ghosts=[];const x=follow?.35:.65;
+ duo.mate={x,sx:x,ax:0,ay:-1,life:3,max:3,shield:false,safe:false,power:0,breath:0,shop:false,down:false};
+ $('lobby').hidden=true;$('over').hidden=true;root.classList.add('dive');posture();size();down=false;restart();gx=1-x;life=maxHp();if(follow)foes=[];started=true;lived=0;say('You and '+duo.name+'. Stay together.',3);hud()}
+// ---- twenty times a second ----
+const R=(v,n=0)=>+(+v).toFixed(n);
+function duoTick(){const now=performance.now();if(!duo)return;const quiet=now-duo.heard;
+ if(quiet>12000)return partLost();
+ const mateGone=quiet>1500||duo.mateHold;duo.hold=follow&&mateGone&&!duo.over;if(mateGone&&!duo.over&&$('over').hidden)say('Waiting for '+duo.name+'...',.6);
+ if(duo.over)return void(duo.f.readyState==='open'&&duo.f.send(JSON.stringify({u:duo.run,q:++duo.n,o:1})));
+ const m={u:duo.run,q:++duo.n,p:[R(gx,4),R(aim.x,3),R(aim.y,3),life,maxHp(),shield?1:0,safeT>0?1:0,up.power,R(Math.max(0,breath),2),$('shop').hidden?0:1,down?1:0],w:document.hidden||ask||!$('lobby').hidden?1:0};
+ if(duo.fired.length){m.s=duo.fired.slice(-6);duo.fired=[]}
+ if(!follow){m.t=R(t,3);m.b=R(bossT,2);m.l=R(lived,2);m.z=R(buff.freeze,2);m.f=foes.filter(f=>!f.dead).map(f=>[f.id,KINDS.indexOf(f.k),R(f.x),R(f.by,1),f.dir,R(f.hp,1),R(f.max),R(f.life,2),R(f.ph,2),f.rage?1:0])}
+ else{const h=Object.entries(duo.hits);if(h.length){tell({k:'hit',l:h.map(([i,d])=>[+i,R(d,2)])});duo.hits={}}}
+ if(duo.f.readyState==='open'&&duo.f.bufferedAmount<60000)try{duo.f.send(JSON.stringify(m))}catch(e){}
+ if(!follow&&down&&duo.mate.down){tell({k:'end',l:R(lived,1),r:round});duoOver()}}
+function heardF(m){duo.heard=performance.now();if(m.u!==duo.run||m.q<=duo.got)return;duo.got=m.q;if(m.o)return;const M=duo.mate,p=m.p;duo.mateHold=!!m.w;
+ if(Array.isArray(p)){M.x=nm(p[0],0,1,.5);M.ax=nm(p[1],-1,1);M.ay=nm(p[2],-1,1,-1);M.life=nm(p[3],0,9);M.max=nm(p[4],1,9,3);M.shield=!!p[5];M.safe=!!p[6];M.power=nm(p[7],0,SKINS.length-1)|0;M.breath=nm(p[8],0,9);M.shop=!!p[9];const was=M.down;M.down=!!p[10];if(M.down&&!was&&!down)say(duo.name+' is down! Beat the boss to bring them back.',3)}
+ if(Array.isArray(m.s))for(const q of m.s.slice(0,6)){const a0=nm(q[0],-7,7),x0=nm(q[1],0,1)*W,n=nm(q[2],0,MAXX)|0;for(let i=0;i<=n;i++){const a=a0+(i-n/2)*.12,x=Math.cos(a),y=Math.sin(a);if(duo.ghosts.length<90)duo.ghosts.push({x:x0+x*40*S,y:H-24*S+y*40*S,vx:x*620,vy:y*620})}}
+ if(!follow||!Array.isArray(m.f))return;
+ const ht=nm(m.t,0,1e7,t);if(Math.abs(ht-t)>.2)t=ht;else t+=(ht-t)*.15;bossT=nm(m.b,-99,99,20);lived=nm(m.l,0,2e6);if(nm(m.z,0,9)>.2)buff.freeze=nm(m.z,0,9);
+ const by=new Map(foes.map(f=>[f.id,f])),next=[];
+ for(const q of m.f.slice(0,30)){const k=KINDS[q[1]];if(!k)continue;let f=by.get(q[0]);const x=nm(q[2],-900,2200),y=nm(q[3],0,DH,300),hp=nm(q[5],0,1e8);
+  if(!f){f={id:q[0],k,T:TYPES[k],dir:q[4]<0?-1:1,x,y,by:y,hp,max:nm(q[6],1,1e8,1),ph:nm(q[8],-9,9),flash:0,life:0,trail:[]};
+   if(isBoss(f)&&nm(q[7],0,999)<6){for(const o of foes)fx.push({x:o.x,y:o.y,life:.3,ring:36});balls=[];intro=2.4;shake=.8;say('The '+NAME[k]+' woke up.',3);sfx('roar')}}
+  const ex=x-f.x;f.x=Math.abs(ex)>140?x:f.x+ex*.25;f.by+=(y-f.by)*.3;f.dir=q[4]<0?-1:1;f.life=nm(q[7],0,999);f.hp=Math.min(f.hp,hp);
+  if(q[9]&&!f.rage){f.rage=true;shake=.7;sfx('roar');say('The '+NAME[k]+' is furious.',2);fx.push({x:f.x,y:f.y,wave:.6,life:.6,col:'#ff5a3c'})}next.push(f)}
+ foes=next}
+function heardR(m){duo.heard=performance.now();const k=m.k;
+ if(k==='bye')return partLost(true);if(k==='again'){duo.mateWant=true;return tryAgain()}if(k==='go'&&follow)return startRun();
+ if(m.u!==duo.run||duo.over)return;
+ if(k==='pop'){for(const b of balls)if(b.id===m.i)b.dead=true}
+ else if(k==='clr'){balls=[];zones=[]}
+ else if(k==='fz')buff.freeze=Math.max(buff.freeze,nm(m.n,0,8));
+ else if(!follow){if(k==='hit'&&Array.isArray(m.l))for(const [i,d] of m.l.slice(0,40)){const f=foes.find(q=>q.id===i&&!q.dead);if(f)damage(f,nm(d,0,isBoss(f)?400:9999),true)}}
+ else if(k==='ball'&&Array.isArray(m.b)){const [id,x,y,vx,vy,kk]=m.b;if(balls.length<200&&(kk==='mob'||LOOK[kk])){balls.push({id,x:nm(x,-900,2200),y:nm(y,-200,DH),vx:nm(vx,-900,900),vy:nm(vy,-900,900),k:kk});sfx(kk==='mob'?'mob':'fire')}}
+ else if(k==='zone'&&Array.isArray(m.l)){sfx('warn');for(const x of m.l.slice(0,3))zones.push({x:nm(x,0,DW),w:34*S,warn:EASY.warn,life:0})}
+ else if(k==='ink'&&Array.isArray(m.l)){for(const q of m.l.slice(0,5))ink.push({x:nm(q[0],0,DW),y:nm(q[1],0,DH),r:nm(q[2],10,160,80),life:3.2,max:3.2})}
+ else if(k==='esc'){zones=[];hurt('The '+(NAME[m.b]||'boss')+' escaped and took a heart.')}
+ else if(k==='kill'&&TYPES[m.f]){let f=foes.find(q=>q.id===m.i);if(!f)f={id:m.i,k:m.f,T:TYPES[m.f],x:nm(m.x,-300,1600),y:nm(m.y,0,DH)};round=nm(m.r,1,999,1)|0;mirrored=true;try{kill(f)}finally{mirrored=false}foes=foes.filter(q=>q!==f)}
+ else if(k==='end'){lived=nm(m.l,0,2e6,lived);round=nm(m.r,1,999,round)|0;duoOver()}}
+function duoStep(dt){const M=duo.mate;M.sx+=(M.x-M.sx)*Math.min(1,dt*18);if(M.breath>0)M.breath-=dt;if(!$('shop').hidden)safeT=Math.max(safeT,.4); // the crab keeps shoppers safe
+ for(const q of duo.ghosts){q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.x<0||q.x>W||q.y<0||q.y>H)q.dead=true;else for(const f of foes)if(!f.dead&&Math.hypot(f.x-q.x,f.y-q.y)<f.T.r*S){q.dead=true;burst(q.x,q.y,2,'150,240,205');break}}
+ duo.ghosts=duo.ghosts.filter(q=>!q.dead)}
+function tagArt(x,y,name,hp,max,col,flat){g.save();g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font=(land?30:22)+'px '+BRUSH;g.lineWidth=5;g.strokeStyle='#0a1a24';const ty=y-(land?122:112);g.strokeText(flat?name+' is down':name,x,ty);g.fillStyle=col;g.fillText(flat?name+' is down':name,x,ty);
+ if(!flat)for(let i=0;i<max;i++){const q=land?9:7,hx=x+(i-(max-1)/2)*q*2.6,hy=ty+(land?26:20);shape(i<hp?'#e04a34':'#0a1a2499',()=>{g.moveTo(hx,hy+q);g.quadraticCurveTo(hx-q*1.7,hy-q*.3,hx-q*.6,hy-q*.8);g.quadraticCurveTo(hx,hy-q*.8,hx,hy-q*.2);g.quadraticCurveTo(hx,hy-q*.8,hx+q*.6,hy-q*.8);g.quadraticCurveTo(hx+q*1.7,hy-q*.3,hx,hy+q)})}g.restore()}
+function mateArt(){const M=duo.mate,o=mateGun(),a=Math.atan2(M.ay,M.ax);if(M.breath>0&&!M.down)beamArt(o,{x:M.ax,y:M.ay},a,Math.min(BREATH,M.breath));
+ g.save();if(M.down)g.globalAlpha=.45;glow(o.x,o.y,60*S,'120,230,190',.4);if(M.shield)path('#8fffd8',3,()=>g.arc(o.x,o.y,47*S,0,7));if(M.safe&&!M.down)path('rgba(140,230,255,.6)',3,()=>g.arc(o.x,o.y,40*S,0,7));
+ g.translate(o.x,o.y);g.scale(S,S);cannonArt(g,M.power,M.down?-2.2:a+Math.PI/2,0);g.restore();tagArt(o.x,o.y,M.shop?duo.name+' is shopping':duo.name,M.life,M.max,'#a8f0d8',M.down)}
+// ---- down, over, again ----
+function goDown(){down=true;life=0;breath=0;holding=false;rawAim=null;buff.pierce=0;if(!$('shop').hidden)$('shop').hidden=true;sfx('roar');if(!duo.mate.down)say('You\'re down. '+duo.name+' has to beat the boss.',4)}
+// golds and used items go into the player's own save; the solo dive in it stays as it was
+function bankIt(){try{const d=JSON.parse(duo.keep);d.bank=bank;d.bag={...bag};d.best=Math.max(d.best||0,best);duo.keep=JSON.stringify(d);localStorage.setItem('dk',duo.keep)}catch(e){}}
+function duoOver(gone){if(!duo||duo.over)return;duo.over=true;duo.hold=false;const kept=Math.max(0,coins-500);bank+=kept;coins=500;bankIt();holding=false;letGo.forEach(f=>f());$('shop').hidden=true;if(leaf==='leave')shut();
+ $('sw').textContent=gone?duo.name+' is gone.':'The sea won.';$('lost').textContent='You and '+duo.name+' lasted '+clock(lived)+' and got as far as round '+round+'. '+(kept?kept.toLocaleString()+' golds washed up at the dock. ':'')+(gone?'The line got cut.':'');
+ $('again').hidden=!!gone;$('again').disabled=false;$('again').textContent='Go again';$('over').hidden=false;if(duo.role==='host')duoScore(top_({round,time:lived}))}
+function partLost(left){if(!duo||duo.dead)return;if(duo.over){$('again').hidden=true;$('sw').textContent=duo.name+' went back to the dock.';duo.dead=true;return}duoOver(true);duo.dead=true;if(left)$('lost').textContent=$('lost').textContent.replace('The line got cut.',duo.name+' went back to the dock.')}
+function duoAgain(){if(!duo||duo.dead)return;duo.want=true;$('again').disabled=true;$('again').textContent='Waiting for '+duo.name;try{duo.r.send('{"k":"again"}')}catch(e){}tryAgain()}
+function tryAgain(){if(!duo||!duo.over)return;if(!duo.want){$('lost').textContent=duo.name+' wants to go again.';return}if(duo.mateWant&&!follow){try{duo.r.send('{"k":"go"}')}catch(e){}startRun();$('again').disabled=false;$('again').textContent='Go again'}}
+function duoLeave(){if(duo.over)return closeDuo();sheet('Leave the dive?',`<p>It ends for <b>${duo.name}</b> too. The golds you both caught are kept.</p>`,[['Stay',shut],['leave',()=>{shut();try{duo.r.send('{"k":"bye"}')}catch(e){}duoOver();closeDuo()},1]]);leaf='leave'}
+function closeDuo(){const d=duo;if(!d)return;clearInterval(d.timer);try{if(!d.dead)d.r.send('{"k":"bye"}')}catch(e){}setTimeout(()=>{try{d.pc.close()}catch(e){}},400);
+ duo=null;follow=mirrored=down=false;EASY=coarse?EASIER:HARDER;for(const k of ['width','height','left','top','right','bottom'])cv.style[k]='';$('again').hidden=false;$('again').disabled=false;$('again').textContent='Go again';
+ root.classList.remove('dive');posture();size();frozen=true;restart();frozen=false;let q={};try{q=JSON.parse(d.keep)}catch(e){}
+ coins=q.coins??500;best=q.best||500;kills=q.kills|0;round=q.round||1;extra=q.extra|0;pearls=q.pearls|0;bank=q.bank|0;for(const k in up)up[k]=(q.up&&q.up[k])|0;for(const k in pup)pup[k]=(q.pup&&q.pup[k])|0;for(const k in bag)bag[k]=(q.bag&&q.bag[k])|0;lived=Number.isFinite(q.time)?q.time:-1;life=maxHp();
+ try{localStorage.setItem('dk',d.keep)}catch(e){}resumeRun();hud();lobby();save();touched(true)}
+addEventListener('pagehide',()=>{if(duo){bankIt();try{duo.r.send('{"k":"bye"}')}catch(e){}}});
+async function duoScore(q){if(!user||!acc||q.time<(q.round-1)*15)return;const id=duo.doc,who=id.split('_'),names=who.map(u=>u===user.uid?acc.name:duo.name);
+ try{const at=fb.doc(fb.db,'duo',id),o=await fb.getDoc(at);if(o.exists()&&pts(top_(o.data()))>=pts(q))return;await fb.setDoc(at,{who,names,round:q.round,time:q.time,score:pts(q),at:fb.serverTimestamp()})}catch(e){}}
+
+setInterval(()=>{watchPals();if(!showInvite())knock()},800);
 // everything public goes before the account itself does
-async function forget(){if(unwatch)unwatch();unwatch=null;live=null;watching=false;codeIs='';waiting.length=0;for(const f of await myPals())await fb.deleteDoc(fb.doc(fb.db,'friends',f.doc));for(const c of await myCodes())await fb.deleteDoc(fb.doc(fb.db,'codes',c));await fb.deleteDoc(boardDoc(user.uid));knocks=0}
+async function forget(){for(const d of (await fb.getDocs(fb.query(fb.collection(fb.db,'duo'),fb.where('who','array-contains',user.uid)))).docs)await fb.deleteDoc(fb.doc(fb.db,'duo',d.id));if(unwatch)unwatch();unwatch=null;live=null;watching=false;codeIs='';waiting.length=0;for(const f of await myPals())await fb.deleteDoc(fb.doc(fb.db,'friends',f.doc));for(const c of await myCodes())await fb.deleteDoc(fb.doc(fb.db,'codes',c));await fb.deleteDoc(boardDoc(user.uid));knocks=0}
 function cloudStart(){acctTag();if(!ownSite)return;
  if(!acc){let g=0;try{g=localStorage.getItem('dk-guest')}catch(e){}if(!g){gate=true;signSheet()}return}
  if(!acc.top.round)acc.due=true;
@@ -854,34 +993,34 @@ function cloudStart(){acctTag();if(!ownSite)return;
 setInterval(()=>{if(acc&&acc.pend&&user&&!document.hidden&&performance.now()-lastSend>(cloudBad?60000:soon?8000:90000))send()},2000);
 document.addEventListener('visibilitychange',()=>{if(!acc||!user)return;if(document.hidden){if(acc.pend)send()}else check()});
 const BREATH=1.3; // seconds of fire
-function dragonBreath(){if(!playing()||energy<100||breath>0)return;energy=0;breath=BREATH;shake=Math.max(shake,.5);sfx('breath');say('Dragon Breath!',1.4)}
+function dragonBreath(){if(!playing()||down||energy<100||breath>0)return;energy=0;breath=BREATH;shake=Math.max(shake,.5);sfx('breath');say('Dragon Breath!',1.4)}
 onTap($('ult'),()=>{$('ult').blur();if(playing()&&energy<100&&breath<=0){sfx('clink');say('The gourd is only '+Math.floor(energy)+'% full.',1.4)}else dragonBreath()});
 addEventListener('keydown',e=>{if(e.code==='KeyQ'&&!e.repeat)dragonBreath()});
 // the beam burns everything along the barrel and erases enemy shots
 function burn(dt){
  const o=gun(),near=(x,y,r)=>{const a=(x-o.x)*aim.x+(y-o.y)*aim.y;return a>0&&Math.abs((x-o.x)*aim.y-(y-o.y)*aim.x)<r+17*S},d=14*(1+up.power*.5)*(1+extra*.5)*(1+pup.breath*.3)*dt;
  for(const f of [...foes])if(!f.dead&&(near(f.x,f.y,f.T.r*S)||f.k==='dragon'&&f.trail.some((p,i)=>i<28&&i%3===0&&near(p.x,p.y,18*S)))){damage(f,d);if(Math.random()<.3)burst(f.x+rnd(-30,30)*S,f.y+rnd(-30,30)*S,2,'255,190,80')}
- for(const b of balls)if(near(b.x,b.y,8*S)){b.dead=true;burst(b.x,b.y,3,'255,240,180')}
+ for(const b of balls)if(!b.dead&&near(b.x,b.y,8*S)){b.dead=true;tell({k:'pop',i:b.id});burst(b.x,b.y,3,'255,240,180')}
 }
-function shoot(f,v,off,k){const o=gun(),a=Math.atan2(o.y-f.y,o.x-f.x)+off;balls.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,k})}
+function shoot(f,v,off,k,o=prey()){const a=Math.atan2(o.y-f.y,o.x-f.x)+off,b={id:++ids,x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,k};balls.push(b);tell({k:'ball',b:[b.id,Math.round(b.x),Math.round(b.y),Math.round(b.vx),Math.round(b.vy),k]})}
 // Kraken: tentacles crash down where the red columns warn
-function slam(f){sfx('warn');const x=gun().x,g_=175*S;for(const o of f.rage?[0,-g_,g_]:[0])if(x+o>0&&x+o<W)zones.push({x:x+o,w:34*S,warn:EASY.warn,life:0})}
+function slam(f){sfx('warn');const x=prey().x,g_=175*S,l=(f.rage?[0,-g_,g_]:[0]).map(o=>Math.round(x+o)).filter(q=>q>0&&q<W);for(const q of l)zones.push({x:q,w:34*S,warn:EASY.warn,life:0});tell({k:'zone',l})}
 function step(dt){
  t+=dt;cool-=dt;msgT-=dt;spawnT-=dt;comboT-=dt;if(comboT<=0)combo=0;
  for(const k in buff)buff[k]=Math.max(0,buff[k]-dt);
  const edt=dt*(buff.freeze>0?.35:1); // enemies run on their own clock, so Freeze can slow it
  const boss=foes.find(isBoss);
- if(spawnT<=0&&foes.length<(boss?4:13)){spawn();spawnT=boss?2.6:.7}
- if(!boss){bossT-=dt;if(bossT<=0){for(const f of foes)fx.push({x:f.x,y:f.y,life:.3,ring:36});foes=[];balls=[];spawn(boss_(round));spawnT=5;intro=2.4;shake=.8;say('The '+NAME[boss_(round)]+' woke up.',3);sfx('roar')}}
+ if(!follow&&spawnT<=0&&foes.length<(boss?4:13)){spawn();spawnT=boss?2.6:.7}
+ if(!boss){bossT-=dt;if(bossT<=0&&!follow){for(const f of foes)fx.push({x:f.x,y:f.y,life:.3,ring:36});foes=[];balls=[];spawn(boss_(round));spawnT=5;intro=2.4;shake=.8;say('The '+NAME[boss_(round)]+' woke up.',3);sfx('roar')}}
  hurtT-=dt;shake=Math.max(0,shake-dt*1.6);intro-=dt;safeT-=dt;
  const dir=((move.right||move.d)?1:0)-((move.left||move.a)?1:0),edge=Math.min(.42,34/W);
- gx=Math.max(edge,Math.min(1-edge,gx+Math.max(-1,Math.min(1,dir+joyX*1.15))*(1+pup.fins*.12)*(coarse?340*S/1.3:340)*dt/W));
- for(const f of foes){if(!isBoss(f)||f.x<0||f.x>W)continue;f.atk=(f.atk??1.5)-edt;
+ if(!down)gx=Math.max(edge,Math.min(1-edge,gx+Math.max(-1,Math.min(1,dir+joyX*1.15))*(1+pup.fins*.12)*(coarse?340*S/1.3:340)*dt/W));
+ for(const f of foes){if(follow||!isBoss(f)||f.x<0||f.x>W)continue;f.atk=(f.atk??1.5)-edt;
   if(f.atk<=0){const [wait,v,fan]=ATK[f.k];f.atk=wait*EASY.wait*(f.rage?.68:1);f.n=(f.n|0)+1;
-   if(f.k==='kraken'&&f.n%2===0){slam(f);if(f.n%4===0)for(let i=0;i<5;i++)ink.push({x:W*rnd(.15,.85),y:H*rnd(.2,.6),r:rnd(60,110)*S,life:3.2,max:3.2})}
-   else{for(const d of thin(f.k,fan))shoot(f,v*S*EASY.speed,d,f.k);sfx('fire')}}}
+   if(f.k==='kraken'&&f.n%2===0){slam(f);if(f.n%4===0){const l=[];for(let i=0;i<5;i++){const q={x:Math.round(W*rnd(.15,.85)),y:Math.round(H*rnd(.2,.6)),r:Math.round(rnd(60,110)*S),life:3.2,max:3.2};ink.push(q);l.push([q.x,q.y,q.r])}tell({k:'ink',l})}}
+   else{const at=prey();for(const d of thin(f.k,fan))shoot(f,v*S*EASY.speed,d,f.k,at);sfx('fire')}}}
  // one ordinary animal at a time fires a single shot, less often during a boss fight
- mobT-=edt;if(mobT<=0){mobT=(boss?3.6:MOB.wait(round))*EASY.mobWait;const on=foes.filter(f=>!isBoss(f)&&f.x>20&&f.x<W-20&&f.y<H*.6);
+ mobT-=edt;if(mobT<=0&&!follow){mobT=(boss?3.6:MOB.wait(round))*EASY.mobWait;const on=foes.filter(f=>!isBoss(f)&&f.x>20&&f.x<W-20&&f.y<H*.6);
   if(on.length){shoot(on[Math.random()*on.length|0],MOB.shot(round)*S*EASY.mobSpeed,0,'mob');sfx('mob')}}
  if(rawAim){aim={...rawAim};fire()}else if(holding){aimAt();fire()}
  if(breath>0){breath-=dt;shake=Math.max(shake,.16);burn(dt)}
@@ -899,14 +1038,14 @@ function step(dt){
     c[0]={x:f.x,y:f.y};for(let i=1;i<c.length;i++){const a=c[i-1],b=c[i],d=Math.hypot(b.x-a.x,b.y-a.y);if(d>gap){b.x=a.x+(b.x-a.x)/d*gap;b.y=a.y+(b.y-a.y)/d*gap}}}
   }
   const m=Math.max(isBoss(f)?260:0,f.T.r*4*S); // must stay beyond the spawn point (r*3*S) on every screen size
-  if(f.dir<0?f.x<-m:f.x>W+m){f.dead=true;if(isBoss(f)){bossT=25;zones=[];hurt('The '+NAME[f.k]+' escaped and took a heart.')}}
+  if(!follow&&(f.dir<0?f.x<-m:f.x>W+m)){f.dead=true;if(isBoss(f)){bossT=25;zones=[];tell({k:'esc',b:f.k});hurt('The '+NAME[f.k]+' escaped and took a heart.')}}
  }
- for(const b of balls){if(b.dead)continue;b.x+=b.vx*edt;b.y+=b.vy*edt;const o=gun();if(Math.hypot(b.x-o.x,b.y-o.y)<(b.k==='mob'?24:30)*S*EASY.body){b.dead=true;hurt('Ouch.')}else if(b.y>H+20||b.x<-20||b.x>W+20)b.dead=true}
+ for(const b of balls){if(b.dead)continue;b.x+=b.vx*edt;b.y+=b.vy*edt;const o=gun();if(!down&&Math.hypot(b.x-o.x,b.y-o.y)<(b.k==='mob'?24:30)*S*EASY.body){b.dead=true;tell({k:'pop',i:b.id});hurt('Ouch.')}else if(b.y>H+20||b.x<-20||b.x>W+20)b.dead=true}
  // a damped spring: starts gently, glides in, never overshoots or shakes
  const pull=(d,fall)=>{const o=gun(),m=pup.magnet;d.vx=d.vx||0;d.vy=d.vy??fall;
   if(m){const k=m>1?3.4:2.1,dx=o.x-d.x,near=Math.max(0,1-Math.abs(dx)/(260*S));d.vx+=(k*k*dx-2*k*d.vx)*dt;d.vx=Math.max(-900,Math.min(900,d.vx));d.vy+=(fall*(1+near*m*.6)-d.vy)*Math.min(1,dt*4)}
   d.x=Math.max(20,Math.min(W-20,d.x+d.vx*dt));d.y=Math.min(o.y,d.y+d.vy*dt)};
- const caught=d=>{const o=gun();return d.y>o.y-30*S&&Math.abs(d.x-o.x)<(40+pup.magnet*10)*S};
+ const caught=d=>{const o=gun();return !down&&d.y>o.y-30*S&&Math.abs(d.x-o.x)<(40+pup.magnet*10)*S};
  for(const d of drops){pull(d,150);if(caught(d)){d.got=true;
   if(d.kind==='pearl'){pearls++;say('A pearl. The crab will want that.',2.5)}else{extra=Math.min(MAXX,extra+1);say(extra>1?'Triple shot.':'Double shot.',2.5)}sfx('win');hud()}}
  drops=drops.filter(d=>!d.got);
@@ -920,6 +1059,7 @@ function step(dt){
    if(!h&&f.k==='dragon')h=f.trail.some((p,i)=>i<28&&i%3===0&&Math.hypot(p.x-s.x,p.y-s.y)<22*S);
    if(h){if(s.seen)s.seen.add(f);else s.dead=true;hit(f,s)}}
  }
+ if(duo)duoStep(dt);
  for(const p of fx){p.life-=dt;if(p.coin){p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}else if(p.spark){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-3*dt;p.vy*=1-3*dt}else if(p.text)p.y-=40*dt}
  foes=foes.filter(f=>!f.dead);balls=balls.filter(b=>!b.dead);shots=shots.filter(s=>!s.dead);fx=fx.filter(p=>p.life>0);{const cap=lite?140:420;if(fx.length>cap)fx.splice(0,fx.length-cap)};
 }
@@ -1305,6 +1445,10 @@ function stroke_(x,y,w,h,col,seed){if(w<=0)return;const R=i=>{const v=Math.sin((
  g.lineTo(x+w-e*.3,y-h*.4);g.lineTo(x+w+e*R(7)*.6,y-h*.12);g.lineTo(x+w-e*.5,y+h*.08);g.lineTo(x+w,y+h*.4);
  for(let i=n-1;i>0;i--)g.lineTo(x+w*i/n,y+h*(.5+R(i+40)*.16));g.lineTo(x-e*.2,y+h*.44);g.lineTo(x+e*.4,y+h*.06);g.closePath();g.fill()}
 /* ---------- frame ---------- */
+function beamArt(o,aim,a,breath){
+ if(breath>0){const L=Math.max(W,H)*1.5,k=Math.min(1,breath*4)*Math.min(1,(BREATH-breath)*10+.2),j=calm?1:rnd(.86,1.14),x0=o.x+aim.x*46*S,y0=o.y+aim.y*46*S,ln=()=>{g.moveTo(x0,y0);g.lineTo(o.x+aim.x*L,o.y+aim.y*L)};
+  g.save();g.globalCompositeOperation='lighter';path('rgba(255,70,20,.35)',58*S*k*j,ln);path('rgba(255,140,30,.6)',36*S*k*j,ln);path('rgba(255,220,110,.9)',19*S*k,ln);path('#fff',8*S*k*j,ln);g.restore();
+  for(let i=0;i<16;i++){const u=((i/16+t*1.7)%1)*Math.max(W,H),n=Math.sin(t*9+i*2)*17*S*k;flame(x0+aim.x*u-aim.y*n,y0+aim.y*u+aim.x*n,a+Math.sin(i)*.3,60*S,20*S,i%2?'#ffd24acc':'#ff6a1fcc',i)}glow(x0,y0,66*S*k,'255,210,110',1)}}
 function draw(){
  g.lineJoin='round';
  const boss=foes.find(isBoss),name=NAME[boss_(round)],look=LOOK[boss_(round)];
@@ -1314,19 +1458,20 @@ function draw(){
  foes.filter(f=>!isBoss(f)).forEach(creature);if(boss)creature(boss);
  for(const b of bolts){let {x,y}=b.a;const n=7;glow(b.b.x,b.b.y,34,'150,220,255',.9);for(const [c,w] of [['#7ac8ff',5],['#fff',2]])path(c,w,()=>{g.moveTo(b.a.x,b.a.y);for(let i=1;i<=n;i++)g.lineTo(b.a.x+(b.b.x-b.a.x)*i/n+(i<n?rnd(-13,13):0),b.a.y+(b.b.y-b.a.y)*i/n+(i<n?rnd(-13,13):0))})}
  for(const s of shots){glow(s.x,s.y,18,s.seen?'255,90,60':'255,200,60',.8);path(s.seen?'#ff8a6a':'#ffe58a',land?7:4,()=>{g.moveTo(s.x-s.vx*.035,s.y-s.vy*.035);g.lineTo(s.x,s.y)});circ(s.x,s.y,land?7:4,'#fff')}
+ if(duo)for(const q of duo.ghosts){glow(q.x,q.y,14,'120,230,190',.6);path('#a8f0d8',land?6:4,()=>{g.moveTo(q.x-q.vx*.035,q.y-q.vy*.035);g.lineTo(q.x,q.y)})}
  for(const d of drops){const y=0;g.save();g.translate(d.x,d.y+Math.sin(t*5)*4);if(land)g.scale(1.7,1.7);glow(0,y,40,'255,220,90',.9);g.textAlign='center';g.textBaseline='middle';if(d.kind==='pearl'){glow(0,y,46,'140,230,255',.9);circ(0,y,16,'#9fd8ee');circ(-1,y-2,13,'#e8fbff');circ(-5,y-7,4,'#fff')}else{circ(0,y,17,'#ffcf4a');circ(0,y,13,'#8d231c');g.fillStyle='#fff';g.font='18px '+BRUSH;g.fillText('+1',0,y)}g.font='14px '+BRUSH;g.fillStyle='#ffe58a';g.fillText('catch!',0,y-27);g.restore()}
  for(const d of items){if(d.life<2.5&&Math.sin(t*20)<0)continue;d.bob=d.bob??Math.random()*6;const y=d.y-8+Math.sin(t*4+d.bob)*4;glow(d.x,y,38,ITEMS[d.k].rgb,.8);icon(d.k,d.x,y,land?27:16)}
  const o=gun(),a=Math.atan2(aim.y,aim.x);
  for(const z of zones){if(z.warn>0){const k=1-z.warn/EASY.warn;g.fillStyle=`rgba(255,60,50,${.12+.16*Math.abs(Math.sin(t*12))})`;g.fillRect(z.x-z.w,0,z.w*2,H);g.fillStyle='rgba(255,90,60,.4)';g.fillRect(z.x-z.w*k,0,z.w*2*k,H);path('#ff8a6a',2,()=>{g.moveTo(z.x-z.w,0);g.lineTo(z.x-z.w,H);g.moveTo(z.x+z.w,0);g.lineTo(z.x+z.w,H)})}
   else{const k=Math.min(1,(.42-z.life)*12)*Math.min(1,z.life*7),y=H*k;glow(z.x,y,z.w*3,'190,255,60',.7);path(PEN,z.w*1.9+8,()=>{g.moveTo(z.x,-40);g.lineTo(z.x,y-z.w)});path('#8f5bd6',z.w*1.9,()=>{g.moveTo(z.x,-40);g.lineTo(z.x,y-z.w)});for(let i=0;i<y-z.w;i+=30*S){circ(z.x+z.w*.45,i,8*S,'#ffc6dc')}}}
  if(coarse&&rawAim&&breath<=0)for(let i=0;i<16;i++){const u=(74+i*26+(t*60)%26)*S;circ(o.x+aim.x*u,o.y+aim.y*u,3.2*S,`rgba(255,246,220,${.75-i*.043})`)}
- if(breath>0){const L=Math.max(W,H)*1.5,k=Math.min(1,breath*4)*Math.min(1,(BREATH-breath)*10+.2),j=calm?1:rnd(.86,1.14),x0=o.x+aim.x*46*S,y0=o.y+aim.y*46*S,ln=()=>{g.moveTo(x0,y0);g.lineTo(o.x+aim.x*L,o.y+aim.y*L)};
-  g.save();g.globalCompositeOperation='lighter';path('rgba(255,70,20,.35)',58*S*k*j,ln);path('rgba(255,140,30,.6)',36*S*k*j,ln);path('rgba(255,220,110,.9)',19*S*k,ln);path('#fff',8*S*k*j,ln);g.restore();
-  for(let i=0;i<16;i++){const u=((i/16+t*1.7)%1)*Math.max(W,H),n=Math.sin(t*9+i*2)*17*S*k;flame(x0+aim.x*u-aim.y*n,y0+aim.y*u+aim.x*n,a+Math.sin(i)*.3,60*S,20*S,i%2?'#ffd24acc':'#ff6a1fcc',i)}glow(x0,y0,66*S*k,'255,210,110',1)}
+ if(duo)mateArt();
+ beamArt(o,aim,a,breath);
+ if(down)g.globalAlpha=.45;
  glow(o.x,o.y,60*S,'255,200,70',.35);
  if(shield){glow(o.x,o.y,64*S,'120,255,210',.4);path('#8fffd8',3,()=>g.arc(o.x,o.y,47*S,0,7))}
  if(safeT>0)path(`rgba(140,230,255,${.4+.5*Math.abs(Math.sin(t*14))})`,3,()=>g.arc(o.x,o.y,40*S,0,7));
- g.save();g.translate(o.x,o.y);g.scale(S,S);cannonArt(g,up.power,a+Math.PI/2,Math.max(0,cool)*40);g.restore();
+ g.save();g.translate(o.x,o.y);g.scale(S,S);cannonArt(g,up.power,down?2.2:a+Math.PI/2,Math.max(0,cool)*40);g.restore();g.globalAlpha=1;if(duo)tagArt(o.x,o.y,acc?acc.name:'you',life,maxHp(),'#ffe58a',down);
  if(cool>0)glow(o.x+Math.cos(a)*58*S,o.y+Math.sin(a)*58*S,26*S,'255,230,140',.9);
  g.textAlign='center';g.textBaseline='middle';
  for(const b of balls){if(b.k==='mob'){glow(b.x,b.y,20*S,'220,110,255',.9);circ(b.x,b.y,7*S,'#d98aff');circ(b.x,b.y,3*S,'#fff');continue}const c=LOOK[b.k],rgb=c.rgb,back=Math.atan2(-b.vy,-b.vx);glow(b.x,b.y,38*S,rgb,.8);
@@ -1421,7 +1566,7 @@ onTap($('bag'),e=>{const b=e.target.closest('button');if(b){b.blur();useItem(b.d
 addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const open=!$('shop').hidden,n=/^Digit[1-9]$/.test(e.code)?+e.code[5]-1:-1;
  if(!$('acc').hidden){if(e.code==='Escape')shut()}
  else if(e.code==='KeyE'){e.preventDefault();toggle(!open)}
- else if(e.code==='Escape'){if(!$('note').hidden)$('note').hidden=true;else if(open)toggle(false);else if(playing())lobby()}
+ else if(e.code==='Escape'){if(!$('note').hidden)$('note').hidden=true;else if(open)toggle(false);else if(playing())goDock()}
  else if(n>=0&&open){const b=document.querySelectorAll('#shelves [data-buy]')[n];if(b&&!b.disabled)buy(b.dataset.buy,b.dataset.k)}
  else if(n>=0&&BAGKEYS[n])useItem(BAGKEYS[n])});
 // hearts and shells beside the purse, redrawn only when they change

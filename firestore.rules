@@ -65,5 +65,55 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok'])
         && request.resource.data.ok == true;
     }
+
+    // the friendship itself, looked up by the two rules below
+    function pals(pair) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/friends/$(pair))
+        && get(/databases/$(database)/documents/friends/$(pair)).data.ok == true
+        && request.auth.uid in get(/databases/$(database)/documents/friends/$(pair)).data.who;
+    }
+
+    // calling a friend for a duo: only accepted friends, only the two of them can see it
+    match /rooms/{pair} {
+      function ring() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['host', 'to', 'offer', 'answer', 'ver', 'at'])
+          && d.keys().hasAll(['host', 'to', 'offer', 'answer', 'ver', 'at'])
+          && d.host == request.auth.uid && d.to != d.host
+          && d.to in get(/databases/$(database)/documents/friends/$(pair)).data.who
+          && d.offer is string && d.offer.size() <= 20000 && d.answer == ''
+          && d.ver is string && d.ver.size() <= 12 && d.at == request.time;
+      }
+      allow get: if request.auth != null
+        && (resource == null || request.auth.uid in [resource.data.host, resource.data.to]);
+      allow list: if request.auth != null && resource.data.to == request.auth.uid;
+      allow delete: if request.auth != null && request.auth.uid in [resource.data.host, resource.data.to];
+      allow create: if pals(pair) && ring();
+      allow update: if pals(pair) && (ring()
+        || (resource.data.to == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer'])
+          && request.resource.data.answer is string && request.resource.data.answer.size() <= 20000));
+    }
+
+    // best dives of two friends
+    match /duo/{pair} {
+      function fair2() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['who', 'names', 'round', 'time', 'score', 'at'])
+          && d.keys().hasAll(['who', 'names', 'round', 'time', 'score', 'at'])
+          && d.who == get(/databases/$(database)/documents/friends/$(pair)).data.who
+          && d.names is list && d.names.size() == 2
+          && d.names[0] is string && d.names[0].size() <= 16
+          && d.names[1] is string && d.names[1].size() <= 16
+          && d.round is int && d.round >= 1 && d.round <= 999
+          && d.time is int && d.time >= (d.round - 1) * 15 && d.time <= 2000000
+          && d.score == d.round * 10000000 + d.time && d.at == request.time;
+      }
+      allow read: if true;
+      allow delete: if request.auth != null && request.auth.uid in resource.data.who;
+      allow create: if pals(pair) && fair2();
+      allow update: if pals(pair) && fair2() && request.resource.data.score >= resource.data.score;
+    }
   }
 }
