@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // each player can only see and change their own save
+    match /players/{uid} {
+      function me() { return request.auth != null && request.auth.uid == uid; }
+      function tidy() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name', 'save', 'rev', 'dev', 'at'])
+          && d.keys().hasAll(['name', 'save', 'rev', 'dev', 'at'])
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 16
+          && d.save is string && d.save.size() <= 8000
+          && d.dev is string && d.dev.size() <= 40
+          && d.rev is int && d.at == request.time;
+      }
+      allow get, delete: if me();
+      allow create: if me() && tidy() && request.resource.data.rev == 1;
+      allow update: if me() && tidy() && request.resource.data.rev == resource.data.rev + 1;
+    }
+  }
+}
