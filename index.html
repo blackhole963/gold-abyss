@@ -201,10 +201,11 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
 
 /* ---- who's playing ---- */
 #corner{position:absolute;right:calc(var(--r) + 4px);bottom:calc(var(--b) + 48px);display:flex;gap:12px;align-items:center}
-#acct,#ranks{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:9px 18px 10px;font:22px/1.1 var(--brush);color:var(--ink);background:var(--paper);border:3px solid #2a1f17;border-radius:18px 22px 16px 24px;box-shadow:0 4px 0 #0006;transform:rotate(-1.5deg)}
-#ranks{background:var(--gold);transform:rotate(1deg)}#ranks i{font-style:normal;color:#fff;background:var(--red);border-radius:9px;padding:0 7px;margin-left:7px}
+#acct,#ranks,#pals{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:9px 18px 10px;font:22px/1.1 var(--brush);color:var(--ink);background:var(--paper);border:3px solid #2a1f17;border-radius:18px 22px 16px 24px;box-shadow:0 4px 0 #0006;transform:rotate(-1.5deg)}
+#ranks{background:var(--gold);transform:rotate(1deg)}#pals{background:#8fd6b8;transform:rotate(-.6deg);overflow:visible}.land #acct .hint,.land #how li:last-child{display:none}.land #lobby{padding-bottom:78px}.land #acct{max-width:132px!important}
+#pals i{font-style:normal;color:#fff;background:var(--red);border-radius:9px;padding:0 7px;margin-left:7px}
 #acct small{font:15px/1 var(--hand);color:#7a6547;margin-left:9px}
-.land #corner{bottom:calc(var(--b) + 40px);gap:9px}.land #acct,.land #ranks{font-size:18px;padding:6px 14px 7px;max-width:210px}.land #acct small{font-size:13px;margin-left:6px}
+.land #corner{bottom:calc(var(--b) + 40px);gap:9px}.land #acct,.land #ranks,.land #pals{font-size:18px;padding:6px 14px 7px;max-width:210px}.land #acct small{font-size:13px;margin-left:6px}
 #acc{z-index:7}.page .x{position:absolute;right:6px;top:6px;z-index:2;width:52px;height:52px;display:grid;place-items:center}.page .x:hover{transform:rotate(8deg) scale(1.12)}.land .page .x{right:2px;top:2px;width:48px;height:48px}
 #note .page{padding-top:32px}#nb{max-height:56vh;overflow-y:auto;scrollbar-width:thin}#nb h3 small{font-size:19px;color:#5c4a30}
 :is(#note,#acc) h2{margin-right:44px}
@@ -212,6 +213,11 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
 #acc input{display:block;width:100%;box-sizing:border-box;margin:8px 0 4px;padding:8px 14px 9px;font:27px/1.2 var(--hand);color:var(--ink);background:#fff8;border:0;border-bottom:3px solid #2a1f17;border-radius:8px 10px 0 0;user-select:text;-webkit-user-select:text}
 #acc .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}#acc .two div{border:2.5px dashed #7a6547;border-radius:12px 9px 13px 8px;padding:8px 12px 10px}#acc .two h3{margin:0 0 3px}
 #ab{max-height:56vh;overflow-y:auto;scrollbar-width:thin}
+#ping{position:absolute;left:50%;top:calc(var(--t) + 6px);translate:-50% 0;z-index:8;pointer-events:none;max-width:min(560px,80%);padding:9px 20px 11px;font:23px/1.1 var(--brush);color:var(--ink);background:#8fd6b8;border:3px solid #2a1f17;border-radius:18px 22px 16px 24px;box-shadow:0 5px 0 #0006;text-align:center;animation:hail .35s cubic-bezier(.3,1.7,.5,1)}.land #ping{font-size:18px;padding:6px 14px 8px}
+#pad{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}#pad button{height:44px;font:24px/1 var(--brush);color:var(--paper);background:var(--wood);border-radius:7px 9px 6px 8px;box-shadow:0 3px 0 #0005}#pad button:active{transform:translateY(2px);box-shadow:none}#pad .del{background:var(--red)}
+#slots{display:flex;gap:8px;margin:0 0 10px}#slots b{width:38px;height:40px;display:grid;place-items:center;font:30px/1 var(--brush);color:var(--red);border-bottom:3px solid #2a1f17}
+.land #pad button{height:36px;font-size:21px}.land #slots{margin-bottom:8px}.land #slots b{height:32px;font-size:26px}
+#acc .copy{font:18px/1 var(--hand);color:var(--ink);text-decoration:underline;padding:8px 10px}
 #acc .bad{color:var(--red)}
 #round small{font:.72em/1 var(--hand);opacity:.85;margin-left:9px;font-variant-numeric:tabular-nums}
 #acc table{width:100%;border-collapse:collapse;font-size:21px}#acc td{padding:4px 6px;border-bottom:1.5px dashed #7a654766}#acc td:first-child{width:2.2em;color:#7a6547}#acc td:nth-child(n+3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#acc tr.me td{background:#f6bd3d77}#acc th{font:16px/1 var(--hand);color:#7a6547;text-align:right;padding:0 6px 3px}#acc th:nth-child(2){text-align:left}
@@ -223,7 +229,7 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
 <div id="turn" role="dialog" aria-label="Turn your phone sideways"><svg viewBox="0 0 210 190" aria-hidden="true"><path d="M38 44C58 14 104 2 140 18M140 18 121 20M140 18 132 1" fill="none" stroke="#f6bd3d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g class="ph" stroke="#2a1f17" stroke-linejoin="round"><path d="M72 32C72 26 76 23 82 23L129 22C135 22 139 26 139 32L140 158C140 165 136 168 130 168L81 169C75 169 71 165 71 159Z" fill="#f1e6c9" stroke-width="5"/><path d="M80 36 131 35 132 153 80 154Z" fill="#26789a" stroke-width="4"/><path d="M94 91C101 78 119 78 126 90 119 103 101 103 94 91L84 81 86 101Z" fill="#ff9f43" stroke-width="3.500"/><circle cx="116" cy="88" r="4.500" fill="#fff8e4" stroke-width="2.500"/><path d="M99 161H113" stroke-width="4" stroke-linecap="round"/></g></svg>
  <h2>Turn your phone sideways</h2><p lang="zh-Hant">請把手機轉成橫的，比較好玩</p><button class="plank" id="spin">It won't turn. Play sideways anyway</button><small lang="zh-Hant">畫面轉不過去？點上面，遊戲會自己橫過來</small></div>
 <div id="stage"><canvas id="c" aria-label="The sea. Hold to shoot."></canvas>
- <div id="lobby"><div id="corner"><button id="ranks" hidden></button><button id="acct" hidden></button></div><button id="ver"></button><div>
+ <div id="lobby"><div id="corner"><button id="ranks" hidden></button><button id="pals" hidden></button><button id="acct" hidden></button></div><button id="ver"></button><div>
   <div id="sign" role="status"><p><span>Dock savings</span><b id="sbank"></b></p><p><span>In your purse</span><b id="spurse"></b></p></div>
   <h1>Gold <span>Abyss</span></h1>
   <p id="log"></p>
@@ -232,6 +238,7 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
  </div></div>
  <div id="over" hidden><div class="page"><h2 id="sw">The sea won.</h2><p id="lost"></p><div class="acts"><button class="plank" id="again">Go again</button><button class="scrap" id="quit">back to the dock</button></div></div></div>
  <div id="acc" hidden><div class="page"><button class="x" id="ax" aria-label="Close"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#c8402c" stroke-width="5" stroke-linecap="round"><path d="M4 5C10 10 16 16 22 22M21 4C16 10 10 15 5 22"/></svg></button><h2 id="ah"></h2><div id="ab"></div><div class="acts" id="aa"></div></div></div>
+ <div id="ping" role="status" hidden></div>
  <div id="note" hidden><div class="page"><button class="x" id="nx" aria-label="Close"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#c8402c" stroke-width="5" stroke-linecap="round"><path d="M4 5C10 10 16 16 22 22M21 4C16 10 10 15 5 22"/></svg></button><h2 id="nh"></h2><div id="nb"></div><div class="acts"><button class="plank" id="nclose">Got it</button></div></div></div>
  <div id="hud">
   <div id="purse"><div><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2C27 1 33 9 32 18 31 28 24 33 15 32 6 31 1 24 2 15 3 7 9 2 17 2Z" fill="#f6bd3d" stroke="#5a2c0c" stroke-width="2.5"/><path d="M12 12 22 11.5 22.5 22 12.5 22.5Z" fill="#5a2c0c"/><path d="M7 15C8 10 11 7 15 6" fill="none" stroke="#fff3c0" stroke-width="2.5" stroke-linecap="round"/></svg><span id="coins">500</span></div><div id="hearts"></div></div>
@@ -259,7 +266,9 @@ const coarse=matchMedia('(pointer:coarse)').matches;
 // phones play sideways: ask for it, or turn the picture ourselves when the phone (or the app around it) refuses to
 let land=false,spun=false,ask=false,wantSpin=false,zoom=1,view=1,low=false,seaScale=0;
 try{wantSpin=localStorage.getItem('dk-spin')==='1'}catch(e){}
-function posture(){const w=innerWidth,h=innerHeight,upright=h>w;spun=coarse&&upright&&wantSpin;ask=coarse&&upright&&!wantSpin;land=coarse&&!ask;
+const probe=document.createElement('div');probe.style.cssText='position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1';document.body.append(probe);
+let sawW=0,sawH=0;function field(){const q=probe.getBoundingClientRect();return[Math.round(q.width)||innerWidth,Math.round(q.height)||innerHeight]}
+function posture(){const [w,h]=field();sawW=w;sawH=h;const upright=h>w;spun=coarse&&upright&&wantSpin;ask=coarse&&upright&&!wantSpin;land=coarse&&!ask;
  const c=document.documentElement.classList;c.toggle('land',land);c.toggle('spun',spun);c.toggle('ask',ask);c.toggle('touch',coarse);
  const q=document.getElementById('stage').style,lw=spun?h:w,lh=spun?w:h,small=Math.min(lh/350,lw/700);
  // browser bars make a phone that was really turned very short: keep everything as big as the button's view and show a little less sea instead
@@ -268,7 +277,11 @@ function posture(){const w=innerWidth,h=innerHeight,upright=h>w;spun=coarse&&upr
  zoom=!land||low?1:small<1?small:Math.max(1,Math.min(lh/390,lw/840));
  if(land){const L=lw/zoom,T=lh/zoom;q.setProperty('--k',zoom);q.setProperty('--side',Math.max(0,(L-(low?1.48:1.5)*T)/2-132)+'px');q.setProperty('--fit',Math.min(1,T/350));q.right=q.bottom='auto';q.width=L+'px';q.height=T+'px';q.transformOrigin='0 0';q.transform=(spun?'rotate(90deg) ':'')+(zoom!==1?`scale(${zoom})`:'')||'none'}
  else for(const k of ['--k','--side','--fit','right','bottom','width','height','transform-origin','transform'])q.removeProperty(k)}
-posture();addEventListener('resize',()=>{posture();size();if(!$('shop').hidden)shop()});
+posture();const refit=()=>{posture();size();if(!$('shop').hidden)shop()};addEventListener('resize',refit);
+if(coarse){const look=()=>{const [w,h]=field();if(w!==sawW||h!==sawH)refit();
+  // the keyboard can leave the whole page pushed up after it closes
+  const v=window.visualViewport;if((scrollX||scrollY||(v&&v.scale<1.01&&v.offsetTop>1))&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||''))scrollTo(0,0)};
+ setInterval(look,400);for(const n of ['orientationchange','pageshow','focus'])addEventListener(n,()=>{look();setTimeout(refit,350);setTimeout(refit,900)})}
 // a touch in the element's own directions, even while the whole picture is turned a quarter
 const inside=(e,q)=>spun?{x:e.clientY-q.top,y:q.right-e.clientX,w:q.height,h:q.width}:{x:e.clientX-q.left,y:e.clientY-q.top,w:q.width,h:q.height};
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d',{alpha:false});
@@ -637,7 +650,8 @@ function useItem(k){if(!playing()||!bag[k])return;const o=gun();
  else{shake=1;sfx('boom');balls=[];fx.push({x:W/2,y:H*.45,wave:.8,life:.8,col:'#ffcf4a'},{x:W/2,y:H*.45,life:.35,boom:Math.min(W,H)*.5});for(const f of [...foes])if(!f.dead)damage(f,isBoss(f)?40:9999)}
  say({shield:'Bubble up.',ice:'Brrr.',bomb:'Boom.',patch:'Good as new.',flask:'The gourd is full.'}[k],1.5)}
 // ---- version, what's new, full screen ----
-const VERSION="1.8",NEWS=[
+const VERSION="1.9",NEWS=[
+ ['1.9','25 December 2026',['Friends have their own button at the dock.','Friend requests ring right away: accept, or no thanks.','Phones: a pad for typing codes, and the picture fits itself again after turning the phone.']],
  ['1.8','25 December 2026',['Signing in on phones: the Google window opens on the first tap, and the button comes back if the window gets lost.','A cross to close every page, and real dates in this list.']],
  ['1.7','25 December 2026',['A leaderboard: the round you reached, then how long you lasted. Guests aren\'t on it.','Friends. Swap codes and see who dives deeper.','Every dive has a clock now.']],
  ['1.6','25 December 2026',['Sign in with Google and pick a name. One save for your phone and your computer.','No account needed. Without one the game stays as it was.']],
@@ -681,11 +695,12 @@ function tame(n){return String(n).replace(/[<>&"'`]/g,'')}
 const keepAcc=()=>{try{acc?localStorage.setItem('dk-acc',JSON.stringify(acc)):localStorage.removeItem('dk-acc')}catch(e){}acctTag()};
 // something changed that the cloud doesn't have yet
 function touched(now){seq++;if(now)soon=true;if(acc&&!acc.pend){acc.pend=true;keepAcc()}}
-function acctTag(){const a=$('acct');a.hidden=$('ranks').hidden=!ownSite;$('ranks').textContent='Leaderboard';if(knocks){const k=document.createElement('i');k.textContent=knocks;$('ranks').append(k)}a.textContent=acc?acc.name:'Sign in';const m=document.createElement('small');m.textContent=!acc?'keep your save':clash?'two saves!':cloudBad?'not saved online':'';if(m.textContent)a.append(m)}
-function sheet(title,html,acts){$('ah').textContent=title;$('ab').innerHTML=html;$('aa').innerHTML='';for(const [t,f,small] of acts){const b=document.createElement('button');b.className=small?'scrap':'plank';b.textContent=t;b.onclick=f;$('aa').append(b)}$('acc').hidden=false;return $('aa').firstElementChild}
-function shut(){$('acc').hidden=true}
+function acctTag(){const a=$('acct');a.hidden=$('ranks').hidden=$('pals').hidden=!ownSite;$('ranks').textContent='Leaderboard';$('pals').textContent='Friends';if(knocks){const k=document.createElement('i');k.textContent=knocks;$('pals').append(k)}a.textContent=acc?acc.name:'Sign in';const m=document.createElement('small');m.textContent=!acc?'keep your save':clash?'two saves!':cloudBad?'not saved online':'';if(!acc)m.className='hint';if(m.textContent)a.append(m)}
+let leaf='';
+function sheet(title,html,acts){leaf='';$('ah').textContent=title;$('ab').innerHTML=html;$('aa').innerHTML='';for(const [t,f,small] of acts){const b=document.createElement('button');b.className=small?'scrap':'plank';b.textContent=t;b.onclick=f;$('aa').append(b)}$('acc').hidden=false;return $('aa').firstElementChild}
+function shut(){$('acc').hidden=true;leaf=''}
 $('ax').onclick=()=>{gate?guest():shut()};
-function loadFb(){return fbWait=fbWait||Promise.all(['app','auth','firestore-lite'].map(n=>import(SDK+n+'.js'))).then(([a,u,f])=>{const app=a.initializeApp(FB);const auth=u.getAuth(app);return Promise.race([auth.authStateReady(),new Promise(q=>setTimeout(q,9000))]).then(()=>fb={...u,...f,auth,db:f.getFirestore(app)})}).catch(e=>{fbWait=null;throw e})}
+function loadFb(){return fbWait=fbWait||Promise.all(['app','auth','firestore-lite'].map(n=>import(SDK+n+'.js'))).then(([a,u,f])=>{const app=a.initializeApp(FB);const auth=u.getAuth(app);return Promise.race([auth.authStateReady(),new Promise(q=>setTimeout(q,9000))]).then(()=>fb={...u,...f,app,auth,db:f.getFirestore(app)})}).catch(e=>{fbWait=null;throw e})}
 const mine=()=>fb.doc(fb.db,'players',user.uid);
 async function pull(){const d=await fb.getDoc(mine());return d.exists()?d.data():null}
 const whatWent=e=>{const c=String(e&&e.code||'');return /popup-closed|cancelled-popup|user-cancelled/.test(c)?'You closed the Google window. Try again whenever you like.':/popup-blocked/.test(c)?'The browser blocked the Google window. Tap the button once more. If it happens again, allow pop-ups for this page in the browser\'s settings.':/unauthorized-domain|operation-not-allowed|configuration-not-found|permission-denied|not-found|failed-precondition/.test(c)?`This part isn't switched on yet. (${tame(c)})`:/disallowed|not-supported|web-storage/.test(c)?'This browser can\'t do it. Open the page in Safari or Chrome, not from an app or the home screen.'+(c?` (${tame(c)})`:''):'No luck reaching the cloud. Check the internet and try again.'+(c?` (${tame(c)})`:'')};
@@ -771,30 +786,35 @@ async function toBoard(){if(!acc||!acc.due||!user||user.uid!==acc.uid||boarding|
 setInterval(()=>{if(acc&&acc.due&&!document.hidden)toBoard()},20000);
 const rowOf=(q,i,me,act='')=>`<tr${me?' class="me"':''}><td>${i}</td><td>${clean(q.name)||'Diver'}</td><td>${q.round||'-'}</td><td>${q.round?clock(q.time):'-'}</td>${act}</tr>`,tableOf=(rows,x='')=>`<table><tr><th></th><th>name</th><th>round</th><th>time</th>${x}</tr>${rows}</table>`;
 let top25=null,topAt=-1e9,page=0;
-async function ranks(friends){const my=++page,tabs=()=>[friends?['Everyone',()=>ranks(false)]:['Friends only',()=>{if(acc)ranks(true);else signSheet()}],['Add friends',()=>{if(acc)pals();else signSheet()}],['close',shut,1]];
+async function ranks(friends){const my=++page,tabs=()=>[friends?['Everyone',()=>ranks(false)]:['Friends only',()=>{if(acc)ranks(true);else signSheet()}],['close',shut,1]];
  const put=h=>{if(my===page&&!$('acc').hidden)$('ab').innerHTML=h};
  sheet(friends?'You and your friends':'Leaderboard','<p>Counting...</p>',tabs());
  try{await loadFb();if(friends&&!user)throw{code:''};await toBoard();let h='';
-  if(friends){const l=(await myPals()).filter(f=>f.ok),q=await Promise.all([user.uid,...l.map(f=>f.id)].map(faceOf));q.sort((a,b)=>pts(b)-pts(a));h=tableOf(q.map((x,i)=>rowOf(x,i+1,x.id===user.uid)).join(''))+(l.length?'':'<p>No friends yet. Add one and beat them.</p>')}
+  if(friends){const l=(await myPals()).filter(f=>f.ok),q=await Promise.all([user.uid,...l.map(f=>f.id)].map(faceOf));q.sort((a,b)=>pts(b)-pts(a));h=tableOf(q.map((x,i)=>rowOf(x,i+1,x.id===user.uid)).join(''))+(l.length?'':'<p>No friends yet. Add one from the dock and beat them.</p>')}
   else{if(!top25||performance.now()-topAt>30000){top25=(await fb.getDocs(fb.query(fb.collection(fb.db,'board'),fb.where('score','>',0),fb.orderBy('score','desc'),fb.limit(25)))).docs.map(d=>({id:d.id,...d.data()}));topAt=performance.now()}
    const id=acc&&acc.uid;h=top25.length?tableOf(top25.map((x,i)=>rowOf({name:x.name,...top_(x)},i+1,x.id===id)).join('')):'<p>Nobody yet. The first place is free.</p>';
    if(!acc)h='<p>You\'re a guest. Sign in to get your name on it.</p>'+h;
    else if(!top25.some(x=>x.id===id)){const t=top_(acc.top);if(t.round){const n=await fb.getCount(fb.query(fb.collection(fb.db,'board'),fb.where('score','>',pts(t))));h+=`<p>You: number <b>${n.data().count+1}</b>, round ${t.round}, ${clock(t.time)}.</p>`}else h+='<p>Finish a dive to get on it. Dives from before this version don\'t count.</p>'}}
   put(h)}catch(e){put(`<p class="bad">${whatWent(e)}</p>`)}}
+$('pals').onclick=e=>{e.currentTarget.blur();if(acc)pals();else signSheet()};
 $('ranks').onclick=e=>{e.currentTarget.blur();ranks(false)};
 // ---- friends: found by a code, never by email ----
 const pairId=o=>[user.uid,o].sort().join('_');
 async function faceOf(id){const d=await fb.getDoc(boardDoc(id));return d.exists()?{id,name:d.data().name,...top_(d.data())}:{id,name:'Diver',...top_()}}
-async function myPals(){const l=(await fb.getDocs(fb.query(fb.collection(fb.db,'friends'),fb.where('who','array-contains',user.uid)))).docs.map(d=>{const f=d.data();return{doc:d.id,id:f.who.find(x=>x!==user.uid),ok:f.ok,mine:f.from===user.uid}});knocks=l.filter(f=>!f.ok&&!f.mine).length;acctTag();return l}
+const palOf=d=>{const f=d.data();return{doc:d.id,id:f.who.find(x=>x!==user.uid),ok:f.ok,mine:f.from===user.uid}};
+async function myPals(){const l=live||(await fb.getDocs(fb.query(fb.collection(fb.db,'friends'),fb.where('who','array-contains',user.uid)))).docs.map(palOf);knocks=l.filter(f=>!f.ok&&!f.mine).length;acctTag();return l}
 const myCodes=async()=>(await fb.getDocs(fb.query(fb.collection(fb.db,'codes'),fb.where('uid','==',user.uid)))).docs.map(d=>d.id);
-async function myCode(){const have=await myCodes();if(have[0])return have[0];const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
- for(let i=0;;i++){const c=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>A[n%32]).join('');try{await fb.setDoc(fb.doc(fb.db,'codes',c),{uid:user.uid});return c}catch(e){if(i>2)throw e}}}
-async function pals(msg){const my=++page;sheet('Friends','<p>One moment...</p>',[['Add by code',addPal],['back',()=>ranks(false),1],['close',shut,1]]);
+let codeIs='';
+async function myCode(){if(codeIs)return codeIs;const have=await myCodes();if(have[0])return codeIs=have[0];const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ for(let i=0;;i++){const c=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>A[n%32]).join('');try{await fb.setDoc(fb.doc(fb.db,'codes',c),{uid:user.uid});return codeIs=c}catch(e){if(i>2)throw e}}}
+let palMsg='',palMsgT=0;
+async function pals(msg,quiet){const my=++page;if(msg){palMsg=msg;palMsgT=performance.now()}else if(quiet&&performance.now()-palMsgT<8000)msg=palMsg;if(!quiet)sheet('Friends','<p>One moment...</p>',[['Add by code',addPal],['close',shut,1]]);leaf='pals';
  try{await loadFb();if(!user)throw{code:''};const [code,l]=await Promise.all([myCode(),myPals()]),q=await Promise.all(l.map(async f=>({...f,...await faceOf(f.id)})));if(my!==page||$('acc').hidden)return;
   const btn=(t,a,f)=>`<button data-pal="${a}" data-id="${f.doc}">${t}</button>`;
-  $('ab').innerHTML=(msg?`<p class="bad">${msg}</p>`:'')+`<p>Your code: <span class="code">${tame(code)}</span></p><p>Give it to a friend, or type theirs in.</p>`+(q.length?'<table>'+q.sort((a,b)=>(a.ok-b.ok)||pts(b)-pts(a)).map(f=>`<tr><td></td><td>${clean(f.name)||'Diver'}</td><td>${f.ok?(f.round?'round '+f.round:'new'):f.mine?'asked':'wants to be friends'}</td><td>${f.ok?btn('remove','no',f):f.mine?btn('take back','no',f):btn('accept','yes',f)+btn('no','no',f)}</td></tr>`).join('')+'</table>':'')}
+  $('ab').innerHTML=(msg?`<p class="bad">${msg}</p>`:'')+`<p>Your code: <span class="code">${tame(code)}</span><button class="copy" data-copy="${tame(code)}">copy</button></p><p>Give it to a friend, or type theirs in.</p>`+(q.length?'<table>'+q.sort((a,b)=>(a.ok-b.ok)||pts(b)-pts(a)).map(f=>`<tr><td></td><td>${clean(f.name)||'Diver'}</td><td>${f.ok?(f.round?'round '+f.round:'new'):f.mine?'asked':'wants to be friends'}</td><td>${f.ok?btn('remove','no',f):f.mine?btn('take back','no',f):btn('accept','yes',f)+btn('no','no',f)}</td></tr>`).join('')+'</table>':'')}
  catch(e){if(my===page)$('ab').innerHTML=`<p class="bad">${whatWent(e)}</p>`}}
-$('ab').addEventListener('click',async e=>{const b=e.target.closest('[data-pal]');if(!b||b.disabled)return;
+$('ab').addEventListener('click',async e=>{const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);cp.textContent='copied'}catch(x){cp.textContent='hold the code to copy'}return}
+ const b=e.target.closest('[data-pal]');if(!b||b.disabled)return;
  if(b.textContent==='remove'){b.textContent='sure?';return}
  b.disabled=true;try{const d=fb.doc(fb.db,'friends',b.dataset.id);if(b.dataset.pal==='yes')await fb.updateDoc(d,{ok:true});else await fb.deleteDoc(d);pals()}catch(x){pals(whatWent(x))}});
 function addPal(){const go=async v=>{const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c)return pals();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(c))return pals('A code is six letters and numbers.');
@@ -804,14 +824,33 @@ function addPal(){const go=async v=>{const c=String(v||'').toUpperCase().replace
    if(was.data().ok)return pals('You\'re friends already.');if(was.data().from===user.uid)return pals('You asked already. Now they have to accept.');
    await fb.updateDoc(at,{ok:true});pals('You\'re friends now.')}catch(e){pals(whatWent(e))}};
  if(!user)return pals();
- if(coarse){const v=prompt('Your friend\'s code');return v===null?0:go(v)}
+ if(coarse){ // a pad of our own: the phone's keyboard throws the game out of full screen
+  let v='';const show=()=>{$('slots').innerHTML=Array.from({length:6},(_,i)=>`<b>${v[i]||''}</b>`).join('')};
+  sheet('Friend\'s code','<div id="slots"></div><div id="pad">'+[...'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'].map(c=>`<button data-c="${c}">${c}</button>`).join('')+'<button class="del" data-c="" aria-label="Delete">&lt;</button></div>',[...(navigator.clipboard&&navigator.clipboard.readText?[['Paste',async()=>{try{const c=(await navigator.clipboard.readText()).toUpperCase().match(/\b[A-HJ-NP-Z2-9]{6}\b/);if(c)go(c[0])}catch(e){}}]]:[]),['back',()=>pals(),1]]);
+  show();$('pad').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||v.length>5)return;v=b.dataset.c?v+b.dataset.c:v.slice(0,-1);sfx('clink');show();if(v.length===6)setTimeout(()=>go(v),250)};return}
  const b=sheet('Add a friend','<p>Type their six-letter code.</p><input id="nick" maxlength="9" autocomplete="off" spellcheck="false">',[['Ask them',()=>go($('nick').value)],['back',()=>pals(),1]]),i=$('nick');i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing)b.click();if(e.key==='Escape')pals()};i.focus()}
+let live=null,watching=false,unwatch=null,pingT=0;const waiting=[],heard=new Set();
+function ping(t){const p=$('ping');p.textContent=t;p.hidden=true;void p.offsetWidth;p.hidden=false;sfx('ready');clearTimeout(pingT);pingT=setTimeout(()=>{p.hidden=true},4500)}
+async function watchPals(){if(watching||!user||!acc||user.uid!==acc.uid||frozen||leaving)return;watching=true;
+ try{const f=await import(SDK+'firestore.js'),id=user.uid;if(!user||user.uid!==id)return watching=false;
+  unwatch=f.onSnapshot(f.query(f.collection(f.getFirestore(fb.app),'friends'),f.where('who','array-contains',id)),s=>{if(!user)return;const was=live;live=s.docs.map(palOf);knocks=live.filter(p=>!p.ok&&!p.mine).length;acctTag();
+   for(const p of live){if(!p.ok&&!p.mine&&!heard.has(p.doc)){heard.add(p.doc);faceOf(p.id).then(q=>{const n=clean(q.name)||'A diver';waiting.push({...p,...q,name:n});if($('lobby').hidden)ping(n+' wants to be friends. Answer at the dock.')}).catch(()=>heard.delete(p.doc))}
+    if(was&&p.ok&&p.mine&&was.some(o=>o.doc===p.doc&&!o.ok))faceOf(p.id).then(q=>ping((clean(q.name)||'A diver')+' said yes. You\'re friends now!')).catch(()=>{})}
+   for(const h of [...heard])if(!live.some(p=>p.doc===h))heard.delete(h); // taken back or answered: a new request may ring again
+   if(leaf==='pals'&&!$('acc').hidden)pals('',true)},()=>{live=null;unwatch=null;setTimeout(()=>{watching=false},60000)})}
+ catch(e){setTimeout(()=>{watching=false},60000)}}
+// shows the next request once the player is at the dock with nothing else open
+function knock(){if(!waiting.length||gate||clash||!user||$('lobby').hidden||!$('acc').hidden||!$('note').hidden||!$('shop').hidden)return;
+ const p=waiting.shift(),now=live&&live.find(q=>q.doc===p.doc);if(!now||now.ok)return;
+ const say_=yes=>async e=>{const b=e.currentTarget;b.disabled=true;try{const d=fb.doc(fb.db,'friends',p.doc);if(yes){await fb.updateDoc(d,{ok:true});shut();ping('You and '+p.name+' are friends now!')}else{await fb.deleteDoc(d);shut()}}catch(x){sheet('Hm',`<p>${whatWent(x)}</p>`,[['OK',shut]])}};
+ sheet('Friend request',`<p><b>${p.name}</b> wants to be friends.</p><p>${p.round?`Best dive: round ${p.round}, ${clock(p.time)}.`:'No dives on the leaderboard yet.'}</p>`,[['Accept',say_(true)],['no thanks',say_(false),1],['later',shut,1]]);sfx('item')}
+setInterval(()=>{watchPals();knock()},800);
 // everything public goes before the account itself does
-async function forget(){for(const f of await myPals())await fb.deleteDoc(fb.doc(fb.db,'friends',f.doc));for(const c of await myCodes())await fb.deleteDoc(fb.doc(fb.db,'codes',c));await fb.deleteDoc(boardDoc(user.uid));knocks=0}
+async function forget(){if(unwatch)unwatch();unwatch=null;live=null;watching=false;codeIs='';waiting.length=0;for(const f of await myPals())await fb.deleteDoc(fb.doc(fb.db,'friends',f.doc));for(const c of await myCodes())await fb.deleteDoc(fb.doc(fb.db,'codes',c));await fb.deleteDoc(boardDoc(user.uid));knocks=0}
 function cloudStart(){acctTag();if(!ownSite)return;
  if(!acc){let g=0;try{g=localStorage.getItem('dk-guest')}catch(e){}if(!g){gate=true;signSheet()}return}
  if(!acc.top.round)acc.due=true;
- loadFb().then(()=>fb.onAuthStateChanged(fb.auth,u=>{if(leaving||frozen)return;const first=u&&!user;user=u;if(first&&acc&&acc.uid===u.uid){check().then(toBoard);myPals().catch(()=>{})}acctTag()})).catch(()=>{cloudBad=true;acctTag();setTimeout(()=>{if(!fb)cloudStart()},60000)})}
+ loadFb().then(()=>fb.onAuthStateChanged(fb.auth,u=>{if(leaving||frozen)return;const first=u&&!user;user=u;if(first&&acc&&acc.uid===u.uid){check().then(toBoard)}acctTag()})).catch(()=>{cloudBad=true;acctTag();setTimeout(()=>{if(!fb)cloudStart()},60000)})}
 setInterval(()=>{if(acc&&acc.pend&&user&&!document.hidden&&performance.now()-lastSend>(cloudBad?60000:soon?8000:90000))send()},2000);
 document.addEventListener('visibilitychange',()=>{if(!acc||!user)return;if(document.hidden){if(acc.pend)send()}else check()});
 const BREATH=1.3; // seconds of fire
