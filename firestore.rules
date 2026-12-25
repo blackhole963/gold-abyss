@@ -1,9 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // each player can only see and change their own save
+    function me(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    // a player's own save: nobody else can see or change it
     match /players/{uid} {
-      function me() { return request.auth != null && request.auth.uid == uid; }
       function tidy() {
         let d = request.resource.data;
         return d.keys().hasOnly(['name', 'save', 'rev', 'dev', 'at'])
@@ -13,9 +14,56 @@ service cloud.firestore {
           && d.dev is string && d.dev.size() <= 40
           && d.rev is int && d.at == request.time;
       }
-      allow get, delete: if me();
-      allow create: if me() && tidy() && request.resource.data.rev == 1;
-      allow update: if me() && tidy() && request.resource.data.rev == resource.data.rev + 1;
+      allow get, delete: if me(uid);
+      allow create: if me(uid) && tidy() && request.resource.data.rev == 1;
+      allow update: if me(uid) && tidy() && request.resource.data.rev == resource.data.rev + 1;
+    }
+
+    // the leaderboard: everyone may read it, each player writes one line, and it never goes down
+    match /board/{uid} {
+      function fair() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name', 'round', 'time', 'score', 'at'])
+          && d.keys().hasAll(['name', 'round', 'time', 'score', 'at'])
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 16
+          && d.round is int && d.round >= 0 && d.round <= 999
+          && d.time is int && d.time >= 0 && d.time <= 2000000
+          && d.time >= (d.round - 1) * 15
+          && d.score == d.round * 10000000 + d.time
+          && d.at == request.time;
+      }
+      allow read: if true;
+      allow delete: if me(uid);
+      allow create: if me(uid) && fair();
+      allow update: if me(uid) && fair() && request.resource.data.score >= resource.data.score;
+    }
+
+    // friend codes: you can look one up if you know it, but not browse them
+    match /codes/{code} {
+      allow get: if request.auth != null;
+      allow list, delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create: if me(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid'])
+        && code.matches('^[A-HJ-NP-Z2-9]{6}$');
+    }
+
+    // friendships: only the two people in one can see it, and only the one who was asked can accept
+    match /friends/{pair} {
+      allow get: if request.auth != null
+        && (resource == null || request.auth.uid in resource.data.who);
+      allow list, delete: if request.auth != null && request.auth.uid in resource.data.who;
+      allow create: if me(request.resource.data.from)
+        && request.resource.data.keys().hasOnly(['who', 'from', 'ok', 'at'])
+        && request.resource.data.who is list && request.resource.data.who.size() == 2
+        && request.auth.uid in request.resource.data.who
+        && request.resource.data.who[0] != request.resource.data.who[1]
+        && pair == request.resource.data.who[0] + '_' + request.resource.data.who[1]
+        && request.resource.data.ok == false
+        && request.resource.data.at == request.time;
+      allow update: if request.auth != null && request.auth.uid in resource.data.who
+        && request.auth.uid != resource.data.from
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok'])
+        && request.resource.data.ok == true;
     }
   }
 }
