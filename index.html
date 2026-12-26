@@ -656,7 +656,8 @@ function useItem(k){if(!playing()||!bag[k]||down)return;const o=gun();
  else{shake=1;sfx('boom');balls=[];tell({k:'clr'});fx.push({x:W/2,y:H*.45,wave:.8,life:.8,col:'#ffcf4a'},{x:W/2,y:H*.45,life:.35,boom:Math.min(W,H)*.5});for(const f of [...foes])if(!f.dead)damage(f,isBoss(f)?40:9999)}
  say({shield:'Bubble up.',ice:'Brrr.',bomb:'Boom.',patch:'Good as new.',flask:'The gourd is full.'}[k],1.5)}
 // ---- version, what's new, full screen ----
-const VERSION="2.0",NEWS=[
+const VERSION="2.1",NEWS=[
+ ['2.1','26 December 2026',['Duo: when your friend leaves, you see it right away instead of a frozen sea.']],
  ['2.0','26 December 2026',['Duo! Dive with a friend, each on your own device. Press Duo at the dock, then Play next to their name.','Two cannons, one sea, tougher bosses. Whoever goes down gets back up when the other one beats the boss.','Duos have their own leaderboard. Your own dive waits for you meanwhile.']],
  ['1.9','25 December 2026',['Friends have their own button at the dock.','Friend requests ring right away: accept, or no thanks.','Phones: a pad for typing codes, and the picture fits itself again after turning the phone.']],
  ['1.8','25 December 2026',['Signing in on phones: the Google window opens on the first tap, and the button comes back if the window gets lost.','A cross to close every page, and real dates in this list.']],
@@ -915,22 +916,26 @@ function begin(c,r_,f_,role,m){c.live=true;const doc=c.doc;hangUp(role==='guest'
  duo={role,pc:c.pc,r:r_,f:f_,doc,keep:snap(),name:clean(m.n)||c.name,run:0,n:0,got:0,over:false,want:false,mateWant:false,hold:false,heard:performance.now(),hits:{},fired:[],ghosts:[],mate:null};
  follow=role==='guest';EASY=coarse||m.c?EASIER:HARDER;invite=null;
  duo.timer=setInterval(duoTick,50);paidBack=0;startRun()}
-function startRun(){duo.run++;duo.over=duo.want=duo.mateWant=duo.hold=false;duo.got=0;duo.hits={};duo.fired=[];duo.ghosts=[];const x=follow?.35:.65;
+function startRun(){duo.run++;duo.over=duo.want=duo.mateWant=duo.hold=false;duo.got=0;duo.away=0;duo.alone=0;duo.heard=performance.now();duo.hits={};duo.fired=[];duo.ghosts=[];const x=follow?.35:.65;
  duo.mate={x,sx:x,ax:0,ay:-1,life:3,max:3,shield:false,safe:false,power:0,breath:0,shop:false,down:false};
  $('lobby').hidden=true;$('over').hidden=true;root.classList.add('dive');posture();size();down=false;restart();gx=1-x;life=maxHp();if(follow)foes=[];started=true;lived=0;say('You and '+duo.name+'. Stay together.',3);hud()}
 // ---- twenty times a second ----
 const R=(v,n=0)=>+(+v).toFixed(n);
 function duoTick(){const now=performance.now();if(!duo)return;const quiet=now-duo.heard;
- if(quiet>12000)return partLost();
- const mateGone=quiet>1500||duo.mateHold;duo.hold=follow&&mateGone&&!duo.over;if(mateGone&&!duo.over&&$('over').hidden)say('Waiting for '+duo.name+'...',.6);
+ // a friend who leaves is never waited for long: 4 seconds of silence, 5 after switching to another app, 15 while turning the phone
+ if(!document.hidden){const hid=duo.away===1,gone=duo.away?now-duo.awayAt:quiet,limit=duo.over?30000:hid?5000:duo.away?15000:4000;
+  if(gone>limit||(!duo.away||duo.away===2)&&quiet>(duo.over?30000:4000))return partLost();
+  const mateGone=quiet>1200||duo.away;duo.hold=follow&&!!mateGone&&!duo.over;
+  if(mateGone&&!duo.over&&$('over').hidden)say(duo.away===2?duo.name+' is turning the phone...':(hid?duo.name+' left the game':'Lost '+duo.name)+'. Waiting '+Math.max(1,Math.ceil((limit-gone)/1000))+'...',.6)}
  if(duo.over)return void(duo.f.readyState==='open'&&duo.f.send(JSON.stringify({u:duo.run,q:++duo.n,o:1})));
- const m={u:duo.run,q:++duo.n,p:[R(gx,4),R(aim.x,3),R(aim.y,3),life,maxHp(),shield?1:0,safeT>0?1:0,up.power,R(Math.max(0,breath),2),$('shop').hidden?0:1,down?1:0],w:document.hidden||ask||!$('lobby').hidden?1:0};
+ const m={u:duo.run,q:++duo.n,p:[R(gx,4),R(aim.x,3),R(aim.y,3),life,maxHp(),shield?1:0,safeT>0?1:0,up.power,R(Math.max(0,breath),2),$('shop').hidden?0:1,down?1:0],w:document.hidden?1:ask?2:0};
  if(duo.fired.length){m.s=duo.fired.slice(-6);duo.fired=[]}
  if(!follow){m.t=R(t,3);m.b=R(bossT,2);m.l=R(lived,2);m.z=R(buff.freeze,2);m.f=foes.filter(f=>!f.dead).map(f=>[f.id,KINDS.indexOf(f.k),R(f.x),R(f.by,1),f.dir,R(f.hp,1),R(f.max),R(f.life,2),R(f.ph,2),f.rage?1:0])}
  else{const h=Object.entries(duo.hits);if(h.length){tell({k:'hit',l:h.map(([i,d])=>[+i,R(d,2)])});duo.hits={}}}
  if(duo.f.readyState==='open'&&duo.f.bufferedAmount<60000)try{duo.f.send(JSON.stringify(m))}catch(e){}
  if(!follow&&down&&duo.mate.down){tell({k:'end',l:R(lived,1),r:round});duoOver()}}
-function heardF(m){duo.heard=performance.now();if(m.u!==duo.run||m.q<=duo.got)return;duo.got=m.q;if(m.o)return;const M=duo.mate,p=m.p;duo.mateHold=!!m.w;
+function awayIs(w){if(w&&duo.away!==w)duo.awayAt=performance.now();duo.away=w}
+function heardF(m){duo.heard=performance.now();if(m.u!==duo.run||m.q<=duo.got)return;duo.got=m.q;if(m.o){if(!duo.over&&++duo.alone>30)partLost();return}duo.alone=0;const M=duo.mate,p=m.p;awayIs(m.w===1||m.w===2?m.w:0);
  if(Array.isArray(p)){M.x=nm(p[0],0,1,.5);M.ax=nm(p[1],-1,1);M.ay=nm(p[2],-1,1,-1);M.life=nm(p[3],0,9);M.max=nm(p[4],1,9,3);M.shield=!!p[5];M.safe=!!p[6];M.power=nm(p[7],0,SKINS.length-1)|0;M.breath=nm(p[8],0,9);M.shop=!!p[9];const was=M.down;M.down=!!p[10];if(M.down&&!was&&!down)say(duo.name+' is down! Beat the boss to bring them back.',3)}
  if(Array.isArray(m.s))for(const q of m.s.slice(0,6)){const a0=nm(q[0],-7,7),x0=nm(q[1],0,1)*W,n=nm(q[2],0,MAXX)|0;for(let i=0;i<=n;i++){const a=a0+(i-n/2)*.12,x=Math.cos(a),y=Math.sin(a);if(duo.ghosts.length<90)duo.ghosts.push({x:x0+x*40*S,y:H-24*S+y*40*S,vx:x*620,vy:y*620})}}
  if(!follow||!Array.isArray(m.f))return;
@@ -943,7 +948,7 @@ function heardF(m){duo.heard=performance.now();if(m.u!==duo.run||m.q<=duo.got)re
   if(q[9]&&!f.rage){f.rage=true;shake=.7;sfx('roar');say('The '+NAME[k]+' is furious.',2);fx.push({x:f.x,y:f.y,wave:.6,life:.6,col:'#ff5a3c'})}next.push(f)}
  foes=next}
 function heardR(m){duo.heard=performance.now();const k=m.k;
- if(k==='bye')return partLost(true);if(k==='again'){duo.mateWant=true;return tryAgain()}if(k==='go'&&follow)return startRun();
+ if(k==='bye')return partLost();if(k==='away')return awayIs(1);if(k==='back')return awayIs(0);if(k==='again'){duo.mateWant=true;return tryAgain()}if(k==='go'&&follow)return startRun();
  if(m.u!==duo.run||duo.over)return;
  if(k==='pop'){for(const b of balls)if(b.id===m.i)b.dead=true}
  else if(k==='clr'){balls=[];zones=[]}
@@ -968,9 +973,13 @@ function goDown(){down=true;life=0;breath=0;holding=false;rawAim=null;buff.pierc
 // golds and used items go into the player's own save; the solo dive in it stays as it was
 function bankIt(){try{const d=JSON.parse(duo.keep);d.bank=bank;d.bag={...bag};d.best=Math.max(d.best||0,best);duo.keep=JSON.stringify(d);localStorage.setItem('dk',duo.keep)}catch(e){}}
 function duoOver(gone){if(!duo||duo.over)return;duo.over=true;duo.hold=false;const kept=Math.max(0,coins-500);bank+=kept;coins=500;bankIt();holding=false;letGo.forEach(f=>f());$('shop').hidden=true;if(leaf==='leave')shut();
- $('sw').textContent=gone?duo.name+' is gone.':'The sea won.';$('lost').textContent='You and '+duo.name+' lasted '+clock(lived)+' and got as far as round '+round+'. '+(kept?kept.toLocaleString()+' golds washed up at the dock. ':'')+(gone?'The line got cut.':'');
+ $('sw').textContent=gone?duo.name+' has left.':'The sea won.';$('lost').textContent='You and '+duo.name+' lasted '+clock(lived)+' and got as far as round '+round+'. '+(kept?kept.toLocaleString()+' golds washed up at the dock.':'');
  $('again').hidden=!!gone;$('again').disabled=false;$('again').textContent='Go again';$('over').hidden=false;if(duo.role==='host')duoScore(top_({round,time:lived}))}
-function partLost(left){if(!duo||duo.dead)return;if(duo.over){$('again').hidden=true;$('sw').textContent=duo.name+' went back to the dock.';duo.dead=true;return}duoOver(true);duo.dead=true;if(left)$('lost').textContent=$('lost').textContent.replace('The line got cut.',duo.name+' went back to the dock.')}
+function partLost(){if(!duo||duo.dead)return;const late=duo.hidAt&&performance.now()-duo.hidAt>4500,was=duo.over;duoOver(true);duo.dead=true;$('again').hidden=true;$('sw').textContent=late?'You were away too long.':duo.name+' has left.';if(was)$('lost').textContent='No more dives together for now. Your golds are safe at the dock.';
+ const pc=duo.pc;setTimeout(()=>{try{pc.close()}catch(e){}},300)} // so the other device hears about it too, should it wake up again
+document.addEventListener('visibilitychange',()=>{if(!duo||duo.dead)return;if(document.hidden){duo.hidAt=performance.now();try{duo.r.send('{"k":"away"}')}catch(e){}return}
+ const gone=performance.now()-(duo.hidAt||performance.now());if(gone>(duo.over?30000:5000))return partLost();duo.hidAt=0;duo.heard=performance.now();try{duo.r.send('{"k":"back"}')}catch(e){}});
+addEventListener('pageshow',e=>{if(e.persisted&&duo)closeDuo()});
 function duoAgain(){if(!duo||duo.dead)return;duo.want=true;$('again').disabled=true;$('again').textContent='Waiting for '+duo.name;try{duo.r.send('{"k":"again"}')}catch(e){}tryAgain()}
 function tryAgain(){if(!duo||!duo.over)return;if(!duo.want){$('lost').textContent=duo.name+' wants to go again.';return}if(duo.mateWant&&!follow){try{duo.r.send('{"k":"go"}')}catch(e){}startRun();$('again').disabled=false;$('again').textContent='Go again'}}
 function duoLeave(){if(duo.over)return closeDuo();sheet('Leave the dive?',`<p>It ends for <b>${duo.name}</b> too. The golds you both caught are kept.</p>`,[['Stay',shut],['leave',()=>{shut();try{duo.r.send('{"k":"bye"}')}catch(e){}duoOver();closeDuo()},1]]);leaf='leave'}
@@ -979,7 +988,7 @@ function closeDuo(){const d=duo;if(!d)return;clearInterval(d.timer);try{if(!d.de
  root.classList.remove('dive');posture();size();frozen=true;restart();frozen=false;let q={};try{q=JSON.parse(d.keep)}catch(e){}
  coins=q.coins??500;best=q.best||500;kills=q.kills|0;round=q.round||1;extra=q.extra|0;pearls=q.pearls|0;bank=q.bank|0;for(const k in up)up[k]=(q.up&&q.up[k])|0;for(const k in pup)pup[k]=(q.pup&&q.pup[k])|0;for(const k in bag)bag[k]=(q.bag&&q.bag[k])|0;lived=Number.isFinite(q.time)?q.time:-1;life=maxHp();
  try{localStorage.setItem('dk',d.keep)}catch(e){}resumeRun();hud();lobby();save();touched(true)}
-addEventListener('pagehide',()=>{if(duo){bankIt();try{duo.r.send('{"k":"bye"}')}catch(e){}}});
+addEventListener('pagehide',()=>{if(duo){bankIt();try{duo.r.send('{"k":"bye"}')}catch(e){}try{duo.pc.close()}catch(e){}}});
 async function duoScore(q){if(!user||!acc||q.time<(q.round-1)*15)return;const id=duo.doc,who=id.split('_'),names=who.map(u=>u===user.uid?acc.name:duo.name);
  try{const at=fb.doc(fb.db,'duo',id),o=await fb.getDoc(at);if(o.exists()&&pts(top_(o.data()))>=pts(q))return;await fb.setDoc(at,{who,names,round:q.round,time:q.time,score:pts(q),at:fb.serverTimestamp()})}catch(e){}}
 
