@@ -225,6 +225,35 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
 #acc td button{font:18px/1 var(--hand);color:var(--red);text-decoration:underline;padding:5px 6px}#acc td button[data-pal=play]{font:21px/1 var(--brush);color:var(--paper);background:#7a3f8c;text-decoration:none;border-radius:8px 10px 7px 9px;padding:6px 14px 8px;margin-right:6px}
 #acc .code{font:38px/1 var(--brush);letter-spacing:.09em;color:var(--red);user-select:all;-webkit-user-select:all}
 .land #acc table{font-size:18px}.land #acc td{padding:2px 6px}.land #acc .code{font-size:30px}
+
+/* what a page is made of: lined paper stays for the logbook (signing in, names), the rest is off the ship */
+.page .deco{position:absolute;pointer-events:none;display:none}.page .deco svg{display:block;width:100%;height:auto}
+.page:is(.board,.coat,.flag){--ink:#f9efd6;text-shadow:0 2px 0 #0005}
+.page:is(.board,.coat,.flag) h2{color:var(--gold);text-shadow:0 3px 0 #0007}
+.page:is(.board,.coat,.flag) .x path{stroke:#ffd98a}
+.page:is(.board,.coat,.flag) .scrap{text-decoration-color:#f9efd688}
+.page:is(.board,.coat,.flag) .bad{color:#ffc27a!important}
+#acc .page:is(.board,.coat,.flag) .code,.page.coat #slots b{color:var(--gold)}.page.coat #slots b{border-color:#f9efd6}
+#acc .page:is(.board,.coat,.flag) :is(th,td:first-child){color:#e9d3a2}#acc .page:is(.board,.coat,.flag) td{border-bottom-color:#f9efd644}
+#acc .page:is(.board,.coat,.flag) tr.me td{background:#f6bd3d3d}#acc .page:is(.board,.coat,.flag) td button:not([data-pal=play]){color:#ffc9b0}
+#acc .page:is(.board,.coat,.flag) input{color:#fff6dc;background:#0004;border-color:var(--gold)}
+.page.board::before{background:var(--grain),repeating-linear-gradient(0deg,#8a5630 0 58px,#5b361c 58px 62px);border:8px solid #4a2b16;border-radius:5px 10px 6px 9px}
+.page.board::after{content:"";position:absolute;z-index:-2;left:14%;right:14%;bottom:calc(100% - 12px);height:100vh;border:solid #d9c28a;border-width:0 6px}
+.page.board .nail{position:absolute;width:13px;height:13px;border-radius:50%;background:#f6bd3d;box-shadow:inset -2px -3px 0 #a8701c,0 2px 0 #0006}
+.page.board .plank{--p:var(--wood)}
+.page.board tr:nth-child(2) td:first-child,.page.board tr:nth-child(3) td:first-child,.page.board tr:nth-child(4) td:first-child{font-family:var(--brush);font-size:1.15em;color:var(--gold)!important}
+.page.coat::before{background:var(--grain),#23406b;border:6px double #f6bd3d;border-width:9px;border-radius:12px 16px 11px 18px}
+.page.flag::before{background:var(--grain),#1d1a22;border-radius:3px;clip-path:polygon(0 0,100% 1%,99.300% 30%,100% 62%,98.500% 97%,93% 94.500%,88% 99.500%,80% 95.500%,73% 100%,64% 96%,55% 99.500%,47% 95.500%,38% 100%,30% 96%,21% 99.500%,13% 95%,6% 99%,0 95%);filter:none}
+.page.flag{padding-bottom:50px}.page.flag::after{content:"";position:absolute;left:-13px;top:-26px;bottom:-30px;width:14px;border-radius:7px;background:linear-gradient(90deg,#5b361c,#a87341 45%,#5b361c);box-shadow:0 6px 14px #0008}
+.page.flag .deco{display:block;right:26px;bottom:34px;width:118px;opacity:.9;z-index:-1}
+.page.map::before{background:radial-gradient(ellipse at 50% 45%,#0000 55%,#7a451c66 100%),radial-gradient(circle at 82% 22%,#b98a4a44 0 46px,#0000 47px),#dfc188;border-radius:14px 7px 16px 6px;box-shadow:0 16px 40px #000a,inset 0 0 0 3px #7a451c55}
+.page.map .deco{display:block;right:18px;bottom:12px;width:150px;opacity:.75;z-index:-1}
+#note .page.map h2{color:#7c2d1c}
+.land .page.flag{padding-bottom:36px}.land .page.flag .deco{width:84px;right:22px;bottom:24px}.land .page.map .deco{width:110px}
+#over .page{max-width:590px;width:100%}#over .page .acts{padding-right:120px}.land #over .page .acts{padding-right:90px}
+/* the tags at the dock are nailed-on boards now */
+#acct,#ranks,#pals{color:#fff6dc;text-shadow:0 2px 0 #0006;border:0;border-radius:4px 7px 5px 9px;box-shadow:inset 0 3px 0 #ffffff2e,inset 0 -4px 0 #0004,0 4px 0 #0006;background:var(--grain),#8a5630}
+#ranks{background:var(--grain),#b5761f}#pals{background:var(--grain),#2f5588}#acct small{color:#f3dcae}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="turn" role="dialog" aria-label="Turn your phone sideways"><svg viewBox="0 0 210 190" aria-hidden="true"><path d="M38 44C58 14 104 2 140 18M140 18 121 20M140 18 132 1" fill="none" stroke="#f6bd3d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g class="ph" stroke="#2a1f17" stroke-linejoin="round"><path d="M72 32C72 26 76 23 82 23L129 22C135 22 139 26 139 32L140 158C140 165 136 168 130 168L81 169C75 169 71 165 71 159Z" fill="#f1e6c9" stroke-width="5"/><path d="M80 36 131 35 132 153 80 154Z" fill="#26789a" stroke-width="4"/><path d="M94 91C101 78 119 78 126 90 119 103 101 103 94 91L84 81 86 101Z" fill="#ff9f43" stroke-width="3.500"/><circle cx="116" cy="88" r="4.500" fill="#fff8e4" stroke-width="2.500"/><path d="M99 161H113" stroke-width="4" stroke-linecap="round"/></g></svg>
@@ -237,10 +266,10 @@ html.dock4 #stall{max-width:1160px}html.dock4 .tags{grid-template-columns:repeat
   <div class="acts"><button class="plank" id="play">Dive in</button><button class="plank" id="lshop">Dock shop<kbd style="margin-left:10px;text-shadow:none">E</kbd><span class="new" id="dnew" hidden>!</span></button><button class="plank" id="duo" hidden>Duo</button><button class="plank" id="big" hidden>Full screen</button></div>
   <ul id="how"><li class="keys">Hold the mouse to shoot. <kbd>A</kbd> <kbd>D</kbd> to dodge.</li><li class="keys"><kbd>E</kbd> opens the crab's stall. <kbd>Q</kbd> breathes fire once the gourd is full. <kbd>1</kbd> to <kbd>5</kbd> use what's in your bag.</li><li class="touch">Left thumb moves. Right thumb aims and shoots. Tap the gourd when it's full.</li><li>The crab's upgrades last one dive. What you buy at the dock is yours to keep.</li></ul>
  </div></div>
- <div id="over" hidden><div class="page"><h2 id="sw">The sea won.</h2><p id="lost"></p><div class="acts"><button class="plank" id="again">Go again</button><button class="scrap" id="quit">back to the dock</button></div></div></div>
- <div id="acc" hidden><div class="page"><button class="x" id="ax" aria-label="Close"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#c8402c" stroke-width="5" stroke-linecap="round"><path d="M4 5C10 10 16 16 22 22M21 4C16 10 10 15 5 22"/></svg></button><h2 id="ah"></h2><div id="ab"></div><div class="acts" id="aa"></div></div></div>
+ <div id="over" hidden><div class="page flag"><i class="deco"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="#f1e6c9" stroke-width="9" stroke-linecap="round"><path d="M14 66 106 98M106 66 14 98"/></g><g fill="#f1e6c9"><circle cx="9" cy="70" r="6"/><circle cx="13" cy="61" r="6"/><circle cx="111" cy="70" r="6"/><circle cx="107" cy="61" r="6"/><circle cx="8" cy="95" r="6"/><circle cx="16" cy="101" r="5"/><circle cx="112" cy="95" r="6"/><circle cx="104" cy="101" r="5"/><path d="M60 6C88 5 98 24 95 44 93 55 84 58 82 63L81 78C68 84 52 84 40 78L38 63C35 58 27 55 25 44 22 24 33 6 60 6Z" stroke="#1d1a22" stroke-width="4"/></g><g fill="#1d1a22"><path d="M36 41C36 32 53 32 53 43 52 54 37 53 36 41ZM68 43C68 32 85 32 85 41 84 53 69 54 68 43ZM60 53 66 63H55Z"/><path d="M50 69V80M60 70V82M70 69V80" stroke="#1d1a22" stroke-width="3"/></g></svg></i><h2 id="sw">The sea won.</h2><p id="lost"></p><div class="acts"><button class="plank" id="again">Go again</button><button class="scrap" id="quit">back to the dock</button></div></div></div>
+ <div id="acc" hidden><div class="page"><i class="deco"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="#f1e6c9" stroke-width="9" stroke-linecap="round"><path d="M14 66 106 98M106 66 14 98"/></g><g fill="#f1e6c9"><circle cx="9" cy="70" r="6"/><circle cx="13" cy="61" r="6"/><circle cx="111" cy="70" r="6"/><circle cx="107" cy="61" r="6"/><circle cx="8" cy="95" r="6"/><circle cx="16" cy="101" r="5"/><circle cx="112" cy="95" r="6"/><circle cx="104" cy="101" r="5"/><path d="M60 6C88 5 98 24 95 44 93 55 84 58 82 63L81 78C68 84 52 84 40 78L38 63C35 58 27 55 25 44 22 24 33 6 60 6Z" stroke="#1d1a22" stroke-width="4"/></g><g fill="#1d1a22"><path d="M36 41C36 32 53 32 53 43 52 54 37 53 36 41ZM68 43C68 32 85 32 85 41 84 53 69 54 68 43ZM60 53 66 63H55Z"/><path d="M50 69V80M60 70V82M70 69V80" stroke="#1d1a22" stroke-width="3"/></g></svg></i><span id="nails"></span><button class="x" id="ax" aria-label="Close"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#c8402c" stroke-width="5" stroke-linecap="round"><path d="M4 5C10 10 16 16 22 22M21 4C16 10 10 15 5 22"/></svg></button><h2 id="ah"></h2><div id="ab"></div><div class="acts" id="aa"></div></div></div>
  <div id="ping" role="status" hidden></div>
- <div id="note" hidden><div class="page"><button class="x" id="nx" aria-label="Close"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#c8402c" stroke-width="5" stroke-linecap="round"><path d="M4 5C10 10 16 16 22 22M21 4C16 10 10 15 5 22"/></svg></button><h2 id="nh"></h2><div id="nb"></div><div class="acts"><button class="plank" id="nclose">Got it</button></div></div></div>
+ <div id="note" hidden><div class="page map"><i class="deco"><svg viewBox="0 0 170 110" aria-hidden="true" fill="none" stroke="#7a451c" stroke-width="5" stroke-linecap="round"><path d="M8 98C24 70 46 104 66 78 82 56 92 74 112 48" stroke-dasharray="3 13"/><path d="M126 22 152 48M152 20 125 49" stroke="#b3341f" stroke-width="8"/><path d="M30 34C36 22 52 22 58 34M44 26V8M44 9C54 8 60 13 61 20M44 9C34 7 27 12 26 19" stroke-width="4"/></svg></i><button class="x" id="nx" aria-label="Close"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#c8402c" stroke-width="5" stroke-linecap="round"><path d="M4 5C10 10 16 16 22 22M21 4C16 10 10 15 5 22"/></svg></button><h2 id="nh"></h2><div id="nb"></div><div class="acts"><button class="plank" id="nclose">Got it</button></div></div></div>
  <div id="hud">
   <div id="purse"><div><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2C27 1 33 9 32 18 31 28 24 33 15 32 6 31 1 24 2 15 3 7 9 2 17 2Z" fill="#f6bd3d" stroke="#5a2c0c" stroke-width="2.5"/><path d="M12 12 22 11.5 22.5 22 12.5 22.5Z" fill="#5a2c0c"/><path d="M7 15C8 10 11 7 15 6" fill="none" stroke="#fff3c0" stroke-width="2.5" stroke-linecap="round"/></svg><span id="coins">500</span></div><div id="hearts"></div></div>
   <div id="topr"><nav><button class="scrap" id="snd">sound</button><button class="scrap" id="mus">music</button><button class="scrap" id="full">full</button><button class="scrap" id="home">leave</button></nav><div id="round">Round 1</div><div id="shells"></div></div>
@@ -656,26 +685,27 @@ function useItem(k){if(!playing()||!bag[k]||down)return;const o=gun();
  else{shake=1;sfx('boom');balls=[];tell({k:'clr'});fx.push({x:W/2,y:H*.45,wave:.8,life:.8,col:'#ffcf4a'},{x:W/2,y:H*.45,life:.35,boom:Math.min(W,H)*.5});for(const f of [...foes])if(!f.dead)damage(f,isBoss(f)?40:9999)}
  say({shield:'Bubble up.',ice:'Brrr.',bomb:'Boom.',patch:'Good as new.',flask:'The gourd is full.'}[k],1.5)}
 // ---- version, what's new, full screen ----
-const VERSION="2.1",NEWS=[
- ['2.1','26 December 2026',['Duo: when your friend leaves, you see it right away instead of a frozen sea.']],
- ['2.0','26 December 2026',['Duo! Dive with a friend, each on your own device. Press Duo at the dock, then Play next to their name.','Two cannons, one sea, tougher bosses. Whoever goes down gets back up when the other one beats the boss.','Duos have their own leaderboard. Your own dive waits for you meanwhile.']],
- ['1.9','25 December 2026',['Friends have their own button at the dock.','Friend requests ring right away: accept, or no thanks.','Phones: a pad for typing codes, and the picture fits itself again after turning the phone.']],
- ['1.8','25 December 2026',['Signing in on phones: the Google window opens on the first tap, and the button comes back if the window gets lost.','A cross to close every page, and real dates in this list.']],
- ['1.7','25 December 2026',['A leaderboard: the round you reached, then how long you lasted. Guests aren\'t on it.','Friends. Swap codes and see who dives deeper.','Every dive has a clock now.']],
- ['1.6','25 December 2026',['Sign in with Google and pick a name. One save for your phone and your computer.','No account needed. Without one the game stays as it was.']],
- ['1.5','25 December 2026',['Barrels are sold by the crab now, for the golds of the dive. Old ones were refunded to your dock savings.','Five hearts at most.','New for pearls: Fish fins. Your cannon rolls faster.','The magnet pulls smoothly.']],
- ['1.4','24 December 2026',['Greased trigger calmed down: 7.8 shots a second at most, and it costs more.','Phones get a Full screen button right on the dock.','This list. New versions tell you when they arrive.']],
- ['1.3','24 December 2026',['The crab shouts when you can afford something.','Bosses flinch, and you can see how hard you hit them.','Phones: about half the bullets.']],
- ['1.2','24 December 2026',['Closing the page no longer heals you. Nice try.','Thumb sticks can\'t get stuck, and double taps don\'t zoom.']],
- ['1.1','24 December 2026',['Phones play sideways, on the same sea as computers.']],
- ['1.0','24 December 2026',['The dock opens. Five bosses, two shops, one cannon with feelings.']]];
+const VERSION="2.2",NEWS=[
+ ['2.2',['A more piratey ship: a wooden leaderboard, a captain\'s coat for friends, the black flag for duos and lost dives.','No more dates in this list.']],
+ ['2.1',['Duo: when your friend leaves, you see it right away instead of a frozen sea.']],
+ ['2.0',['Duo! Dive with a friend, each on your own device. Press Duo at the dock, then Play next to their name.','Two cannons, one sea, tougher bosses. Whoever goes down gets back up when the other one beats the boss.','Duos have their own leaderboard. Your own dive waits for you meanwhile.']],
+ ['1.9',['Friends have their own button at the dock.','Friend requests ring right away: accept, or no thanks.','Phones: a pad for typing codes, and the picture fits itself again after turning the phone.']],
+ ['1.8',['Signing in on phones: the Google window opens on the first tap, and the button comes back if the window gets lost.','A cross to close every page, and real dates in this list.']],
+ ['1.7',['A leaderboard: the round you reached, then how long you lasted. Guests aren\'t on it.','Friends. Swap codes and see who dives deeper.','Every dive has a clock now.']],
+ ['1.6',['Sign in with Google and pick a name. One save for your phone and your computer.','No account needed. Without one the game stays as it was.']],
+ ['1.5',['Barrels are sold by the crab now, for the golds of the dive. Old ones were refunded to your dock savings.','Five hearts at most.','New for pearls: Fish fins. Your cannon rolls faster.','The magnet pulls smoothly.']],
+ ['1.4',['Greased trigger calmed down: 7.8 shots a second at most, and it costs more.','Phones get a Full screen button right on the dock.','This list. New versions tell you when they arrive.']],
+ ['1.3',['The crab shouts when you can afford something.','Bosses flinch, and you can see how hard you hit them.','Phones: about half the bullets.']],
+ ['1.2',['Closing the page no longer heals you. Nice try.','Thumb sticks can\'t get stuck, and double taps don\'t zoom.']],
+ ['1.1',['Phones play sideways, on the same sea as computers.']],
+ ['1.0',['The dock opens. Five bosses, two shops, one cannon with feelings.']]];
 function note(title,html){$('nh').textContent=title;$('nb').innerHTML=html;$('nb').scrollTop=0;$('note').hidden=false}
 $('nclose').onclick=$('nx').onclick=()=>{$('note').hidden=true};$('note').onclick=e=>{if(e.target===$('note'))$('note').hidden=true};
 let seen='';try{seen=localStorage.getItem('dk-seen')||''}catch(e){}
 let newer='';
-function verTag(){const v=$('ver');v.classList.toggle('fresh',!!newer);v.innerHTML=newer?`Version ${newer} is out! Tap to get it`:`v${VERSION} · ${NEWS[0][1].replace(/ 20\d\d/,'').replace('December','Dec')} · what's new${seen!==VERSION?'<i>new</i>':''}`}
+function verTag(){const v=$('ver');v.classList.toggle('fresh',!!newer);v.innerHTML=newer?`Version ${newer} is out! Tap to get it`:`v${VERSION} · what's new${seen!==VERSION?'<i>new</i>':''}`}
 $('ver').onclick=()=>{if(newer){save();location.replace(location.pathname+'?v='+encodeURIComponent(newer));return}
- seen=VERSION;try{localStorage.setItem('dk-seen',VERSION)}catch(e){}verTag();note("What's new",NEWS.map(([v,d,l])=>`<h3>v${v}<small>${d}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''))};
+ seen=VERSION;try{localStorage.setItem('dk-seen',VERSION)}catch(e){}verTag();note("What's new",NEWS.map(([v,l])=>`<h3>v${v}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''))};
 verTag();
 // on its own website the game asks now and then whether a newer version is up
 const ownSite=/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname+document.referrer);
@@ -705,7 +735,9 @@ const keepAcc=()=>{try{acc?localStorage.setItem('dk-acc',JSON.stringify(acc)):lo
 function touched(now){if(duo)return;seq++;if(now)soon=true;if(acc&&!acc.pend){acc.pend=true;keepAcc()}}
 function acctTag(){const a=$('acct');a.hidden=$('ranks').hidden=$('pals').hidden=$('duo').hidden=!ownSite;$('ranks').textContent='Leaderboard';$('pals').textContent='Friends';if(knocks){const k=document.createElement('i');k.textContent=knocks;$('pals').append(k)}a.textContent=acc?acc.name:'Sign in';const m=document.createElement('small');m.textContent=!acc?'keep your save':clash?'two saves!':cloudBad?'not saved online':'';if(!acc)m.className='hint';if(m.textContent)a.append(m)}
 let leaf='';
-function sheet(title,html,acts){leaf='';$('ah').textContent=title;$('ab').innerHTML=html;$('aa').innerHTML='';for(const [t,f,small] of acts){const b=document.createElement('button');b.className=small?'scrap':'plank';b.textContent=t;b.onclick=f;$('aa').append(b)}$('acc').hidden=false;return $('aa').firstElementChild}
+function sheet(title,html,acts){leaf='';$('ah').textContent=title;
+ const look=/^(Leaderboard|Best duos|You and your friends)$/.test(title)?'board':/^(Friends|Friend request|Friend's code|Add a friend)$/.test(title)?'coat':/^(Duo|Leave the dive\?|No dive today|Almost)$/.test(title)?'flag':'';
+ $('acc').firstElementChild.className='page '+look;$('nails').innerHTML=look==='board'?['left:16px;top:15px','left:16px;bottom:15px','right:16px;bottom:15px'].map(q=>`<i class="nail" style="${q}"></i>`).join(''):'';$('ab').innerHTML=html;$('aa').innerHTML='';for(const [t,f,small] of acts){const b=document.createElement('button');b.className=small?'scrap':'plank';b.textContent=t;b.onclick=f;$('aa').append(b)}$('acc').hidden=false;return $('aa').firstElementChild}
 function shut(){$('acc').hidden=true;leaf=''}
 $('ax').onclick=()=>{gate?guest():shut()};
 function loadFb(){return fbWait=fbWait||Promise.all(['app','auth','firestore-lite'].map(n=>import(SDK+n+'.js'))).then(([a,u,f])=>{const app=a.initializeApp(FB);const auth=u.getAuth(app);return Promise.race([auth.authStateReady(),new Promise(q=>setTimeout(q,9000))]).then(()=>fb={...u,...f,app,auth,db:f.getFirestore(app)})}).catch(e=>{fbWait=null;throw e})}
