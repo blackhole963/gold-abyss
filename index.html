@@ -573,7 +573,7 @@ addEventListener('keydown',e=>{const k=KEYS[e.code];if(k){e.preventDefault();mov
 addEventListener('keyup',e=>{const k=KEYS[e.code];if(k)move[k]=false});
 addEventListener('blur',()=>{for(const k in move)move[k]=false;holding=false});
 function fire(){
- if(cool>0||down||duo&&!$('shop').hidden)return;
+ if(cool>0||down||duo&&!playing())return;
  cool=cooldown(up.rapid);const o=gun();
  const base=Math.atan2(aim.y,aim.x);
  for(let i=0;i<=extra;i++){const a=base+(i-extra/2)*.12,x=Math.cos(a),y=Math.sin(a);
@@ -588,7 +588,8 @@ addEventListener('keyup',e=>{if(e.code==='Space')holding=false;});
 const pressed=()=>{for(const [id,on] of [['snd',sound],['mus',music]]){$(id).setAttribute('aria-pressed',on);$(id).classList.toggle('off',!on)}};pressed();
 $('snd').onclick=()=>{sound=!sound;pressed();dirty=true;audio();sfx('ready')};
 $('mus').onclick=()=>{music=!music;pressed();dirty=true;audio();if(ac)musG.gain.setTargetAtTime(music?.55:0,ac.currentTime,.05)};
-var playing=()=>!ask&&(duo?!duo.hold:$('shop').hidden)&&$('over').hidden&&$('lobby').hidden;
+var playing=()=>!ask&&$('shop').hidden&&$('over').hidden&&$('lobby').hidden&&!asking()&&(!duo||!duo.hold&&!duo.mate.busy&&performance.now()>=duo.goAt);
+function asking(){return leaf==='leave'&&!$('acc').hidden} // the "are you sure" page is open
 
 function hurt(why){const was=life+'/'+shield+'/'+bag.duck;hurt_(why);if(was!==life+'/'+shield+'/'+bag.duck)save()}
 function hurt_(why){
@@ -620,7 +621,12 @@ function lobby(){if(typeof VERSION_READY!=='undefined'){soon=true;if(started)rec
   +`${n?` ${b(n)} thing${n>1?'s':''} in your bag.`:''}${best>500?` Best haul: ${b(best)}.`:''}`;
  $('play').textContent=fresh?'Dive in':'Keep going'}
 $('play').onclick=e=>{e.currentTarget.blur();goFull();$('lobby').hidden=true;started=true;paidBack=0;root.classList.add('dive');size()};
-const goDock=()=>{if(duo)duoLeave();else lobby()};$('home').onclick=goDock;$('quit').onclick=goDock;
+const goDock=()=>{if(duo)duoLeave();else if(started&&$('lobby').hidden&&$('over').hidden)soloLeave();else lobby()};
+const halt=()=>{holding=false;letGo.forEach(f=>f());for(const k in move)move[k]=false};
+function soloLeave(){halt();const kept=Math.max(0,coins-500);
+ sheet('Leave the dive?',`<p>Are you sure? You can't come back to this dive. The next one starts again from round <b>1</b>.</p><p>${kept?`<b>${kept.toLocaleString()}</b> golds will wash up at the dock.`:'There\'s nothing to wash up at the dock yet.'}</p>`,[['Stay',shut],['leave',()=>{const k=Math.max(0,coins-500);bank+=k;record();shut();restart();lobby();if(k)ping(k.toLocaleString()+' golds washed up at the dock.')},1]]);leaf='leave'}
+// closing or reloading the page in the middle of a dive: the browser asks too, where it can
+addEventListener('beforeunload',e=>{if(!frozen&&!leaving&&$('lobby').hidden&&$('over').hidden&&(duo?!duo.over:started)){e.preventDefault();e.returnValue=''}});$('home').onclick=goDock;$('quit').onclick=goDock;
 $('lshop').onclick=()=>toggle(true);
 const burst=(x,y,n,rgb,v=260)=>{for(let i=0;i<(lite?n/2:n)&&fx.length<(lite?110:320);i++){const a=rnd(0,6.28),q=rnd(.3,1)*v;fx.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,life:rnd(.15,.4),spark:rgb})}};
 function hit(f,s){
@@ -685,7 +691,8 @@ function useItem(k){if(!playing()||!bag[k]||down)return;const o=gun();
  else{shake=1;sfx('boom');balls=[];tell({k:'clr'});fx.push({x:W/2,y:H*.45,wave:.8,life:.8,col:'#ffcf4a'},{x:W/2,y:H*.45,life:.35,boom:Math.min(W,H)*.5});for(const f of [...foes])if(!f.dead)damage(f,isBoss(f)?40:9999)}
  say({shield:'Bubble up.',ice:'Brrr.',bomb:'Boom.',patch:'Good as new.',flask:'The gourd is full.'}[k],1.5)}
 // ---- version, what's new, full screen ----
-const VERSION="2.2",NEWS=[
+const VERSION="2.3",NEWS=[
+ ['2.3',['Duo: when one of you opens the crab\'s stall, the sea stops for both. No more hiding in there.','Leaving a dive asks first. A dive you left is over, the next one starts from round 1.']],
  ['2.2',['A more piratey ship: a wooden leaderboard, a captain\'s coat for friends, the black flag for duos and lost dives.','No more dates in this list.']],
  ['2.1',['Duo: when your friend leaves, you see it right away instead of a frozen sea.']],
  ['2.0',['Duo! Dive with a friend, each on your own device. Press Duo at the dock, then Play next to their name.','Two cannons, one sea, tougher bosses. Whoever goes down gets back up when the other one beats the boss.','Duos have their own leaderboard. Your own dive waits for you meanwhile.']],
@@ -898,7 +905,7 @@ const nm=(v,a,b,d=0)=>Number.isFinite(+v)?Math.max(a,Math.min(b,+v)):d;
 const tell=m=>{if(duo&&!duo.over&&duo.r.readyState==='open'){m.u=duo.run;try{duo.r.send(JSON.stringify(m))}catch(e){}}};
 const mateGun=()=>({x:duo.mate.sx*W,y:H-24*S});
 // whom an enemy aims at: either cannon that is still standing
-function prey(){if(!duo)return gun();const m=!duo.mate.down&&!duo.mate.shop,me=!down&&$('shop').hidden;return m&&(!me||Math.random()<.5)?mateGun():gun()}
+function prey(){if(!duo)return gun();const m=!duo.mate.down,me=!down;return m&&(!me||Math.random()<.5)?mateGun():gun()}
 // both see the same 1290 x 860 sea, fitted into whatever room the screen has
 function duoSize(){const q=cv.style;q.width=q.height=q.left=q.top=q.right=q.bottom='';const cw=cv.clientWidth,ch=cv.clientHeight,l=cv.offsetLeft,tp=cv.offsetTop;if(!cw||!ch)return;
  const k=Math.min(cw/DW,ch/DH),d=Math.min(devicePixelRatio||1,sharp);q.right=q.bottom='auto';q.width=DW*k+'px';q.height=DH*k+'px';q.left=l+(cw-DW*k)/2+'px';q.top=tp+(ch-DH*k)/2+'px';
@@ -932,7 +939,7 @@ function invited(q){const now=Date.now();let found=null;
  faceOf(found.id).then(p=>{found.name=clean(p.name)||'Diver';invite=found;if($('lobby').hidden)ping(found.name+' wants to dive with you. Answer at the dock.')}).catch(()=>{})}
 function showInvite(){const v=invite;if(!v||v.shown||duo||call||gate||clash||!user||$('lobby').hidden||!$('note').hidden||!$('shop').hidden||(!$('acc').hidden&&leaf!=='pals'))return false;v.shown=true;
  if(Date.now()-v.at>120000){invite=null;return false}
- sheet('Duo',`<p><b>${v.name}</b> wants to dive with you.</p><p>Your own dive waits here until you're back.</p>`,[['Dive in',()=>{goFull();answer(v)}],['not now',()=>{invite=null;shut();fb.deleteDoc(roomDoc(v.doc)).catch(()=>{})},1]]);leaf='invite';sfx('ready');return true}
+ sheet('Duo',`<p><b>${v.name}</b> wants to dive with you.</p>${started?'<p>Your own dive waits here until you\'re back.</p>':''}`,[['Dive in',()=>{goFull();answer(v)}],['not now',()=>{invite=null;shut();fb.deleteDoc(roomDoc(v.doc)).catch(()=>{})},1]]);leaf='invite';sfx('ready');return true}
 async function answer(v){invite=null;const n=v.name;if(!window.RTCPeerConnection)return noLuck(n,'This browser can\'t do it. Open the page in Safari or Chrome.');
  if(v.ver!==VERSION)return sheet('Almost',`<p>You and <b>${n}</b> have different versions of the game. Both reload the page, then try again.</p>`,[['Reload',()=>{save();location.replace(location.pathname+'?v='+Date.now())}],['close',shut,1]]);
  const c=call={doc:v.doc,name:n,pc:newPc()};sheet('Duo',`<p>Finding <b>${n}</b>...</p>`,[['Cancel',()=>{hangUp();shut()},1]]);leaf='call';
@@ -948,8 +955,8 @@ function begin(c,r_,f_,role,m){c.live=true;const doc=c.doc;hangUp(role==='guest'
  duo={role,pc:c.pc,r:r_,f:f_,doc,keep:snap(),name:clean(m.n)||c.name,run:0,n:0,got:0,over:false,want:false,mateWant:false,hold:false,heard:performance.now(),hits:{},fired:[],ghosts:[],mate:null};
  follow=role==='guest';EASY=coarse||m.c?EASIER:HARDER;invite=null;
  duo.timer=setInterval(duoTick,50);paidBack=0;startRun()}
-function startRun(){duo.run++;duo.over=duo.want=duo.mateWant=duo.hold=false;duo.got=0;duo.away=0;duo.alone=0;duo.heard=performance.now();duo.hits={};duo.fired=[];duo.ghosts=[];const x=follow?.35:.65;
- duo.mate={x,sx:x,ax:0,ay:-1,life:3,max:3,shield:false,safe:false,power:0,breath:0,shop:false,down:false};
+function startRun(){duo.run++;duo.over=duo.want=duo.mateWant=duo.hold=false;duo.got=0;duo.goAt=0;duo.away=0;duo.alone=0;duo.heard=performance.now();duo.hits={};duo.fired=[];duo.ghosts=[];const x=follow?.35:.65;
+ duo.mate={x,sx:x,ax:0,ay:-1,life:3,max:3,shield:false,safe:false,power:0,breath:0,busy:0,down:false};
  $('lobby').hidden=true;$('over').hidden=true;root.classList.add('dive');posture();size();down=false;restart();gx=1-x;life=maxHp();if(follow)foes=[];started=true;lived=0;say('You and '+duo.name+'. Stay together.',3);hud()}
 // ---- twenty times a second ----
 const R=(v,n=0)=>+(+v).toFixed(n);
@@ -957,10 +964,12 @@ function duoTick(){const now=performance.now();if(!duo)return;const quiet=now-du
  // a friend who leaves is never waited for long: 4 seconds of silence, 5 after switching to another app, 15 while turning the phone
  if(!document.hidden){const hid=duo.away===1,gone=duo.away?now-duo.awayAt:quiet,limit=duo.over?30000:hid?5000:duo.away?15000:4000;
   if(gone>limit||(!duo.away||duo.away===2)&&quiet>(duo.over?30000:4000))return partLost();
-  const mateGone=quiet>1200||duo.away;duo.hold=follow&&!!mateGone&&!duo.over;
+  const mateGone=quiet>1200||duo.away;duo.hold=!!mateGone&&!duo.over;
   if(mateGone&&!duo.over&&$('over').hidden)say(duo.away===2?duo.name+' is turning the phone...':(hid?duo.name+' left the game':'Lost '+duo.name)+'. Waiting '+Math.max(1,Math.ceil((limit-gone)/1000))+'...',.6)}
+ // one second to get your hands back before the sea moves again
+ if(!duo.over){const M=duo.mate,stop=duo.hold||M.busy||!$('shop').hidden||asking()||ask;if(stop){duo.goAt=now+1000;if(M.busy&&!duo.hold)say(M.busy===2?duo.name+' is thinking about leaving...':duo.name+' is upgrading. The sea waits.',.6)}else if(now<duo.goAt)say('Ready?',.3)}
  if(duo.over)return void(duo.f.readyState==='open'&&duo.f.send(JSON.stringify({u:duo.run,q:++duo.n,o:1})));
- const m={u:duo.run,q:++duo.n,p:[R(gx,4),R(aim.x,3),R(aim.y,3),life,maxHp(),shield?1:0,safeT>0?1:0,up.power,R(Math.max(0,breath),2),$('shop').hidden?0:1,down?1:0],w:document.hidden?1:ask?2:0};
+ const m={u:duo.run,q:++duo.n,p:[R(gx,4),R(aim.x,3),R(aim.y,3),life,maxHp(),shield?1:0,safeT>0?1:0,up.power,R(Math.max(0,breath),2),$('shop').hidden?asking()?2:0:1,down?1:0],w:document.hidden?1:ask?2:0};
  if(duo.fired.length){m.s=duo.fired.slice(-6);duo.fired=[]}
  if(!follow){m.t=R(t,3);m.b=R(bossT,2);m.l=R(lived,2);m.z=R(buff.freeze,2);m.f=foes.filter(f=>!f.dead).map(f=>[f.id,KINDS.indexOf(f.k),R(f.x),R(f.by,1),f.dir,R(f.hp,1),R(f.max),R(f.life,2),R(f.ph,2),f.rage?1:0])}
  else{const h=Object.entries(duo.hits);if(h.length){tell({k:'hit',l:h.map(([i,d])=>[+i,R(d,2)])});duo.hits={}}}
@@ -968,7 +977,7 @@ function duoTick(){const now=performance.now();if(!duo)return;const quiet=now-du
  if(!follow&&down&&duo.mate.down){tell({k:'end',l:R(lived,1),r:round});duoOver()}}
 function awayIs(w){if(w&&duo.away!==w)duo.awayAt=performance.now();duo.away=w}
 function heardF(m){duo.heard=performance.now();if(m.u!==duo.run||m.q<=duo.got)return;duo.got=m.q;if(m.o){if(!duo.over&&++duo.alone>30)partLost();return}duo.alone=0;const M=duo.mate,p=m.p;awayIs(m.w===1||m.w===2?m.w:0);
- if(Array.isArray(p)){M.x=nm(p[0],0,1,.5);M.ax=nm(p[1],-1,1);M.ay=nm(p[2],-1,1,-1);M.life=nm(p[3],0,9);M.max=nm(p[4],1,9,3);M.shield=!!p[5];M.safe=!!p[6];M.power=nm(p[7],0,SKINS.length-1)|0;M.breath=nm(p[8],0,9);M.shop=!!p[9];const was=M.down;M.down=!!p[10];if(M.down&&!was&&!down)say(duo.name+' is down! Beat the boss to bring them back.',3)}
+ if(Array.isArray(p)){M.x=nm(p[0],0,1,.5);M.ax=nm(p[1],-1,1);M.ay=nm(p[2],-1,1,-1);M.life=nm(p[3],0,9);M.max=nm(p[4],1,9,3);M.shield=!!p[5];M.safe=!!p[6];M.power=nm(p[7],0,SKINS.length-1)|0;M.breath=nm(p[8],0,9);M.busy=nm(p[9],0,2)|0;const was=M.down;M.down=!!p[10];if(M.down&&!was&&!down)say(duo.name+' is down! Beat the boss to bring them back.',3)}
  if(Array.isArray(m.s))for(const q of m.s.slice(0,6)){const a0=nm(q[0],-7,7),x0=nm(q[1],0,1)*W,n=nm(q[2],0,MAXX)|0;for(let i=0;i<=n;i++){const a=a0+(i-n/2)*.12,x=Math.cos(a),y=Math.sin(a);if(duo.ghosts.length<90)duo.ghosts.push({x:x0+x*40*S,y:H-24*S+y*40*S,vx:x*620,vy:y*620})}}
  if(!follow||!Array.isArray(m.f))return;
  const ht=nm(m.t,0,1e7,t);if(Math.abs(ht-t)>.2)t=ht;else t+=(ht-t)*.15;bossT=nm(m.b,-99,99,20);lived=nm(m.l,0,2e6);if(nm(m.z,0,9)>.2)buff.freeze=nm(m.z,0,9);
@@ -992,14 +1001,14 @@ function heardR(m){duo.heard=performance.now();const k=m.k;
  else if(k==='esc'){zones=[];hurt('The '+(NAME[m.b]||'boss')+' escaped and took a heart.')}
  else if(k==='kill'&&TYPES[m.f]){let f=foes.find(q=>q.id===m.i);if(!f)f={id:m.i,k:m.f,T:TYPES[m.f],x:nm(m.x,-300,1600),y:nm(m.y,0,DH)};round=nm(m.r,1,999,1)|0;mirrored=true;try{kill(f)}finally{mirrored=false}foes=foes.filter(q=>q!==f)}
  else if(k==='end'){lived=nm(m.l,0,2e6,lived);round=nm(m.r,1,999,round)|0;duoOver()}}
-function duoStep(dt){const M=duo.mate;M.sx+=(M.x-M.sx)*Math.min(1,dt*18);if(M.breath>0)M.breath-=dt;if(!$('shop').hidden)safeT=Math.max(safeT,.4); // the crab keeps shoppers safe
+function duoStep(dt){const M=duo.mate;M.sx+=(M.x-M.sx)*Math.min(1,dt*18);if(M.breath>0)M.breath-=dt;
  for(const q of duo.ghosts){q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.x<0||q.x>W||q.y<0||q.y>H)q.dead=true;else for(const f of foes)if(!f.dead&&Math.hypot(f.x-q.x,f.y-q.y)<f.T.r*S){q.dead=true;burst(q.x,q.y,2,'150,240,205');break}}
  duo.ghosts=duo.ghosts.filter(q=>!q.dead)}
 function tagArt(x,y,name,hp,max,col,flat){g.save();g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font=(land?30:22)+'px '+BRUSH;g.lineWidth=5;g.strokeStyle='#0a1a24';const ty=y-(land?122:112);g.strokeText(flat?name+' is down':name,x,ty);g.fillStyle=col;g.fillText(flat?name+' is down':name,x,ty);
  if(!flat)for(let i=0;i<max;i++){const q=land?9:7,hx=x+(i-(max-1)/2)*q*2.6,hy=ty+(land?26:20);shape(i<hp?'#e04a34':'#0a1a2499',()=>{g.moveTo(hx,hy+q);g.quadraticCurveTo(hx-q*1.7,hy-q*.3,hx-q*.6,hy-q*.8);g.quadraticCurveTo(hx,hy-q*.8,hx,hy-q*.2);g.quadraticCurveTo(hx,hy-q*.8,hx+q*.6,hy-q*.8);g.quadraticCurveTo(hx+q*1.7,hy-q*.3,hx,hy+q)})}g.restore()}
 function mateArt(){const M=duo.mate,o=mateGun(),a=Math.atan2(M.ay,M.ax);if(M.breath>0&&!M.down)beamArt(o,{x:M.ax,y:M.ay},a,Math.min(BREATH,M.breath));
  g.save();if(M.down)g.globalAlpha=.45;glow(o.x,o.y,60*S,'120,230,190',.4);if(M.shield)path('#8fffd8',3,()=>g.arc(o.x,o.y,47*S,0,7));if(M.safe&&!M.down)path('rgba(140,230,255,.6)',3,()=>g.arc(o.x,o.y,40*S,0,7));
- g.translate(o.x,o.y);g.scale(S,S);cannonArt(g,M.power,M.down?-2.2:a+Math.PI/2,0);g.restore();tagArt(o.x,o.y,M.shop?duo.name+' is shopping':duo.name,M.life,M.max,'#a8f0d8',M.down)}
+ g.translate(o.x,o.y);g.scale(S,S);cannonArt(g,M.power,M.down?-2.2:a+Math.PI/2,0);g.restore();tagArt(o.x,o.y,duo.name,M.life,M.max,'#a8f0d8',M.down)}
 // ---- down, over, again ----
 function goDown(){down=true;life=0;breath=0;holding=false;rawAim=null;buff.pierce=0;if(!$('shop').hidden)$('shop').hidden=true;sfx('roar');if(!duo.mate.down)say('You\'re down. '+duo.name+' has to beat the boss.',4)}
 // golds and used items go into the player's own save; the solo dive in it stays as it was
@@ -1014,7 +1023,7 @@ document.addEventListener('visibilitychange',()=>{if(!duo||duo.dead)return;if(do
 addEventListener('pageshow',e=>{if(e.persisted&&duo)closeDuo()});
 function duoAgain(){if(!duo||duo.dead)return;duo.want=true;$('again').disabled=true;$('again').textContent='Waiting for '+duo.name;try{duo.r.send('{"k":"again"}')}catch(e){}tryAgain()}
 function tryAgain(){if(!duo||!duo.over)return;if(!duo.want){$('lost').textContent=duo.name+' wants to go again.';return}if(duo.mateWant&&!follow){try{duo.r.send('{"k":"go"}')}catch(e){}startRun();$('again').disabled=false;$('again').textContent='Go again'}}
-function duoLeave(){if(duo.over)return closeDuo();sheet('Leave the dive?',`<p>It ends for <b>${duo.name}</b> too. The golds you both caught are kept.</p>`,[['Stay',shut],['leave',()=>{shut();try{duo.r.send('{"k":"bye"}')}catch(e){}duoOver();closeDuo()},1]]);leaf='leave'}
+function duoLeave(){if(duo.over)return closeDuo();halt();sheet('Leave the dive?',`<p>Are you sure? It ends for <b>${duo.name}</b> too, and you can't come back to it. The golds you both caught are kept.</p>`,[['Stay',shut],['leave',()=>{shut();try{duo.r.send('{"k":"bye"}')}catch(e){}duoOver();closeDuo()},1]]);leaf='leave'}
 function closeDuo(){const d=duo;if(!d)return;clearInterval(d.timer);try{if(!d.dead)d.r.send('{"k":"bye"}')}catch(e){}setTimeout(()=>{try{d.pc.close()}catch(e){}},400);
  duo=null;follow=mirrored=down=false;EASY=coarse?EASIER:HARDER;for(const k of ['width','height','left','top','right','bottom'])cv.style[k]='';$('again').hidden=false;$('again').disabled=false;$('again').textContent='Go again';
  root.classList.remove('dive');posture();size();frozen=true;restart();frozen=false;let q={};try{q=JSON.parse(d.keep)}catch(e){}
@@ -1607,7 +1616,7 @@ onTap($('bag'),e=>{const b=e.target.closest('button');if(b){b.blur();useItem(b.d
 addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const open=!$('shop').hidden,n=/^Digit[1-9]$/.test(e.code)?+e.code[5]-1:-1;
  if(!$('acc').hidden){if(e.code==='Escape')shut()}
  else if(e.code==='KeyE'){e.preventDefault();toggle(!open)}
- else if(e.code==='Escape'){if(!$('note').hidden)$('note').hidden=true;else if(open)toggle(false);else if(playing())goDock()}
+ else if(e.code==='Escape'){if(!$('note').hidden)$('note').hidden=true;else if(open)toggle(false);else if(playing()||duo)goDock()}
  else if(n>=0&&open){const b=document.querySelectorAll('#shelves [data-buy]')[n];if(b&&!b.disabled)buy(b.dataset.buy,b.dataset.k)}
  else if(n>=0&&BAGKEYS[n])useItem(BAGKEYS[n])});
 // hearts and shells beside the purse, redrawn only when they change
